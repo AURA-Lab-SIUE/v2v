@@ -5,13 +5,13 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Quarto Book](https://img.shields.io/badge/Built_with-Quarto-blue)](https://quarto.org)
 
-V2V is an open educational resource that teaches communication and media research methods as a complete arc, from the first spark of curiosity to a published, reproducible study. V2V is a methods package, not a textbook with bonuses: the book in this repository is one of several co-equal components alongside the V2V Hub (course site), the `v2v` R package (friction-reducing helpers), and the *Beyond Vibes* graduate supplement.
+V2V is an open educational resource that teaches communication and media research methods as a complete arc, from the first spark of curiosity to a published, reproducible study. V2V is a methods package, not a textbook with bonuses: the book in this repository is one of several co-equal components alongside the V2V Hub (course site) and the `v2v` R package (friction-reducing helpers).
 
 **Read online:** <https://aura-lab.siue.edu/v2v/>
 
 **Author:** Alex P. Leith, Southern Illinois University Edwardsville
 
-**Courses:** MC 451 Research Methods in Mass Media (undergraduate); MC 501 Research Methods for Mass Communications (graduate, via *Beyond Vibes*)
+**Courses:** MC 451 Research Methods in Mass Media (undergraduate); MC 501 Research Methods for Mass Communications (graduate)
 
 ## Part of From Vibes to Variables
 
@@ -68,9 +68,9 @@ The 2nd Edition's 22-chapter structure (music dataset, R introduced in Chapter 2
 
 The third edition consolidates the prior *From Vibes to Variables* textbook with the surrounding course infrastructure under one unified V2V brand. Major v2 to v3 changes:
 
-- **V2V umbrella branding** across the book, course site, R package, and graduate supplement. The textbook is one co-equal component of a methods package, not a textbook with bonuses.
+- **V2V umbrella branding** across the book, course site, R package, and graduate edition. The textbook is one co-equal component of a methods package, not a textbook with bonuses.
 - **Dual-profile build** producing distinct undergraduate and graduate editions from one source. Render with `quarto render --profile undergrad` or `--profile grad`; outputs land in `docs/undergrad/` and `docs/grad/` respectively. Audience-level profile names keep V2V adoptable as an OER outside SIUE.
-- **Beyond Vibes graduate supplement** (in progress): the MC 501 edition adds power analysis, pre-registration discipline, two-coder reliability planning, and an audit-trail layer on top of the undergraduate foundation, satisfying the SIUE 33 percent cross-listing differential.
+- **Graduate edition** (in progress): the MC 501 edition adds power analysis, pre-registration discipline, two-coder reliability planning, and an audit-trail layer on top of the undergraduate foundation, satisfying the SIUE 33 percent cross-listing differential.
 - **`coursepackR` rebrand to `v2v`** (complete): the course package is now [`v2v`](https://github.com/AURA-Lab-SIUE/v2v-r); [`coursepackR`](https://github.com/AURA-Lab-SIUE/coursepackR) remains as the 2nd Edition's legacy package and keeps the music corpus.
 - **Open Methods Hub fold-in to V2V Hub** (complete): the course site is now the [V2V Hub](https://aura-lab.siue.edu/v2v-hub/).
 - **Dataset migration (complete)**: chapter examples moved from the music dataset to a Twitch chat and stream-metadata corpus, better serving the MC 451 Research Methods in Mass Media course. The music dataset remains available as a secondary teaching corpus.
@@ -140,9 +140,9 @@ The 2nd Edition's `unified_music` dataset (1,792 songs combining Billboard chart
 
 See the [Data Dictionary appendix](https://aura-lab.siue.edu/v2v/appendices/data-dictionary.html) for the full variable reference.
 
-## Beyond Vibes
+## Graduate edition
 
-The graduate supplement *Beyond Vibes* (in progress) renders from this same repository with `quarto render --profile grad`. It adds power analysis, pre-registration discipline, two-coder reliability planning, and an audit trail on top of the undergraduate foundation, and it produces a publishable white paper and conference poster. The SIUE deployment pairs it with MC 500 in the MC 501 cohort. The other V2V components are listed in "Part of From Vibes to Variables" at the top of this README.
+The graduate edition (in progress) renders from this same repository with `quarto render --profile grad`. It adds power analysis, pre-registration discipline, two-coder reliability planning, and an audit trail on top of the undergraduate foundation, and it produces a publishable white paper and conference poster. The SIUE deployment pairs it with MC 500 in the MC 501 cohort. The other V2V components are listed in "Part of From Vibes to Variables" at the top of this README.
 
 ---
 
