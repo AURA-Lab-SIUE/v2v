@@ -11,7 +11,6 @@ V2V is a methods package, not a textbook with bonuses. The book you are reading 
 - **The book** (this site): chapter prose anchored to a real, public dataset.
 - **V2V Hub**: the course site that wraps this book with workbooks, cheat sheets, datasets, references, and instructor materials.
 - **`v2v` R package**: friction-reducing helpers that make chapter exercises one-line calls instead of multi-step setup.
-- **Beyond Vibes**: the graduate supplement, paired with MC 501, that produces a publishable white paper and conference poster.
 
 ## How This Book Works
 
@@ -28,7 +27,7 @@ The book is organized into 14 chapters across five parts that mirror the phases 
 
 This third edition is a structural rewrite of the second edition: 22 chapters condensed to 14, R deferred to Chapter 9 (so the first eight chapters build conceptual scaffolding before any code), and every example anchored in the Twitch working corpus rather than four separate datasets. **All fourteen chapters are drafted.** The V2V 2nd Edition (22 chapters, music dataset) remains available at the `_archive-v2/` folder in this repository as a transitional reference.
 
-A fourth edition is in progress for Spring 2027. It widens the book from one method to a survey of the methods a research methods course carries, and moves the tool instruction out of the chapters into separate Excel, SPSS and R supplements so the text can be taught in any of them.
+A fourth edition is in progress for Spring 2027. It widens the book from one method to a survey of the methods a research methods course carries, and moves the tool instruction out of the chapters into separate Excel, SPSS, and R supplements so the text can be taught in any of them.
 :::
 
 ## The Dataset
@@ -49,4 +48,4 @@ This work is licensed under a [Creative Commons Attribution 4.0 International Li
 
 **Author:** Alex P. Leith, Southern Illinois University Edwardsville
 
-**Courses:** MC 451 Research Methods in Mass Media (undergraduate); MC 501 Research Methods for Mass Communications (graduate, via the *Beyond Vibes* supplement)
+**Courses:** MC 451 Research Methods in Mass Media (undergraduate); MC 501 Research Methods for Mass Communications (graduate)
