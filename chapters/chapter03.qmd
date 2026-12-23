@@ -111,7 +111,7 @@ Walking this through the Belmont principles:
 - **Beneficence.** The risk to senders is minimal because they are pseudonymous, the data are already public, and no analytical move in this book aggregates toward offline identity. The benefit, in the form of scholarship on platform behavior, is reasonable.
 - **Justice.** The dataset is not targeting a marginalized population. It samples broadly across Twitch channels, including non-gaming categories. No group is bearing disproportionate research burden.
 
-Most IRBs classify a study using this kind of data as **exempt** because no human subjects are directly involved. Three published manuscripts have used adjacent slices of this collection under exempt-by-design determinations.
+The chat was collected in November 2018, during the author's dissertation research at Michigan State University. That dissertation was filed with the university as not involving human subjects, with no IRB protocol. The messages are public chat, recorded without interaction with any user. At your own university, the IRB decides how a study like this is classified.
 
 The cleanness is the point. Now consider three contrast cases that change the determination.
 
@@ -121,7 +121,7 @@ The cleanness is the point. Now consider three contrast cases that change the de
 
 **Same research question, but on an internal moderation log that included platform-side flags on individual users.** Now the data includes platform-internal classifications about people. The risk of harm to identified individuals jumps significantly. Full board review is likely.
 
-The narrow slice of "publicly broadcast chat on a platform whose terms describe it as public, with no platform-internal flags attached" is what makes the dataset for this course exempt-by-design. Most data you encounter in your career will not be that narrow.
+The narrow slice of "publicly broadcast chat on a platform whose terms describe it as public, with no platform-internal flags attached" is what makes the dataset for this course a clean case. Most data you encounter in your career will not be that narrow.
 
 ## Informed consent in practice
 

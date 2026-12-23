@@ -111,7 +111,7 @@ Chapter 6 (The Prospectus) teaches students to align research question scope wit
 
 ## Ethics framing in brief
 
-Twitch IRC chat is public by default and visible to every concurrent viewer in real time. Usernames are pseudonymous and self-chosen. The dataset contains no IP addresses, no email addresses, no Twitch internal user IDs, no payment data, no subscription status, and no whisper or private-message content. Three published manuscripts have already analyzed adjacent slices of this data infrastructure under an exempt-by-design IRB determination based on the public-channel basis. Chapter 3 walks the full ethics determination from Belmont Report principles through SIUE IRB tiers, using this dataset as the worked example.
+Twitch IRC chat is public by default and visible to every concurrent viewer in real time. Usernames are pseudonymous and self-chosen. The dataset contains no IP addresses, no email addresses, no Twitch internal user IDs, no payment data, no subscription status, and no whisper or private-message content. The chat was collected in November 2018, during the author's dissertation research at Michigan State University. That dissertation was filed with the university as not involving human subjects, with no IRB protocol. The messages are public chat, recorded without interaction with any user. Chapter 3 walks through the ethics questions, from the Belmont Report principles to the levels of IRB review, using this dataset as the worked example.
 
 ## Full data report and provenance
 
