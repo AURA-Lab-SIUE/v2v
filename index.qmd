@@ -75,9 +75,11 @@ This installs Version 1.0.0, the release matched to this edition. The [install g
 
 **Cite the set**
 
-- Leith, A. P. (2026). *Vibes to Variables: A methods package for students new to research, stats, and code* (3rd ed.). SIUE AURA Lab. <https://aura-lab.siue.edu/v2v/>
+- Leith, A. P. (2026). *Vibes to Variables: A methods package for students new to research, stats, and code* (3rd ed.). SIUE AURA Lab. <https://doi.org/10.5281/zenodo.25584433>
 - Leith, A. P. (2026). *v2v: Companion package for From Vibes to Variables*`r package_version` [R package]. <https://github.com/AURA-Lab-SIUE/v2v-r>
 - Leith, A. P. (2026). *AURA Lab R Companion*`r companion_version` [Computer software]. Visual Studio Marketplace. <https://marketplace.visualstudio.com/items?itemName=aura-lab-siue.r-companion>
+
+The book's DOI above is for the 3rd edition. To link to whichever edition is newest, use <https://doi.org/10.5281/zenodo.25584432>.
 
 Each repository's **Cite this repository** button on GitHub gives the same entries in APA and BibTeX: [book](https://github.com/AURA-Lab-SIUE/v2v), [R package](https://github.com/AURA-Lab-SIUE/v2v-r), and [R Companion](https://github.com/AURA-Lab-SIUE/r-companion). In R, `citation("v2v")` prints the package and the book.
 
