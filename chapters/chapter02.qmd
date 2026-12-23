@@ -92,7 +92,7 @@ If `library(v2v)` itself fails, the package is not installed yet. It is not on C
 
 ```r
 install.packages("remotes")
-remotes::install_github("AURA-Lab-SIUE/v2v-r", upgrade = "never")
+remotes::install_github("AURA-Lab-SIUE/v2v-r@v1.0.0", upgrade = "never")
 ```
 
 **Install what is missing** in the AURA Lab R Companion runs this same install for you.
