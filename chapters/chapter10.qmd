@@ -160,10 +160,13 @@ v2v::reliability(pilot$coder_a, pilot$coder_b, method = "kappa")
 ```
 
 ```
-Inter-coder reliability: Cohen's kappa
+Reliability: Cohen's kappa
 
-  Messages coded   100
-  Cohen's kappa    0.236
+  Items coded          100
+  Observed agreement   0.74
+  Cohen's kappa        0.236  (fair (Landis & Koch 1977))
+
+  The same number, without v2v: irr::kappa2(data.frame(pass_1, pass_2))
 ```
 
 The two coders agreed on 74 of the 100 messages, the same 74 percent that looked respectable a few pages ago. But chance alone, given how often each coder flagged a message, would have produced agreement on about two-thirds of them. Run that through the formula, observed agreement of 0.74 against expected agreement of about 0.66, and the result is roughly 0.24. The function reports it as 0.236.

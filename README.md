@@ -42,18 +42,18 @@ The 3rd Edition is organized into 14 chapters across five parts, all of them dra
 6. The Prospectus
 
 ### Part III: Operationalization
-7. Structured Listening *(in development)*
-8. From Vibes to Variables *(in development)*
-9. The Rulebook and First Workspace *(in development)*
+7. Structured Listening
+8. From Vibes to Variables
+9. The Rulebook and First Workspace
 
 ### Part IV: Execution
-10. The Sample *(in development)*
-11. Wrangling the Data *(in development)*
-12. Visualizing the Narrative *(in development)*
+10. The Sample
+11. Wrangling the Data
+12. Visualizing the Narrative
 
 ### Part V: Inference and Publication
-13. Making the Call *(in development)*
-14. The One-Click Report *(in development)*
+13. Making the Call
+14. The One-Click Report
 
 ### Appendices
 - Data Dictionary: variable reference for the V2V working datasets
@@ -154,4 +154,4 @@ Two parts of the repository are not covered by that license. The chapter narrati
 
 ## Citation
 
-> Leith, A. P. (2026). *Vibes to Variables: A Methods Package for Students New to Research, Stats, and Code* (3rd ed.). Southern Illinois University Edwardsville. <https://aura-lab.siue.edu/v2v/>
+> Leith, A. P. (2026). *Vibes to Variables: A Methods Package for Students New to Research, Stats, and Code* (3rd ed.). SIUE AURA Lab. <https://aura-lab.siue.edu/v2v/>

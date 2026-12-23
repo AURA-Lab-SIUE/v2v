@@ -11,6 +11,77 @@ V2V is a methods package, not a textbook with bonuses. The book you are reading 
 - **The book** (this site): chapter prose anchored to a real, public dataset.
 - **V2V Hub**: the course site that wraps this book with workbooks, cheat sheets, datasets, references, and instructor materials.
 - **`v2v` R package**: friction-reducing helpers that make chapter exercises one-line calls instead of multi-step setup.
+- **R Companion**: a VS Code extension that checks your R setup, installs what is missing, and explains common R errors in plain English.
+
+```{r}
+#| label: install-cite-facts
+#| include: false
+# Read at render time, at the source, so the box never carries a typed-in number.
+# The extension's version and install count come from the Visual Studio Marketplace's
+# own gallery API; the package version is the v2v that CI installed (v2v-r at the v1.0.0 tag).
+# Any failure leaves the value NA and the sentence that needs it is left out.
+read_marketplace <- function() {
+  out <- list(version = NA_character_, installs = NA_real_)
+  try({
+    body <- '{"filters":[{"criteria":[{"filterType":7,"value":"aura-lab-siue.r-companion"}]}],"flags":914}'
+    res <- httr::POST(
+      "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery",
+      httr::add_headers(Accept = "application/json;api-version=7.2-preview.1"),
+      httr::content_type_json(),
+      body = body,
+      httr::timeout(15)
+    )
+    if (httr::status_code(res) == 200) {
+      ext <- httr::content(res, as = "parsed")$results[[1]]$extensions[[1]]
+      stats <- ext$statistics
+      for (s in stats) if (identical(s$statisticName, "install")) out$installs <- s$value
+      out$version <- ext$versions[[1]]$version
+    }
+  }, silent = TRUE)
+  out
+}
+mkt <- read_marketplace()
+pkg_version <- tryCatch(as.character(utils::packageVersion("v2v")), error = function(e) NA_character_)
+read_on <- format(Sys.Date(), "%B %e, %Y")
+read_on <- gsub("  ", " ", read_on)
+companion_version <- if (is.na(mkt$version)) "" else paste0(" (Version ", mkt$version, ")")
+package_version <- if (is.na(pkg_version)) "" else paste0(" (Version ", pkg_version, ")")
+installs_line <- if (is.na(mkt$installs)) "" else paste0(
+  format(mkt$installs, big.mark = ","), " installs on the Visual Studio Marketplace, as the ",
+  "Marketplace reported them when this page was built on ", read_on, "."
+)
+```
+
+## Install and Cite {#install-and-cite}
+
+::: {.install-cite}
+
+**R Companion for VS Code**
+
+[[Get it on]{.badge-kicker} VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=aura-lab-siue.r-companion){.store-badge}
+[[Get it on]{.badge-kicker} Open VSX](https://open-vsx.org/extension/aura-lab-siue/r-companion){.store-badge}
+
+`r installs_line`
+
+**The `v2v` R package**
+
+```r
+install.packages("remotes")
+remotes::install_github("AURA-Lab-SIUE/v2v-r@v1.0.0", upgrade = "never")
+library(v2v)
+```
+
+This installs Version 1.0.0, the release matched to this edition. The [install guide](https://aura-lab.siue.edu/v2v-hub/resources/install-v2v.html) walks through each step and the common snags.
+
+**Cite the set**
+
+- Leith, A. P. (2026). *Vibes to Variables: A methods package for students new to research, stats, and code* (3rd ed.). SIUE AURA Lab. <https://aura-lab.siue.edu/v2v/>
+- Leith, A. P. (2026). *v2v: Companion package for From Vibes to Variables*`r package_version` [R package]. <https://github.com/AURA-Lab-SIUE/v2v-r>
+- Leith, A. P. (2026). *AURA Lab R Companion*`r companion_version` [Computer software]. Visual Studio Marketplace. <https://marketplace.visualstudio.com/items?itemName=aura-lab-siue.r-companion>
+
+Each repository's **Cite this repository** button on GitHub gives the same entries in APA and BibTeX: [book](https://github.com/AURA-Lab-SIUE/v2v), [R package](https://github.com/AURA-Lab-SIUE/v2v-r), and [R Companion](https://github.com/AURA-Lab-SIUE/r-companion). In R, `citation("v2v")` prints the package and the book.
+
+:::
 
 ## How This Book Works
 
@@ -25,7 +96,7 @@ The book is organized into 14 chapters across five parts that mirror the phases 
 ::: {.callout-note}
 ## V2V 3rd Edition
 
-This third edition is a structural rewrite of the second edition: 22 chapters condensed to 14, R deferred to Chapter 9 (so the first eight chapters build conceptual scaffolding before any code), and every example anchored in the Twitch working corpus rather than four separate datasets. **All fourteen chapters are drafted.** The V2V 2nd Edition (22 chapters, music dataset) remains available at the `_archive-v2/` folder in this repository as a transitional reference.
+This third edition is a structural rewrite of the second edition: 22 chapters condensed to 14, R deferred to Chapter 9 (so the first eight chapters build conceptual scaffolding before any code), and every example anchored in the Twitch working corpus rather than four separate datasets. **All fourteen chapters are here.** The V2V 2nd Edition (22 chapters, music dataset) remains available at the `chapters/_archive-v2/` folder in this repository as a transitional reference.
 
 A fourth edition is in progress for Spring 2027. It widens the book from one method to a survey of the methods a research methods course carries, and moves the tool instruction out of the chapters into separate Excel, SPSS, and R supplements so the text can be taught in any of them.
 :::

@@ -6,3 +6,58 @@
 *.jpeg binary
 *.ico binary
 *.woff2 binary
+
+# Left out of the release archive (GitHub's source zip, which Zenodo stores under CC BY 4.0).
+# The narration is all rights reserved (audio/LICENSE), and these photographs have no
+# verified source (images/CREDITS.md). Only the archived second edition uses any of them, so it is
+# left out too. The files stay in the repository.
+audio/*.mp3 export-ignore
+chapters/_archive-v2 export-ignore
+images/ch01-brain_2.jpg export-ignore
+images/ch01-curiosity_3.jpg export-ignore
+images/ch02-code_2.jpg export-ignore
+images/ch02-infrastructure_3.jpg export-ignore
+images/ch03-journal_2.jpg export-ignore
+images/ch03-library_2.jpg export-ignore
+images/ch04-archive_1.jpg export-ignore
+images/ch04-search_1.jpg export-ignore
+images/ch05-lens_1.jpg export-ignore
+images/ch05-microscope_3.jpg export-ignore
+images/ch06-blueprint_3.jpg export-ignore
+images/ch06-map_2.jpg export-ignore
+images/ch07-crossroads_3.jpg export-ignore
+images/ch07-question_1.jpg export-ignore
+images/ch08-justice_1.jpg export-ignore
+images/ch08-protection_2.jpg export-ignore
+images/ch09-toolkit_1.jpg export-ignore
+images/ch09-versatile_1.jpg export-ignore
+images/ch10-focus-group_3.jpg export-ignore
+images/ch10-interview_1.jpg export-ignore
+images/ch11-checklist_2.jpg export-ignore
+images/ch11-survey_2.jpg export-ignore
+images/ch12-cause-effect_1.jpg export-ignore
+images/ch12-laboratory_1.jpg export-ignore
+images/ch13-concert_2.jpg export-ignore
+images/ch13-headphones_2.jpg export-ignore
+images/ch13-vinyl_2.jpg export-ignore
+images/ch14-measuring_2.jpg export-ignore
+images/ch14-spectrum_3.jpg export-ignore
+images/ch14-transform_3.jpg export-ignore
+images/ch15-checklist_1.jpg export-ignore
+images/ch15-rulebook_3.jpg export-ignore
+images/ch16-dice_3.jpg export-ignore
+images/ch16-random_2.jpg export-ignore
+images/ch16-selection_4.jpg export-ignore
+images/ch17-clean_4.jpg export-ignore
+images/ch17-tangled_3.jpg export-ignore
+images/ch18-chart_2.jpg export-ignore
+images/ch18-dashboard_1.jpg export-ignore
+images/ch18-natural-pattern_4.jpg export-ignore
+images/ch19-magnifying_2.jpg export-ignore
+images/ch19-surprise_2.jpg export-ignore
+images/ch20-gavel_2.jpg export-ignore
+images/ch20-thinking_3.jpg export-ignore
+images/ch21-portfolio_2.jpg export-ignore
+images/ch21-website_1.jpg export-ignore
+images/ch22-rocket_1.jpg export-ignore
+images/ch22-sharing_1.jpg export-ignore
