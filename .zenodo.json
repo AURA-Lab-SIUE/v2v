@@ -1,0 +1,24 @@
+{
+  "title": "Vibes to Variables: A Methods Package for Students New to Research, Stats, and Code",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "description": "An open textbook that teaches communication and media research methods as one arc, from a research question to a published, reproducible study, anchored in a public Twitch chat corpus. Third edition. Read online at https://aura-lab.siue.edu/v2v/. Part of From Vibes to Variables (V2V), the AURA Lab's open methods package at Southern Illinois University Edwardsville.",
+  "creators": [
+    {
+      "name": "Leith, Alex P.",
+      "affiliation": "Southern Illinois University Edwardsville",
+      "orcid": "0000-0003-1310-6763"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "imprint_publisher": "SIUE AURA Lab",
+  "version": "3.0.0",
+  "language": "eng",
+  "keywords": ["research methods", "mass communication", "open educational resource", "content analysis", "R"],
+  "related_identifiers": [
+    {"identifier": "https://aura-lab.siue.edu/v2v/", "relation": "isIdenticalTo", "resource_type": "publication-book", "scheme": "url"},
+    {"identifier": "https://github.com/AURA-Lab-SIUE/v2v-r", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"},
+    {"identifier": "https://github.com/AURA-Lab-SIUE/r-companion", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
+  ]
+}

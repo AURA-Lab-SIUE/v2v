@@ -136,3 +136,13 @@ $endif$
   toc_depth: $toc-depth$,
   doc,
 )
+
+// The PDF's own title and author. A screen reader announces the title, and a
+// reader's window shows it, in place of the file name (WCAG 2.4.2).
+// It follows article(), which sets an empty title of its own.
+#set document(
+$if(title)$
+  title: [$title$],
+$endif$
+  author: ($for(by-author)$"$it.name.literal$", $endfor$),
+)

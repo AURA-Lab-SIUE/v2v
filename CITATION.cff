@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this textbook in teaching or research, please cite it as below."
+type: software
+title: "Vibes to Variables: A Methods Package for Students New to Research, Stats, and Code"
+abstract: "An open textbook that teaches communication and media research methods as one arc, from a research question to a published, reproducible study, anchored in a public Twitch chat corpus. Part of From Vibes to Variables (V2V), the AURA Lab's open methods package."
+authors:
+  - family-names: Leith
+    given-names: Alex P.
+    email: aleith@siue.edu
+    orcid: "https://orcid.org/0000-0003-1310-6763"
+    affiliation: "AURA Lab, Southern Illinois University Edwardsville"
+version: 3.0.0
+date-released: 2026-12-23
+license: CC-BY-4.0
+repository-code: "https://github.com/AURA-Lab-SIUE/v2v"
+url: "https://aura-lab.siue.edu/v2v/"
+keywords:
+  - research methods
+  - mass communication
+  - open educational resource
+  - content analysis
+  - R
+preferred-citation:
+  type: book
+  title: "Vibes to Variables: A Methods Package for Students New to Research, Stats, and Code"
+  authors:
+    - family-names: Leith
+      given-names: Alex P.
+      orcid: "https://orcid.org/0000-0003-1310-6763"
+  edition: "3rd"
+  year: 2026
+  publisher:
+    name: "SIUE AURA Lab"
+  url: "https://aura-lab.siue.edu/v2v/"
+  license: CC-BY-4.0

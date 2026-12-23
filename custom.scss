@@ -835,3 +835,57 @@ code span.fu, pre code span.fu { color: #3B4A97 !important; }
 }
 .aa-Input:focus-visible,
 .aa-Form:focus-within { outline: 3px solid $maroon !important; outline-offset: 2px; }
+
+// ============================================================
+// Install and Cite box (index page, #v2vcite 2026-11-08)
+// Store links are styled HTML, not third-party badge images: no outside
+// request, real text for screen readers, and contrast set from the tokens
+// (ink on paper, paper on ink, both well past the 5:1 house floor).
+// ============================================================
+.install-cite {
+  border: 1px solid $rule;
+  border-left: 4px solid $maroon;
+  background: #fff;
+  padding: 1.25rem 1.5rem 0.5rem;
+  margin: 1rem 0 2rem;
+  max-width: 72ch;
+
+  p, ul { max-width: none; }
+  ul { padding-left: 1.1rem; }
+  li { margin-bottom: 0.6rem; overflow-wrap: anywhere; }
+  div.sourceCode, pre { margin-bottom: 1.25rem; }
+  // Three short install lines: wrap rather than scroll, so a phone shows all of them.
+  pre, pre code { white-space: pre-wrap; overflow-x: visible; word-break: break-word; }
+}
+
+a.store-badge {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  margin: 0 0.5rem 0.6rem 0;
+  border-radius: 0.4rem;
+  background: $ink;
+  color: $paper;
+  font-family: $font-family-sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  text-decoration: none;
+
+  .badge-kicker {
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  &:hover { background: $maroon-dark; color: #fff; }
+  &:focus-visible { outline: 3px solid $maroon; outline-offset: 2px; }
+}
+
+@media (max-width: 480px) {
+  .install-cite { padding: 1rem 1rem 0.25rem; }
+  a.store-badge { display: flex; margin-right: 0; }
+}

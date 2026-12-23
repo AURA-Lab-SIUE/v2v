@@ -152,7 +152,7 @@ Gaming or non-gaming is best understood as a property of the channel, fixed by w
 The course package does the first two steps and hands back the result as a table, because both steps need more dplyr than this chapter teaches. `twitch_channels()` returns one row per channel. The two columns this chapter needs are `main_game`, the category the channel streamed most often across the week, and `is_gaming`, whether that category is a game; the other three (`channel_type`, `median_viewers`, and `viewer_band`) are the same split as words and the channel's audience size, which the course worksheet uses.
 
 ```r
-channels <- twitch_channels()
+channels <- v2v::twitch_channels()
 
 channels %>%
   select(channel, main_game, is_gaming)
@@ -238,12 +238,12 @@ The `NA` row will be by far the largest. That is the shape of a hand-coded varia
 Two transformations and three joins, run in sequence, have rebuilt the chat table:
 
 ```r
-chat <- twitch_chat() %>%
+chat <- v2v::twitch_chat() %>%
   mutate(
     ts = as_datetime(date / 1000),
     message_length = str_length(message)
   )
-snapshots <- twitch_streams() %>%
+snapshots <- v2v::twitch_streams() %>%
   mutate(ts = as_datetime(date / 1000)) %>%
   select(channel, snapshot_ts = ts, game, viewers)
 
