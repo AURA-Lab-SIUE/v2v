@@ -1,0 +1,1516 @@
+# Key terms for MC 451 and MC 501, one entry per term, shared by the book, the hub, and the decks.
+# definition finishes the sentence "Term: ..."; example comes from the course's Twitch data; chapter is where the book introduces it.
+# status: deck = the wording on the slides; approved = no slide defines it yet.
+
+- term: "A priori power analysis"
+  definition: "working out, before you collect data, how large a sample you need to detect an effect of a given size."
+  example: "deciding how many messages to code before drawing any."
+  source: "https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00863/full"
+  courses: ["MC 501"]
+  status: deck
+  decks: [w01-orientation-storytelling]
+
+- term: "Agenda setting"
+  definition: "the theory that media do not tell people what to think, but do shape what they think about, by choosing which issues get attention."
+  example: "Twitch's front page, recommendations, and category rankings, which decide what viewers see first."
+  source: "https://en.wikipedia.org/wiki/Agenda-setting_theory"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s08-theory-as-a-lens, w04-annotating-theory]
+
+- term: "Alt text"
+  definition: "a sentence that says what a chart shows, for a reader who cannot see it. A screen reader reads it aloud."
+  chapter: 12
+  courses: ["MC 451"]
+  status: deck
+  decks: [s24-describing-lab]
+
+- term: "Alternative hypothesis"
+  definition: "the claim that two variables are related, or that two groups differ."
+  example: "gaming and non-gaming chat messages differ in average length."
+  chapter: 13
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
+- term: "APA format"
+  definition: "the American Psychological Association's rules for writing and for reporting numbers; it is one accepted style."
+  example: "*t*(df) = value, *p* = value, *d* = value."
+  chapter: 13
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
+- term: "At-mention"
+  definition: "tagging an account in a message by typing @ before its name, to get that account's attention or to reply to it."
+  example: "\"@sodapoppin same.\""
+  source: "https://en.wikipedia.org/wiki/Mention_(blogging)"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s14-operationalization-gap, w07-latent-operationalization]
+
+- term: "Backward chaining"
+  definition: "searching a key article's reference list for the earlier work it drew on."
+  example: "reading the reference list of the most-cited study of Twitch viewers' motivations, which takes you to the foundations."
+  source: "https://library.sydney.edu.au/support/searching/citation-chaining"
+  chapter: 4
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s06-intelligence-gathering, w03-ethics-intelligence]
+
+- term: "Beneficence"
+  definition: "the duty to do no harm, and to make a study's possible benefits as large, and its possible harms as small, as you can."
+  example: "quoting chat messages without usernames, so no viewer is singled out."
+  source: "https://en.wikisource.org/wiki/Belmont_Report"
+  chapter: 3
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Biased"
+  definition: "a way of picking that favors some cases over others."
+  example: "keeping only the messages that made you laugh."
+  chapter: 1
+  courses: ["MC 451"]
+  status: deck
+  decks: [s19-the-sample]
+
+- term: "Boolean operators"
+  definition: "the words AND, OR, and NOT, which combine search terms: AND narrows a search, OR widens it, and NOT excludes a term."
+  example: "`Twitch AND motivation*` returns only sources that contain both terms."
+  source: "https://libguides.usu.edu/boolean"
+  chapter: 4
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s06-intelligence-gathering, w03-ethics-intelligence]
+
+- term: "Bot"
+  definition: "an account run by software that posts automatically, often imitating a person."
+  example: "an account that posts the same reminder message every half hour."
+  source: "https://en.wikipedia.org/wiki/Internet_bot"
+  chapter: 7
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s13-manifest-latent, w07-latent-operationalization]
+
+- term: "Categorical variable"
+  definition: "a variable whose values are categories rather than measured amounts."
+  example: "gaming status, gaming or non-gaming."
+  source: "https://en.wikipedia.org/wiki/Level_of_measurement"
+  chapter: 12
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s25-inferential-stats, w12-describing]
+
+- term: "Census"
+  definition: "studying every case in the population instead of a sample, which is practical for hand coding only when the population is small."
+  example: "the example stream table keeps all of its roughly 32,000 snapshots."
+  source: "https://www.abs.gov.au/statistics/understanding-statistics/statistical-terms-and-concepts/census-and-sample"
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s19-the-sample, w10-sample-pilot]
+
+- term: "Chance agreement"
+  definition: "matches that happen by luck, even when nobody follows a rule."
+  example: "two people flipping coins to sort messages into two categories agree about half the time."
+  source: "https://en.wikipedia.org/wiki/Cohen%27s_kappa"
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, s20-pilot-kappa-alpha, w08-measurement-codebook, w10-sample-pilot]
+
+- term: "Chi-square test"
+  definition: "a test of whether two categorical variables are associated, comparing the counts you observed with the counts you would expect if they were unrelated."
+  example: "whether message target differs between gaming and non-gaming streams."
+  source: "https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test"
+  chapter: 13
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, w08-measurement-codebook]
+
+- term: "CITI"
+  definition: "the Collaborative Institutional Training Initiative, an online program of research ethics training that SIUE students, faculty, and staff reach through the university."
+  example: "the Social and Behavioral Research course you complete for this class."
+  source: "https://www.siue.edu/compliance/training/"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Clone"
+  definition: "a copy of a repository that lives on your own computer, linked to the copy on GitHub."
+  example: "in Step 2 you clone `mc451-workspace` into a folder on your laptop."
+  source: "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s04-project-setup-lab, w02-open-workspace]
+
+- term: "Codebook"
+  definition: "the document of rules for coding: each variable, its definition, its categories, the decision rules, and examples."
+  example: "the rule that a message tagging the streamer is coded \"directed at the streamer.\""
+  source: "https://academic.csuohio.edu/neuendorf-ka/?p=100"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, w01-orientation-storytelling]
+
+- term: "Coder drift"
+  definition: "a slow change in how you apply a coding rule, without noticing it."
+  example: "by message 100 you call a lone emote \"commentary,\" and at message 1 you called it \"reaction.\""
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
+- term: "Coding"
+  definition: "reading one item and writing down its value for each variable, following your codebook's rules."
+  example: "reading a message and marking it \"directed at the streamer.\""
+  source: "https://en.wikipedia.org/wiki/Coding_(social_sciences)"
+  chapter: 10
+  courses: ["MC 451"]
+  status: deck
+  decks: [s09-variables-hypotheses, s19-the-sample]
+
+- term: "Coding sheet"
+  definition: "the grid where you record the codes, with one row for each thing you code and one column for each variable in the codebook."
+  example: "a spreadsheet with one row per chat message and a column where each message's target is entered."
+  source: "https://academic.csuohio.edu/neuendorf-ka/?p=100"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, s20-pilot-kappa-alpha, w01-orientation-storytelling]
+
+- term: "Cohen's *d*"
+  definition: "the difference between two group averages, measured in standard deviations, the usual spread of scores around an average."
+  example: "a *d* of 0.5 means the two averages sit half a standard deviation apart."
+  source: "https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00863/full"
+  chapter: 13
+  courses: ["MC 501"]
+  status: deck
+  decks: [w04-annotating-theory]
+
+- term: "Cohen's kappa"
+  definition: "a score for how much two coding passes agree beyond what luck alone would give."
+  example: "a kappa near 0 means the passes agree about as often as luck would."
+  source: "https://en.wikipedia.org/wiki/Cohen%27s_kappa"
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, s20-pilot-kappa-alpha, w08-measurement-codebook, w10-sample-pilot]
+
+- term: "Commit"
+  definition: "a saved change to your files in Git, recorded with who made it, when, and a short message saying what changed."
+  example: "\"Add my research question to the prospectus.\""
+  source: "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+  chapter: 2
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s03-open-workspace, w02-open-workspace]
+
+- term: "Conceptual definition"
+  definition: "a statement of what a variable means in the abstract, the idea it is meant to capture."
+  example: "message target is the intended addressee of a message, whether the streamer, the room, or one other viewer."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/06%3A_Measurement_of_Constructs/6.01%3A_Conceptualization"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s14-operationalization-gap, w07-latent-operationalization]
+
+- term: "Confidence interval"
+  definition: "a range around an estimate, built by a method that captures the true value in a stated share of repeated samples, such as 95 in 100."
+  example: "*d* with its 95% interval shows how far the true gap could plausibly sit from the measured one."
+  source: "https://en.wikipedia.org/wiki/Confidence_interval"
+  chapter: 13
+  courses: ["MC 501"]
+  status: deck
+  decks: [w12-describing, w13-inferential]
+
+- term: "Confirmatory research"
+  definition: "testing a prediction you made before seeing the data."
+  example: "a pre-registered test of whether non-gaming chats address the streamer more often."
+  source: "https://www.cos.io/initiatives/prereg"
+  courses: ["MC 501"]
+  status: deck
+  decks: [w01-orientation-storytelling]
+
+- term: "Construct"
+  definition: "an abstract idea that a theory uses to explain something, and that a study has to find a way to measure."
+  example: "parasocial attachment, a viewer's one-sided sense of closeness to a streamer, which you can only measure through what viewers write."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/04%3A_Theories_in_Scientific_Research/4.02%3A_Building_Blocks_of_a_Theory"
+  chapter: 1
+  courses: ["MC 501"]
+  status: deck
+  decks: [w01-orientation-storytelling]
+
+- term: "Construct validity"
+  definition: "whether a measure behaves the way theory says the idea should, the most demanding of the three."
+  example: "a measure of parasocial language should run higher where viewers report stronger bonds with the streamer."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/07%3A_Scale_Reliability_and_Validity/7.02%3A_Validity"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, w08-measurement-codebook]
+
+- term: "Content analysis"
+  definition: "the systematic study of messages; in its quantitative form, the one this course uses, you sort each message into categories by written rules so the results can be counted."
+  example: "marking each chat message as aimed at the streamer, at another viewer, or at the whole room, then counting each kind."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/13%3A_Qualitative_Analysis/13.02%3A_Content_Analysis"
+  chapter: 1
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, w01-orientation-storytelling]
+
+- term: "Content validity"
+  definition: "whether a measure covers every part of the idea, not just some of it."
+  example: "a message count leaves out who is talking and to whom, so it covers only part of chat engagement."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/07%3A_Scale_Reliability_and_Validity/7.02%3A_Validity"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, w08-measurement-codebook]
+
+- term: "Continuous (numeric)"
+  definition: "each value is a measured number where an average makes sense."
+  example: "message length in characters, the hour of the day."
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s26-inference-lab, w13-inferential]
+
+- term: "Copypasta"
+  definition: "a block of text that people copy and paste again and again, often as a joke."
+  example: "thirty viewers posting the same long message in a row."
+  source: "https://en.wikipedia.org/wiki/Copypasta"
+  chapter: 7
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s12-structured-listening, w06-prospectus-listening]
+
+- term: "Corpus"
+  definition: "a collection of texts or records gathered to be studied as a set."
+  example: "590,876 snapshots over six days."
+  source: "https://en.wikipedia.org/wiki/Text_corpus"
+  chapter: 1
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s02-science-of-storytelling, w01-orientation-storytelling]
+
+- term: "Correlation (*r*)"
+  definition: "how strongly two numeric variables rise or fall together in a straight-line pattern, from -1 to 1."
+  example: "whether channels with more viewers also post more messages per minute."
+  source: "https://en.wikipedia.org/wiki/Pearson_correlation_coefficient"
+  chapter: 12
+  courses: ["MC 501"]
+  status: deck
+  decks: [w04-annotating-theory]
+
+- term: "Cramer's *V*"
+  definition: "how strongly two categorical variables are associated, from 0 for none to 1 for complete."
+  example: "whether channel type and viewer band tend to go together."
+  source: "https://en.wikipedia.org/wiki/Cram%C3%A9r%27s_V"
+  chapter: 12
+  courses: ["MC 501"]
+  status: deck
+  decks: [w04-annotating-theory]
+
+- term: "Cross-tabulation"
+  definition: "a table that counts how often each combination of two categorical variables occurs."
+  example: "viewer band by channel type."
+  source: "https://en.wikipedia.org/wiki/Contingency_table"
+  chapter: 12
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s24-describing-lab, w12-describing]
+
+- term: "CSV"
+  definition: "a table saved as plain text, one row per line, with a comma between each column."
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s23-describing-data, s24-describing-lab, w12-describing]
+
+- term: "Cultivation"
+  definition: "the theory that heavy, long-term exposure to media gradually shapes people's beliefs about the real world toward what the media show."
+  example: "a heavy viewer of crime shows who overestimates how common crime is."
+  source: "https://en.wikipedia.org/wiki/Cultivation_theory"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s08-theory-as-a-lens, w04-annotating-theory]
+
+- term: "Data"
+  definition: "observations recorded on purpose, as numbers or as labels, so a claim can be checked later."
+  example: "Bob Ross's 3,178 average viewers is a number; his category, *Art*, is a label."
+  source: "https://openstax.org/books/introductory-statistics-2e/pages/1-key-terms"
+  chapter: 1
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s02-science-of-storytelling, w01-orientation-storytelling]
+
+- term: "Data wrangling"
+  definition: "getting data into a form you can analyze, by tidying it (one row per case, one column per variable) and transforming it (keeping rows, adding columns, summarizing, joining tables)."
+  example: "turning the chat table's timestamp digits into dates and adding a message length column."
+  source: "https://r4ds.hadley.nz/intro.html"
+  chapter: 11
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s21-wrangling-data, w02-open-workspace, w11-wrangling]
+
+- term: "Debriefing"
+  definition: "telling participants, right after data collection, what the study's real purpose was and what risks it posed to them."
+  example: "Milgram's participants learned afterward that the shocks were not real."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/16%3A_Research_Ethics/16.01%3A_Ethical_Principles_in_Scientific_Research"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Deception"
+  definition: "giving participants false or incomplete information about a study's purpose or procedures."
+  example: "Milgram told participants the study was about memory and learning."
+  source: "https://en.wikisource.org/wiki/Belmont_Report"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Degrees of freedom (*df*)"
+  definition: "how many values in a calculation are free to change once its totals are fixed; R prints it with each test."
+  example: "a table of two channel types by two message types has (2 - 1) x (2 - 1) = 1."
+  chapter: 13
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
+- term: "Dependent variable (DV)"
+  definition: "the outcome you think the IV changes."
+  example: "the share of chat messages aimed at the streamer."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/02%3A_Thinking_Like_a_Researcher/2.02%3A_Concepts_Constructs_and_Variables"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s09-variables-hypotheses, w05-variables-questions, w10-sample-pilot]
+
+- term: "Descriptive research"
+  definition: "carefully observing and documenting what is happening, without testing why."
+  example: "counting how often each kind of message appears in gaming and non-gaming chat."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/01%3A_Science_and_Scientific_Research/1.05%3A_Types_of_Scientific_Research"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s10-research-questions, w05-variables-questions]
+
+- term: "Descriptive statistics"
+  definition: "numbers that summarize a set of data, such as how many cases there are, where the middle sits, and how spread out the values are."
+  example: "n, mean, median, and sd of message length for each group."
+  source: "https://en.wikipedia.org/wiki/Descriptive_statistics"
+  chapter: 12
+  courses: ["MC 501"]
+  status: deck
+  decks: [w12-describing]
+
+- term: "Discrete (categorical)"
+  definition: "each value is a category you count, not a number you average."
+  example: "gaming or non-gaming, a viewer band, a code from your codebook."
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s26-inference-lab, w13-inferential]
+
+- term: "Dummy variable"
+  definition: "a category recoded as 0 and 1 so a regression can use it."
+  example: "non-gaming is 0 and gaming is 1."
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s26-inference-lab, w13-inferential]
+
+- term: "Effect size"
+  definition: "how big a difference or a relationship is, on a scale that does not grow with the sample."
+  example: "the replications found effects about half the size the originals reported."
+  source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3444174/"
+  chapter: 13
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s03-open-workspace, s25-inferential-stats, w02-open-workspace, w04-annotating-theory, w10-sample-pilot, w12-describing, w13-inferential]
+
+- term: "Exhaustive"
+  definition: "every case can be given one of the variable's values, with no case left over."
+  example: "an \"unclassifiable\" value catches any message the other values miss."
+  source: "https://en.wikipedia.org/wiki/Collectively_exhaustive_events"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s16-codebook-studio, w08-measurement-codebook]
+
+- term: "Expedited review"
+  definition: "review by the IRB chair or an experienced member, rather than the whole board, for research with no more than minimal risk in categories federal rules list."
+  example: "many surveys and interview studies with adults."
+  source: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Explanatory research"
+  definition: "testing why something happens, by checking a predicted relationship between variables."
+  example: "testing whether stream type predicts the share of messages aimed at the streamer."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/01%3A_Science_and_Scientific_Research/1.05%3A_Types_of_Scientific_Research"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s10-research-questions, w05-variables-questions]
+
+- term: "Exploratory research"
+  definition: "looking through data for patterns you did not predict, to generate ideas for later tests."
+  example: "browsing the chat table to see which kinds of messages cluster around raids."
+  source: "https://www.cos.io/initiatives/prereg"
+  chapter: 6
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s10-research-questions, w01-orientation-storytelling, w05-variables-questions]
+
+- term: "Fabrication"
+  definition: "making up data or results and reporting them. **Falsification:** manipulating research materials or processes, or changing or leaving out data or results, so the research record is no longer accurate."
+  example: "inventing coded messages, or quietly dropping the ones that weaken your result."
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Face validity"
+  definition: "whether a measure looks, on its face, like a reasonable measure of the idea."
+  example: "counting at-mentions to measure messages aimed at the streamer makes sense without much explanation."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/07%3A_Scale_Reliability_and_Validity/7.02%3A_Validity"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, w08-measurement-codebook]
+
+- term: "Factor"
+  definition: "R's way of storing a category, with its labels in an order you choose."
+  example: "`viewer_band` stored as small, medium, large."
+  courses: ["MC 451"]
+  status: deck
+  decks: [s22-wrangling-lab]
+
+- term: "False positive"
+  definition: "concluding that an effect exists when it does not, by rejecting a null hypothesis that is true."
+  example: "reporting that gaming chat is louder when the gap came from chance alone."
+  source: "https://en.wikipedia.org/wiki/Type_I_and_type_II_errors"
+  courses: ["MC 501"]
+  status: deck
+  decks: [w01-orientation-storytelling]
+
+- term: "Field notes"
+  definition: "written, dated notes an observer makes during or right after watching, recording what they saw and what they made of it."
+  example: "\"Chat went quiet while the streamer talked, then flooded at every pause.\""
+  source: "https://en.wikipedia.org/wiki/Fieldnotes"
+  chapter: 7
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s12-structured-listening, w06-prospectus-listening]
+
+- term: "Forward chaining"
+  definition: "finding later articles that cite a key article."
+  example: "clicking \"Cited by\" under that same study in Google Scholar, which shows you how the argument moved."
+  source: "https://library.sydney.edu.au/support/searching/citation-chaining"
+  chapter: 4
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s06-intelligence-gathering, w03-ethics-intelligence]
+
+- term: "Framing"
+  definition: "selecting some aspects of an issue and making them more prominent, which steers how an audience interprets and judges it."
+  example: "titling the same broadcast \"chill vibes\" or \"RAGE QUIT RUN\" invites two different readings of it."
+  source: "https://en.wikipedia.org/wiki/Framing_(social_sciences)"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s08-theory-as-a-lens, w04-annotating-theory]
+
+- term: "Frequency table"
+  definition: "a table that counts how many times each value of one variable appears."
+  example: "how many of your thirty messages are \"reaction\" and how many are \"commentary.\""
+  chapter: 12
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
+- term: "Full board review"
+  definition: "review at a meeting with a majority of the IRB's members present, for research that is neither exempt nor eligible for expedited review."
+  example: "a study that carries more than minimal risk to its participants."
+  source: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Function"
+  definition: "a named piece of code that does one job each time you call it, by writing its name followed by parentheses."
+  example: "`v2v::twitch_chat()` hands back the chat table."
+  source: "https://en.wikipedia.org/wiki/Function_(computer_programming)"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s17-coding-the-codebook, w09-coding-provenance]
+
+- term: "Garden of forking paths"
+  definition: "the many defensible choices made during an analysis, each of which could have gone another way, which together raise the chance of a false positive with no conscious fishing at all (Gelman & Loken, 2014)."
+  example: "deciding after seeing the data whether to drop bot messages."
+  source: "https://en.wikipedia.org/wiki/Forking_paths_problem"
+  chapter: 1
+  courses: ["MC 501"]
+  status: deck
+  decks: [w01-orientation-storytelling]
+
+- term: "ggplot2"
+  definition: "the tidyverse package that draws charts in R, one layer at a time."
+  example: "one layer sets message length as the axis, and the next draws the bars."
+  chapter: 12
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
+- term: "Git"
+  definition: "a program that tracks every change to the files in a project, so you can see or return to any earlier version. **GitHub:** a website that hosts those Git projects online."
+  example: "your project's full history sits on GitHub, one dated change at a time."
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, w01-orientation-storytelling, w02-open-workspace]
+
+- term: "GitHub Pages"
+  definition: "a free GitHub service that turns the files in a repository into a public website."
+  example: "your White Paper's web address."
+  chapter: 14
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
+- term: "Hand-coding"
+  definition: "reading each message yourself and recording its value by a written rule."
+  example: "`LULW` alone is coded 1, a reaction; `BIG TREE` is coded 0, commentary."
+  chapter: 11
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s21-wrangling-data, w11-wrangling]
+
+- term: "HARKing"
+  definition: "Hypothesizing After the Results are Known, then writing the hypothesis up as if you had predicted it."
+  example: "finding that emote spam peaks during raids, then presenting that as your prediction from the start."
+  source: "https://en.wikipedia.org/wiki/HARKing"
+  chapter: 3
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Histogram"
+  definition: "a bar chart of a number variable, where each bar counts the values in one range."
+  example: "one bar counts the messages 0 to 5 characters long."
+  chapter: 12
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s23-describing-data, w12-describing]
+
+- term: "Human subject"
+  definition: "under federal rules, a living person about whom a researcher gets information by interacting with them or intervening in their lives, or gets identifiable private information."
+  example: "a viewer you interview."
+  source: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46"
+  chapter: 3
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Hypothesis"
+  definition: "a testable statement of the relationship you expect between variables, written before you test it."
+  example: "non-gaming chats aim a larger share of their messages at the streamer than gaming chats do."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/02%3A_Thinking_Like_a_Researcher/2.03%3A_Propositions_and_Hypotheses"
+  chapter: 6
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s02-science-of-storytelling, s09-variables-hypotheses, w01-orientation-storytelling, w05-variables-questions]
+
+- term: "Immersion"
+  definition: "spending sustained time with your material, watching and reading it closely, before you analyze it."
+  example: "hours of one channel's streams and chat before you write a single category."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/12%3A_Interpretive_Research/12.03%3A_Characteristics_of_Interpretive_Research"
+  chapter: 7
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s12-structured-listening, w01-orientation-storytelling]
+
+- term: "Independent"
+  definition: "each coding pass is done without seeing, discussing, or remembering the other."
+  example: "your Monday codes stay in a hidden file until Wednesday's pass is finished."
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s20-pilot-kappa-alpha, w10-sample-pilot]
+
+- term: "Independent variable (IV)"
+  definition: "the proposed cause, or the predictor you measure."
+  example: "stream type, gaming or non-gaming."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/02%3A_Thinking_Like_a_Researcher/2.02%3A_Concepts_Constructs_and_Variables"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s09-variables-hypotheses, w05-variables-questions, w10-sample-pilot]
+
+- term: "Informed consent"
+  definition: "a person's voluntary agreement to take part in a study, given after they are told what it involves, its risks, and that they can stop at any time without penalty."
+  example: "a viewer reads what your interview study involves, including that they can quit, and then agrees to take part."
+  source: "https://en.wikisource.org/wiki/Belmont_Report"
+  chapter: 3
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Institutional Review Board (IRB)"
+  definition: "the committee that oversees research involving people, reviewing each study before it starts to protect the people in it."
+  example: "SIUE's IRB decides whether a study of public chat counts as human subjects research."
+  source: "https://openstax.org/books/introductory-statistics-2e/pages/1-key-terms"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w01-orientation-storytelling]
+
+- term: "Intercoder reliability"
+  definition: "how closely two or more coders agree when each codes the same items independently."
+  example: "two coders each label the same 100 messages without seeing the other's codes."
+  source: "https://en.wikipedia.org/wiki/Inter-rater_reliability"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, w08-measurement-codebook]
+
+- term: "Interval"
+  definition: "numbers with equal distances between them but no true zero, so a difference means something and a ratio does not."
+  example: "the posting time of each message, where a minute is a minute anywhere in the column."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/06%3A_Measurement_of_Constructs/6.03%3A_Levels_of_Measurement"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, w08-measurement-codebook]
+
+- term: "Join"
+  definition: "putting two tables together by matching a shared key, so each row picks up the other table's columns."
+  example: "every message picks up its channel's `main_game` and `is_gaming`."
+  source: "https://r4ds.hadley.nz/joins.html"
+  chapter: 11
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s22-wrangling-lab, w11-wrangling]
+
+- term: "Justice"
+  definition: "sharing the burdens and the benefits of research fairly, so no group carries the risk while others gain the knowledge."
+  example: "recruiting from one group only because it is easy to reach would raise a justice question."
+  source: "https://en.wikisource.org/wiki/Belmont_Report"
+  chapter: 3
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Key"
+  definition: "the column two tables share, which says which row in one goes with which row in the other."
+  example: "`channel`, which reads `bobross` in both tables."
+  chapter: 11
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s22-wrangling-lab, w11-wrangling]
+
+- term: "Key variable"
+  definition: "a column two tables share, used to match their rows."
+  example: "the song title links a Spotify table to a table of TikTok videos."
+  chapter: 6
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s19-the-sample, w10-sample-pilot]
+
+- term: "KPI (key performance indicator)"
+  definition: "the number a team agrees to watch to judge whether a campaign worked."
+  example: "the share of week-one reviews that recommend the game."
+  courses: ["MC 451"]
+  status: deck
+  decks: [s27-the-publisher]
+
+- term: "Krippendorff's alpha"
+  definition: "a reliability score like kappa that also works with two or more coders or passes, ranked or numeric codes, and missing codes."
+  example: "three coders rating how heated a message is from 1 to 5."
+  source: "http://matthewlombard.com/reliability/"
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, s20-pilot-kappa-alpha, w08-measurement-codebook, w10-sample-pilot]
+
+- term: "Latent content"
+  definition: "the meaning beneath a message's surface, which a coder has to interpret to reach."
+  example: "whether a message is friendly or hostile."
+  source: "https://en.wikipedia.org/wiki/Content_analysis"
+  chapter: 7
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s13-manifest-latent, w07-latent-operationalization]
+
+- term: "Level of measurement"
+  definition: "the kind of information a variable's values carry, which decides what you may later do with them."
+  example: "`game` holds names, and `viewers` holds counts."
+  source: "https://en.wikipedia.org/wiki/Level_of_measurement"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, w08-measurement-codebook]
+
+- term: "Literature review"
+  definition: "a written overview of what published research has already found on a topic, and how those studies fit together."
+  example: "summarizing the published studies of Twitch chat before you design your own."
+  source: "https://writingcenter.unc.edu/tips-and-tools/literature-reviews/"
+  chapter: 4
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s02-science-of-storytelling, w01-orientation-storytelling]
+
+- term: "Manifest content"
+  definition: "what a message says or shows on its surface, which any trained coder can identify the same way by following one clear rule."
+  example: "whether a message contains an `@` mention."
+  source: "https://en.wikipedia.org/wiki/Content_analysis"
+  chapter: 7
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s13-manifest-latent, w07-latent-operationalization]
+
+- term: "Mean"
+  definition: "the average, the total divided by the count. **Median:** the middle value once the values are sorted."
+  example: "the mean message is 29.0 characters long, the median 17."
+  chapter: 12
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s23-describing-data, w12-describing]
+
+- term: "Median"
+  definition: "the middle value once the values are sorted."
+  example: "the middle category when every title is lined up from short to long."
+  source: "https://en.wikipedia.org/wiki/Median"
+  chapter: 12
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, w08-measurement-codebook]
+
+- term: "Mediator"
+  definition: "a variable in the middle that explains how or why the IV changes the DV."
+  example: "perceived pace, if non-gaming streams feel conversational and that is what invites direct address."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/02%3A_Thinking_Like_a_Researcher/2.02%3A_Concepts_Constructs_and_Variables"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s09-variables-hypotheses, w05-variables-questions]
+
+- term: "Middle-range theory"
+  definition: "a theory specific enough to produce hypotheses you can test and general enough to apply beyond a single case."
+  example: "social identity theory, which predicts how fans treat a rival community."
+  source: "https://en.wikipedia.org/wiki/Middle-range_theory_(sociology)"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s08-theory-as-a-lens, w04-annotating-theory]
+
+- term: "Missing value (`NA`)"
+  definition: "a cell with nothing in it, which R prints as `NA`."
+  example: "the 501 messages from the two channels with no recorded category."
+  chapter: 11
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s22-wrangling-lab, w11-wrangling]
+
+- term: "Moderator"
+  definition: "a variable that changes how strong the IV's effect is, or its direction."
+  example: "audience size, if the effect holds on small streams and weakens on large ones."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/02%3A_Thinking_Like_a_Researcher/2.02%3A_Concepts_Constructs_and_Variables"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s09-variables-hypotheses, w05-variables-questions]
+
+- term: "Mutually exclusive"
+  definition: "every case fits exactly one value, never two."
+  example: "a message cannot be coded both \"directed at the streamer\" and \"broadcast to the room.\""
+  source: "https://en.wikipedia.org/wiki/Mutual_exclusivity"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s16-codebook-studio, w08-measurement-codebook]
+
+- term: "Nominal"
+  definition: "categories that are only names, with no order."
+  example: "`game` holds Fortnite, Just Chatting, Art, and Hearthstone, and no arithmetic relates them."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/06%3A_Measurement_of_Constructs/6.03%3A_Levels_of_Measurement"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, s20-pilot-kappa-alpha, w08-measurement-codebook, w10-sample-pilot]
+
+- term: "Null hypothesis"
+  definition: "the claim that there is no real difference or relationship, only chance."
+  example: "gaming and non-gaming streams draw the same average audience."
+  source: "https://openstax.org/books/introductory-statistics-2e/pages/9-key-terms"
+  chapter: 1
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s02-science-of-storytelling, s25-inferential-stats, w01-orientation-storytelling]
+
+- term: "Observable indicator"
+  definition: "something a coder can see in the content that stands as evidence for an idea that cannot be seen directly."
+  example: "an at-mention, as evidence that a message is aimed at the streamer."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/06%3A_Measurement_of_Constructs/6.02%3A_Operationalization"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s14-operationalization-gap, w07-latent-operationalization]
+
+- term: "Operational definition"
+  definition: "the exact steps a coder follows to measure a variable, detailed enough that a stranger would get the same result."
+  example: "a message that at-mentions the channel name is coded \"directed at the streamer.\""
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/02%3A_Thinking_Like_a_Researcher/2.02%3A_Concepts_Constructs_and_Variables"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s14-operationalization-gap, w07-latent-operationalization]
+
+- term: "Operationalization"
+  definition: "turning an abstract idea into something you can actually observe and record."
+  example: "counting a message as aimed at the streamer when it tags the streamer's name."
+  source: "https://en.wikipedia.org/wiki/Operationalization"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s09-variables-hypotheses, s14-operationalization-gap, w05-variables-questions]
+
+- term: "Ordinal"
+  definition: "categories with a meaningful order, where the distances between them are not guaranteed equal."
+  example: "titles binned short, medium, and long, where short-to-medium need not match medium-to-long."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/06%3A_Measurement_of_Constructs/6.03%3A_Levels_of_Measurement"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, w08-measurement-codebook]
+
+- term: "p-value"
+  definition: "how likely a pattern at least this big would be if the null hypothesis were true. Below .05 is called *statistically significant*."
+  source: "https://openstax.org/books/introductory-statistics-2e/pages/9-key-terms"
+  chapter: 13
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s02-science-of-storytelling, s25-inferential-stats, w01-orientation-storytelling, w13-inferential]
+
+- term: "Package"
+  definition: "a bundle of functions, data, and help pages that adds to what R can do on its own."
+  example: "the course's v2v package adds the example Twitch data and a chart theme."
+  source: "https://r4ds.hadley.nz/intro.html"
+  chapter: 2
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s03-open-workspace, s21-wrangling-data, w02-open-workspace, w11-wrangling]
+
+- term: "Paradigm"
+  definition: "a shared set of beliefs about what reality is and how researchers can know it, which shapes how a study is designed."
+  example: "the social scientific paradigm treats chat as something you can observe and count."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/03%3A_The_Research_Process/3.01%3A_Paradigms_of_Social_Research"
+  chapter: 1
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s02-science-of-storytelling, w01-orientation-storytelling]
+
+- term: "Parasocial interaction"
+  definition: "an audience member's one-sided sense of a social relationship with a media figure, experienced as if it ran both ways."
+  example: "a viewer who feels they know a streamer they have never met."
+  source: "https://en.wikipedia.org/wiki/Parasocial_interaction"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s07-reading-annotating, s08-theory-as-a-lens, w04-annotating-theory]
+
+- term: "Pilot test"
+  definition: "a practice round, before any real coding, where you code a few items twice to see if your codebook's rules give the same answer both times."
+  example: "code twenty sampled messages on Monday, then again on Wednesday with Monday's codes hidden."
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s20-pilot-kappa-alpha, w10-sample-pilot]
+
+- term: "Pipe (`%>%`)"
+  definition: "read it as \"and then\"; it hands the result of one line to the next."
+  example: "`chat %>% filter(channel == \"bobross\")` takes the chat table, then keeps Bob Ross's messages."
+  source: "https://magrittr.tidyverse.org/"
+  chapter: 11
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s21-wrangling-data, w02-open-workspace, w11-wrangling]
+
+- term: "Population"
+  definition: "every case your conclusions are about, named by platform, accounts or outlets, and time period."
+  example: "the 1,690 channels present in both the chat and stream logs."
+  source: "https://openstax.org/books/introductory-statistics-2e/pages/1-1-definitions-of-statistics-probability-and-key-terms"
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s02-science-of-storytelling, s19-the-sample, w01-orientation-storytelling, w10-sample-pilot]
+
+- term: "Postdiction"
+  definition: "an explanation built from results you have already seen, which can generate a hypothesis but cannot test it."
+  example: "noticing that emote spam peaks during raids, then explaining why."
+  source: "https://doi.org/10.1073/pnas.1708274114"
+  chapter: 5
+  courses: ["MC 501"]
+  status: deck
+  decks: [w03-ethics-intelligence]
+
+- term: "Pre-registration"
+  definition: "writing down your research plan, including hypotheses, measures, and analysis, and filing it with a registry before you study the data."
+  example: "a dated plan stating which test you will run on which variables."
+  source: "https://www.cos.io/initiatives/prereg"
+  chapter: 6
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s11-prospectus-prereg, w01-orientation-storytelling]
+
+- term: "Prediction"
+  definition: "a hypothesis committed to before the data that will test it have been seen, so the test can fail."
+  example: "stating that non-gaming chats address the streamer more, then coding a new sample to check."
+  source: "https://doi.org/10.1073/pnas.1708274114"
+  courses: ["MC 501"]
+  status: deck
+  decks: [w03-ethics-intelligence]
+
+- term: "Provenance"
+  definition: "a record of where your data came from and everything done to it since, so a stranger could trace it back to its source."
+  example: "the platform, the channels, the dates, and how the messages were saved."
+  source: "https://en.wikipedia.org/wiki/Data_lineage"
+  chapter: 9
+  courses: ["MC 501"]
+  status: deck
+  decks: [w09-coding-provenance]
+
+- term: "Proxy"
+  definition: "something you can measure that stands in for something you cannot measure directly, chosen because the two closely track each other."
+  example: "hours watched standing in for attachment to a streamer."
+  source: "https://en.wikipedia.org/wiki/Proxy_(statistics)"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s10-research-questions, w05-variables-questions]
+
+- term: "Purposive sampling"
+  definition: "choosing cases on purpose, because you judge them the most useful for the question, rather than at random."
+  example: "picking the channels where viewers most often address the streamer."
+  source: "https://en.wikipedia.org/wiki/Judgment_sample"
+  chapter: 10
+  courses: ["MC 501"]
+  status: deck
+  decks: [w10-sample-pilot]
+
+- term: "Push"
+  definition: "send your commits from your computer to your repository on GitHub."
+  example: "**Sync Changes** in VS Code, which pushes your commits."
+  source: "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+  courses: ["MC 451"]
+  status: deck
+  decks: [s06-intelligence-gathering]
+
+- term: "Quarto"
+  definition: "an open-source publishing system that turns one file of text and code into a finished website, PDF, or paper."
+  example: "your White Paper is a single Quarto file."
+  source: "https://quarto.org/"
+  chapter: 2
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, w01-orientation-storytelling, w02-open-workspace]
+
+- term: "Quarto book"
+  definition: "a Quarto project that joins several `.qmd` files into one document with chapters."
+  example: "your White Paper, with one file for each section."
+  chapter: 14
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
+- term: "R"
+  definition: "a free language and environment for statistical computing and graphics."
+  example: "R counts how many messages each channel posted that week."
+  source: "https://www.r-project.org/about.html"
+  chapter: 2
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, w01-orientation-storytelling, w02-open-workspace]
+
+- term: "Raid"
+  definition: "on Twitch, a streamer ending a stream by sending their viewers to another live channel."
+  example: "a viewer count that jumps by hundreds in one minute."
+  source: "https://dev.twitch.tv/docs/api/reference/"
+  chapter: 7
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s03-open-workspace, w02-open-workspace]
+
+- term: "Ratio"
+  definition: "numbers with equal distances and a true zero, where zero means none at all."
+  example: "`viewers`, where zero means nobody is watching, so 28,000 really is twice the audience of 14,000."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/06%3A_Measurement_of_Constructs/6.03%3A_Levels_of_Measurement"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, w08-measurement-codebook]
+
+- term: "Raw agreement"
+  definition: "the share of items where the two passes gave the same code, before any correction for matches by chance."
+  example: "74 of 100 items match, so raw agreement is 74 percent."
+  source: "http://matthewlombard.com/reliability/"
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, s20-pilot-kappa-alpha, w08-measurement-codebook, w10-sample-pilot]
+
+- term: "RDS"
+  definition: "a file type for saving one R table exactly as it is, column types included."
+  example: "`twitch_analysis.RDS`, the table you save in Data Wrangling."
+  chapter: 11
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
+- term: "Registered Report"
+  definition: "a publishing format in which a journal peer-reviews a study's question, design, and analysis plan before the data are collected or analyzed, and accepts it in principle whatever the results."
+  example: "a chat study accepted on its plan, then published even though it found no difference."
+  source: "https://www.cos.io/initiatives/prereg"
+  courses: ["MC 501"]
+  status: deck
+  decks: [w03-ethics-intelligence]
+
+- term: "Regression"
+  definition: "a model that estimates how an outcome variable changes with one or more other variables."
+  example: "predicting message length from the hour of the day."
+  source: "https://en.wikipedia.org/wiki/Regression_analysis"
+  chapter: 13
+  courses: ["MC 501"]
+  status: deck
+  decks: [w13-inferential]
+
+- term: "Reliability"
+  definition: "the codebook gives the same code to the same item every time, whoever applies it and whenever."
+  example: "on both passes, a message that tags the streamer is coded \"directed at the streamer.\""
+  source: "https://openstax.org/books/psychology-2e/pages/2-key-terms"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s11-prospectus-prereg, s20-pilot-kappa-alpha, w06-prospectus-listening, w10-sample-pilot]
+
+- term: "Render"
+  definition: "telling Quarto to run the code in your document and build the finished file from it."
+  example: "change the data, render again, and every number in your paper updates."
+  source: "https://quarto.org/docs/get-started/hello/vscode.html"
+  chapter: 2
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, w02-open-workspace]
+
+- term: "renv"
+  definition: "an R package that records the exact version of every package your project uses in a file called `renv.lock`, so those same versions can be installed again later."
+  example: "the first pre-flight check compares your installed packages against `renv.lock`."
+  source: "https://rstudio.github.io/renv/articles/renv.html"
+  chapter: 2
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s27-the-publisher, w02-open-workspace]
+
+- term: "Replication"
+  definition: "running a study again with new data to see whether it reaches the same answer."
+  example: "the 270 researchers redid each study with new participants."
+  source: "https://www.nationalacademies.org/read/25303/chapter/6"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s03-open-workspace, w02-open-workspace]
+
+- term: "Repository (repo)"
+  definition: "a project folder that Git tracks, holding your files and the full history of every change to them."
+  example: "the `mc451-workspace` folder you build on Thursday."
+  source: "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+  chapter: 2
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s03-open-workspace, s04-project-setup-lab, w02-open-workspace]
+
+- term: "Representative"
+  definition: "a sample that gives a fair picture of every group your question is about."
+  example: "twenty streams that span big and small channels, gaming and art."
+  source: "https://en.wikipedia.org/wiki/Sampling_(statistics)"
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s13-manifest-latent, s19-the-sample, w10-sample-pilot]
+
+- term: "Reproducibility"
+  definition: "getting the same results again from the same data, the same code, and the same steps."
+  example: "anyone who renders your file on the example data gets your exact message counts."
+  source: "https://www.nationalacademies.org/read/25303/chapter/6"
+  chapter: 2
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, s03-open-workspace, w02-open-workspace]
+
+- term: "Research gap"
+  definition: "a question the published research has not yet answered, or has answered only in part, that a new study can take up."
+  example: "if studies of Twitch chat cover gaming streams but rarely non-gaming ones, that imbalance is a gap."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/03%3A_The_Research_Process/3.02%3A_Overview_of_the_Research_Process"
+  chapter: 4
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s06-intelligence-gathering, w03-ethics-intelligence]
+
+- term: "Research question (RQ)"
+  definition: "a question a study sets out to answer, written before you look at the data."
+  example: "does the share of messages aimed at the streamer differ between gaming and non-gaming streams?"
+  source: "https://en.wikipedia.org/wiki/Research_question"
+  chapter: 6
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s09-variables-hypotheses, w05-variables-questions]
+
+- term: "Researcher degrees of freedom"
+  definition: "the choices a researcher is free to make while collecting, analyzing, and reporting data, which, made after seeing the results, make it easy to find a significant result that is not real."
+  example: "deciding, after a comparison fails, to drop the shortest streams and run it again."
+  source: "https://doi.org/10.1177/0956797611417632"
+  chapter: 6
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s11-prospectus-prereg, w06-prospectus-listening]
+
+- term: "Residual"
+  definition: "the gap between a real value and the value the model predicts for it."
+  example: "if the model predicts 29 characters and the message has 400, the residual is 371."
+  chapter: 13
+  courses: ["MC 501"]
+  status: deck
+  decks: [w13-inferential]
+
+- term: "Respect for persons"
+  definition: "treating people as able to make their own decisions, and giving extra protection to people whose ability to decide is limited."
+  example: "the Facebook users were never asked whether they wanted to take part."
+  source: "https://en.wikisource.org/wiki/Belmont_Report"
+  chapter: 3
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Right-skewed"
+  definition: "most values are small and a few are huge, so a chart of them has a long tail to the right."
+  example: "a few giant channels and a long, thin tail of small ones."
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s19-the-sample, w10-sample-pilot]
+
+- term: "Rolling join"
+  definition: "a join whose key matches the nearest value instead of an exact one."
+  example: "each message takes the latest snapshot at or before its own time, because no snapshot shares a message's exact second."
+  courses: ["MC 451"]
+  status: deck
+  decks: [s22-wrangling-lab]
+
+- term: "Sample"
+  definition: "the smaller set of cases you actually study, chosen to stand in for the population."
+  example: "a few thousand messages drawn from the week's 21,964,296."
+  source: "https://www.abs.gov.au/statistics/understanding-statistics/statistical-terms-and-concepts/census-and-sample"
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, s19-the-sample, w10-sample-pilot]
+
+- term: "Sampling bias"
+  definition: "a way of drawing a sample in which some members of the population are more likely to be picked than others."
+  example: "studying only the biggest channels."
+  source: "https://openstax.org/books/introductory-statistics-2e/pages/1-key-terms"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s02-science-of-storytelling, w01-orientation-storytelling]
+
+- term: "Sampling frame"
+  definition: "the actual list of items you can draw your sample from."
+  example: "the 50-channel working corpus."
+  source: "https://en.wikipedia.org/wiki/Sampling_frame"
+  chapter: 10
+  courses: ["MC 501"]
+  status: deck
+  decks: [w06-prospectus-listening]
+
+- term: "Saturation"
+  definition: "the point at which more searching stops changing your understanding, because new sources keep pointing back to ones you already have."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/12%3A_Interpretive_Research/12.03%3A_Characteristics_of_Interpretive_Research"
+  chapter: 4
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s06-intelligence-gathering, w03-ethics-intelligence]
+
+- term: "Seed"
+  definition: "a number that fixes a random draw so it comes out the same every time."
+  example: "`set.seed(409)` gives you the same 1,350 messages on every run."
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s19-the-sample, w10-sample-pilot]
+
+- term: "Selective reporting"
+  definition: "running many analyses and reporting only the ones that came out the way you hoped, which distorts the literature."
+  example: "testing ten channels and writing up only the two that showed a difference."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/16%3A_Research_Ethics/16.01%3A_Ethical_Principles_in_Scientific_Research"
+  chapter: 3
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s05-ethics, w03-ethics-intelligence]
+
+- term: "Self-report"
+  definition: "data in which people describe their own feelings, attitudes, or behavior, usually in a survey or an interview."
+  example: "a viewer answering \"I watch to feel part of a community\" on a questionnaire."
+  source: "https://en.wikipedia.org/wiki/Self-report_study"
+  chapter: 4
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s07-reading-annotating, w04-annotating-theory]
+
+- term: "Sentiment"
+  definition: "the positive, negative, or neutral feeling a piece of text expresses."
+  example: "\"this stream is amazing\" carries positive sentiment."
+  source: "https://en.wikipedia.org/wiki/Sentiment_analysis"
+  chapter: 6
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s10-research-questions, w05-variables-questions]
+
+- term: "Simple random sampling"
+  definition: "every message has the same chance of being picked, like drawing names from a hat."
+  example: "R picks 1,000 messages from the whole chat table at random."
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s19-the-sample, w10-sample-pilot]
+
+- term: "Skew"
+  definition: "a lopsided shape. Right-skewed means most values are small and a few are very large, like message length here."
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s23-describing-data, w12-describing]
+
+- term: "Snapshot"
+  definition: "one record of one stream at one moment, taken about once a minute: its channel, title, game, viewer count, and time."
+  example: "xQc streaming Just Chatting to 19,381 viewers at one moment on November 18, 2018."
+  source: "https://github.com/AURA-Lab-SIUE/v2v-r/blob/main/R/data.R"
+  chapter: 1
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, s02-science-of-storytelling, w01-orientation-storytelling]
+
+- term: "Social desirability bias"
+  definition: "the tendency of people answering questions to give the answer that will look good to others, rather than the accurate one."
+  example: "viewers reporting fewer hours watched than they really spend."
+  source: "https://en.wikipedia.org/wiki/Social-desirability_bias"
+  chapter: 6
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s10-research-questions, w05-variables-questions]
+
+- term: "Social identity"
+  definition: "the part of a person's sense of self that comes from belonging to a group, which leads people to favor their own group over others."
+  example: "regulars who defend their streamer's community against a rival's."
+  source: "https://en.wikipedia.org/wiki/Social_identity_theory"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s08-theory-as-a-lens, w04-annotating-theory]
+
+- term: "Stability"
+  definition: "how closely your own codes match when you code the same items a second time, after a gap."
+  example: "re-coding 10 percent of the messages 48 hours later and comparing the two passes."
+  source: "https://en.wikipedia.org/wiki/Intra-rater_reliability"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s11-prospectus-prereg, s15-measurement-reliability, w06-prospectus-listening, w08-measurement-codebook]
+
+- term: "Stage"
+  definition: "mark which changed files go into your next commit."
+  example: "clicking the **+** beside `01-commit-your-work.qmd` in Source Control."
+  source: "https://docs.github.com/en/get-started/using-git/about-git"
+  courses: ["MC 451"]
+  status: deck
+  decks: [s06-intelligence-gathering]
+
+- term: "Standard deviation (sd)"
+  definition: "how far values typically sit from the mean."
+  example: "non-gaming chat's sd of 60.7 says its lengths are more spread out than gaming chat's 38.5."
+  chapter: 12
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s23-describing-data, w12-describing]
+
+- term: "Standard error"
+  definition: "how much an estimate, such as a group's mean, would shift from one sample to the next."
+  example: "a mean from a large group has a smaller standard error than one from a small group."
+  source: "https://en.wikipedia.org/wiki/Standard_error"
+  courses: ["MC 501"]
+  status: deck
+  decks: [w13-inferential]
+
+- term: "Standardized residual"
+  definition: "how far one cell of a table sits from the count you would expect if the two variables were unrelated; beyond about 2 or -2 stands out."
+  example: "far more \"reaction\" messages in gaming channels than expected."
+  chapter: 13
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
+- term: "Statistical power"
+  definition: "the chance your study detects an effect that is really there."
+  example: "with only 80 messages, a real but small gap between gaming and non-gaming chat could easily go unseen."
+  source: "https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00863/full"
+  chapter: 6
+  courses: ["MC 501"]
+  status: deck
+  decks: [w01-orientation-storytelling, w10-sample-pilot]
+
+- term: "Statistical significance"
+  definition: "a result whose *p*-value falls below a cutoff set in advance, usually .05; it does not say the result is large or important."
+  example: "with thousands of messages, a gap of one character can pass the cutoff."
+  chapter: 13
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
+- term: "Stratified sampling"
+  definition: "split the population into groups, called **strata** (one group is a **stratum**), then draw from each group separately."
+  example: "the working corpus draws channels from every chat-volume group, from the quietest to the busiest."
+  source: "https://openstax.org/books/introductory-statistics-2e/pages/1-key-terms"
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s02-science-of-storytelling, s19-the-sample, w01-orientation-storytelling, w10-sample-pilot]
+
+- term: "t-test"
+  definition: "a test of whether the averages of two groups differ by more than chance would explain."
+  example: "whether gaming and non-gaming chat messages differ in average length."
+  source: "https://en.wikipedia.org/wiki/Student%27s_t-test"
+  chapter: 13
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s25-inferential-stats, w08-measurement-codebook]
+
+- term: "Template"
+  definition: "a set of files already laid out, which you fill with your own work."
+  example: "`02-methods.qmd` already has a heading for each piece the Methods row grades."
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s27-the-publisher, w15-publisher-studio]
+
+- term: "Theory"
+  definition: "a set of connected ideas that explains and predicts why something happens, within stated limits."
+  example: "parasocial interaction explains why viewers talk to a streamer as if they knew them."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/02%3A_Thinking_Like_a_Researcher/2.04%3A_Theories_and_Models"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s02-science-of-storytelling, s08-theory-as-a-lens, w01-orientation-storytelling, w04-annotating-theory]
+
+- term: "Thick description"
+  definition: "a description of what people did that also records what it meant to them in context, so an outsider can understand it."
+  example: "noting that a wave of identical greetings was a raid arriving, not spam."
+  source: "https://en.wikipedia.org/wiki/Thick_description"
+  chapter: 7
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s12-structured-listening, w06-prospectus-listening]
+
+- term: "Tidyverse"
+  definition: "a collection of R packages for data science that share one design and are built to work together."
+  example: "`library(tidyverse)` loads its core packages at once, including dplyr for tables and ggplot2 for charts."
+  source: "https://www.tidyverse.org/"
+  chapter: 1
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s03-open-workspace, s21-wrangling-data, w02-open-workspace, w11-wrangling]
+
+- term: "Time series"
+  definition: "a set of measurements of the same thing taken one after another over time."
+  example: "four channels repeat across these ten rows, so each one's viewer count can be followed minute by minute."
+  source: "https://en.wikipedia.org/wiki/Time_series"
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s03-open-workspace, w02-open-workspace]
+
+- term: "Timestamp"
+  definition: "the date and time something happened."
+  example: "`1542578127023` is the first message's timestamp, 9:55 PM on November 18, 2018 (UTC)."
+  source: "https://en.wikipedia.org/wiki/Timestamp"
+  chapter: 11
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s21-wrangling-data, w02-open-workspace, w11-wrangling]
+
+- term: "Unbiased"
+  definition: "the way you pick favors no message over any other."
+  example: "a message from a quiet channel has the same chance as one from a giant channel."
+  chapter: 10
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s19-the-sample, w10-sample-pilot]
+
+- term: "Underpowered"
+  definition: "a sample too small to give the study a good chance of detecting the effect it looks for."
+  example: "80 messages, when a small effect would take far more to detect."
+  source: "https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00863/full"
+  chapter: 10
+  courses: ["MC 501"]
+  status: deck
+  decks: [w01-orientation-storytelling]
+
+- term: "Unit of analysis"
+  definition: "the one kind of thing each row of your coding sheet describes."
+  example: "in this method, one chat message."
+  source: "https://en.wikipedia.org/wiki/Unit_of_analysis"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s11-prospectus-prereg, s19-the-sample, w04-annotating-theory, w10-sample-pilot]
+
+- term: "Unix epoch time"
+  definition: "time counted from midnight UTC on January 1, 1970; this data counts it in milliseconds."
+  example: "1542578200214 is a moment on November 18, 2018."
+  source: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html"
+  chapter: 2
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s03-open-workspace, w02-open-workspace]
+
+- term: "Uses and gratifications"
+  definition: "a theory that audiences actively choose media to meet their own needs, such as information, relaxation, or social connection."
+  example: "a viewer who opens Twitch to feel part of a crowd."
+  source: "https://en.wikipedia.org/wiki/Uses_and_gratifications_theory"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s07-reading-annotating, s08-theory-as-a-lens, w04-annotating-theory]
+
+- term: "Valence"
+  definition: "how positive or negative a feeling is. **Arousal:** how calm or excited it is."
+  example: "\"lol nice\" reads as positive and calm, and \"LETS GOOOO\" as positive and excited."
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s10-research-questions, w05-variables-questions]
+
+- term: "Validity"
+  definition: "how well a measure captures the idea it claims to measure."
+  example: "whether counting at-mentions really captures who a message is aimed at."
+  source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/07%3A_Scale_Reliability_and_Validity/7.02%3A_Validity"
+  chapter: 8
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s15-measurement-reliability, w08-measurement-codebook]
+
+- term: "Variable"
+  definition: "something about a case that can change from one case to the next, where a case is one thing you study, such as one chat message."
+  example: "the `game` column says Fortnite for one stream and Just Chatting for another."
+  source: "https://openstax.org/books/introductory-statistics-2e/pages/1-1-definitions-of-statistics-probability-and-key-terms"
+  chapter: 5
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, s09-variables-hypotheses, s19-the-sample, s20-pilot-kappa-alpha, s21-wrangling-data, w01-orientation-storytelling, w05-variables-questions, w10-sample-pilot, w11-wrangling]
+
+- term: "VS Code"
+  definition: "a free code editor from Microsoft, where you write code and prose in one place."
+  example: "your White Paper's text and its R code open side by side in one window."
+  source: "https://code.visualstudio.com/docs/editing/getting-started/overview"
+  chapter: 1
+  courses: ["MC 451", "MC 501"]
+  status: deck
+  decks: [s01-orientation, w01-orientation-storytelling, w02-open-workspace]
+
+- term: "Vulnerable populations"
+  definition: "groups whose ability to give free and informed consent may be limited, such as children, prisoners, and people with impaired decision-making capacity, so federal rules require extra safeguards for them."
+  example: "a study that interviews teenage streamers."
+  source: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46"
+  chapter: 3
+  courses: ["MC 501"]
+  status: deck
+  decks: [w03-ethics-intelligence]
