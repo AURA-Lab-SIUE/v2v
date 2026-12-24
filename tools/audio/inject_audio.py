@@ -7,14 +7,16 @@ CH = pathlib.Path("/Volumes/One Touch/20-research/aura-lab/v2v-book/chapters")
 # The visibility div wraps the styled div. Quarto unwraps a .content-visible div
 # in HTML, so classes on that same div never reach the page and the CSS that
 # hides the off-view player stops matching (both players showed, 2026-10-13).
-BLOCK_TMPL = ''':::: {{.content-visible unless-format="epub"}}
+BLOCK_TMPL = ''':::: {{.content-visible when-format="html" unless-format="epub"}}
 ::: {{.chapter-audio}}
-[Listen in Dr. Leith's voice]{{.audio-label}}
+[Listen to this chapter]{{.audio-label}}
 
 ```{{=html}}
 <audio class="v2v-audio v2v-audio-ug" controls preload="none"><source src="../audio/{stem}-ug.mp3" type="audio/mpeg">Your browser does not support audio.</audio>
 <audio class="v2v-audio v2v-audio-grad" controls preload="none"><source src="../audio/{stem}-grad.mp3" type="audio/mpeg">Your browser does not support audio.</audio>
 ```
+
+[Read by an AI clone of the author's voice. [About the recordings](../index.qmd#audio-recordings)]{{.audio-note}}
 
 :::
 ::::
