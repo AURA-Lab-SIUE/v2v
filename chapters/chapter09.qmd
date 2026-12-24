@@ -6,7 +6,7 @@ title: "Chapter 9: The rulebook and first workspace"
 ::: {.chapter-audio}
 [Listen to this chapter]{.audio-label}
 
-[The narration is an AI voice trained on Dr. Leith's recordings. The words are his.]{.audio-note}
+[This narration is an AI voice trained on Alex P. Leith's own recordings.]{.audio-note}
 
 ```{=html}
 <audio class="v2v-audio v2v-audio-ug" controls preload="none"><source src="../audio/ch09-ug.mp3" type="audio/mpeg">Your browser does not support audio.</audio>
