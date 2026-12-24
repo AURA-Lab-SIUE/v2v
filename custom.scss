@@ -641,6 +641,18 @@ aside {
 // ============================================================
 // Code-tools / "Report an issue" buttons in title bar
 // ============================================================
+// On a phone, a long word in the title pushed the Code button past the edge
+// and the whole page scrolled sideways.
+@media (max-width: 767.98px) {
+  .quarto-title-block .quarto-title h1.title,
+  .quarto-title .quarto-title-block h1.title {
+    font-size: 2.35rem !important;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .quarto-title .quarto-title-block > div { flex-wrap: wrap; }
+}
+
 .code-tools-button,
 .quarto-issue-link,
 .quarto-code-links a {
