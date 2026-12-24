@@ -11,12 +11,12 @@ BLOCK_TMPL = ''':::: {{.content-visible when-format="html" unless-format="epub"}
 ::: {{.chapter-audio}}
 [Listen to this chapter]{{.audio-label}}
 
-[This narration is an AI voice trained on Alex P. Leith's own recordings.]{{.audio-note}}
-
 ```{{=html}}
 <audio class="v2v-audio v2v-audio-ug" controls preload="none"><source src="../audio/{stem}-ug.mp3" type="audio/mpeg">Your browser does not support audio.</audio>
 <audio class="v2v-audio v2v-audio-grad" controls preload="none"><source src="../audio/{stem}-grad.mp3" type="audio/mpeg">Your browser does not support audio.</audio>
 ```
+
+[Read by an AI clone of the author's voice. [About the recordings](../index.qmd#audio-recordings)]{{.audio-note}}
 
 :::
 ::::

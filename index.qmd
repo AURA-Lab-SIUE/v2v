@@ -13,6 +13,12 @@ V2V is a methods package, not a textbook with bonuses. The book you are reading 
 - **`v2v` R package**: friction-reducing helpers that make chapter exercises one-line calls instead of multi-step setup.
 - **R Companion**: a VS Code extension that checks your R setup, installs what is missing, and explains common R errors in plain English.
 
+::: {.audio-disclosure}
+## Audio Recordings {#audio-recordings}
+
+Each chapter of the online book begins with an audio recording, for readers who prefer to listen and for those who need to. The voice in these recordings is an AI clone of my own. It was built from recordings of my prior lectures, and AI renders all of the audio in this book.
+:::
+
 ```{r}
 #| label: install-cite-facts
 #| include: false

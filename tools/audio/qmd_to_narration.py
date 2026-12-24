@@ -13,7 +13,8 @@ Rules:
   - Fenced code blocks -> dropped (the prose already carries the concept).
   - Figures -> read from caption (fallback fig-alt), prefixed "Figure.".
   - Callout divs -> read as prose.
-  - The player's own label and note (.chapter-audio) -> dropped.
+  - The player's own label and note (.chapter-audio) and the introduction's
+    paragraph about the recordings (.audio-disclosure) -> dropped.
   - Inline: parenthetical citations, markdown emphasis, links, URLs stripped.
 Two tracks from one parse:
   undergrad = [s for s in segments if not s["grad"]]
@@ -111,8 +112,8 @@ def parse(path: pathlib.Path):
             i += 1
             continue
 
-        # the audio player's label and note are for the page, not the narration
-        if any('chapter-audio' in c for c in div_stack):
+        # words about the recordings are for the page, not the narration
+        if any('chapter-audio' in c or 'audio-disclosure' in c for c in div_stack):
             i += 1
             continue
 
