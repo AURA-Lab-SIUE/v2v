@@ -5,7 +5,8 @@ Emits JSON: {"chapter","title","segments":[{"type","text","grad"}]}
   type: "heading" | "para" | "figure"
   grad: True if the segment lives inside a .graduate-extension div
 Rules:
-  - YAML front matter dropped; title -> first heading segment.
+  - YAML front matter dropped; title -> first heading segment, with the chapter
+    number as a word and a period after it (see spoken_title).
   - ## References and everything after it -> dropped (both tracks).
   - Graduate-extension asides -> emitted with grad=True (undergrad track filters
     them out; grad track keeps them). A "Graduate readings" subsection (the
@@ -38,6 +39,20 @@ def clean(t: str) -> str:
     t = re.sub(r'\s+', ' ', t).strip()
     return t
 
+NUMBERS = ('zero one two three four five six seven eight nine ten eleven twelve '
+           'thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty').split()
+
+def spoken_title(title: str) -> str:
+    # The voice misreads a digit before a colon: "Chapter 3:" is heard as
+    # "Chapter thirty". "Chapter three." is heard correctly.
+    m = re.match(r'Chapter (\d+):\s*(.+)$', title)
+    if not m or int(m.group(1)) >= len(NUMBERS):
+        return title
+    rest = m.group(2)
+    if not rest.endswith(('.', '!', '?')):
+        rest += '.'
+    return f'Chapter {NUMBERS[int(m.group(1))]}. {rest}'
+
 def fig_text(block: str) -> str:
     cap = re.match(r'!\[([^\]]*)\]', block)
     caption = cap.group(1).strip() if cap else ''
@@ -63,7 +78,7 @@ def parse(path: pathlib.Path):
         raw = raw[m.end():]
 
     lines = raw.split('\n')
-    segments = [{"type": "heading", "text": clean(title), "grad": False}]
+    segments = [{"type": "heading", "text": spoken_title(clean(title)), "grad": False}]
     i, n = 0, len(lines)
     div_stack = []                 # classes of open ::: divs
     in_code = False
