@@ -574,6 +574,18 @@ table {
   }
 }
 
+// The box a table scrolls in when it is wider than the page (script in _quarto.yml)
+.table-scroll {
+  overflow-x: auto;
+  margin: 2rem 0;
+
+  > table { margin: 0; }
+  &:focus-visible { outline: 3px solid $maroon; outline-offset: 2px; }
+}
+
+// A long web address in a reference breaks across lines instead of widening the page
+#references { overflow-wrap: anywhere; }
+
 // ============================================================
 // Lists
 // ============================================================
