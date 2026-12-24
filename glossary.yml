@@ -254,7 +254,7 @@
   decks: [s15-measurement-reliability, w08-measurement-codebook]
 
 - term: "Content analysis"
-  definition: "the systematic study of messages; in its quantitative form, the one this course uses, you sort each message into categories by written rules so the results can be counted."
+  definition: "the systematic study of messages, in two forms: the quantitative form sorts each message into categories by written rules so the results can be counted, and the qualitative form reads the messages to say what they mean in context."
   example: "marking each chat message as aimed at the streamer, at another viewer, or at the whole room, then counting each kind."
   source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/13%3A_Qualitative_Analysis/13.02%3A_Content_Analysis"
   chapter: 1
@@ -360,7 +360,7 @@
   decks: [s21-wrangling-data, w02-open-workspace, w11-wrangling]
 
 - term: "Debriefing"
-  definition: "telling participants, right after data collection, what the study's real purpose was and what risks it posed to them."
+  definition: "telling participants, right after data collection, what the study's real purpose was and what risks it posed to them, and letting them withdraw their data."
   example: "Milgram's participants learned afterward that the shocks were not real."
   source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/16%3A_Research_Ethics/16.01%3A_Ethical_Principles_in_Scientific_Research"
   chapter: 3
@@ -557,7 +557,7 @@
   decks: [s17-coding-the-codebook, w09-coding-provenance]
 
 - term: "Garden of forking paths"
-  definition: "the many defensible choices made during an analysis, each of which could have gone another way, which together raise the chance of a false positive with no conscious fishing at all (Gelman & Loken, 2014)."
+  definition: "the many defensible choices made during an analysis, each of which could have gone another way, which together raise the chance of a false positive with no conscious fishing at all (Gelman & Loken, 2013)."
   example: "deciding after seeing the data whether to drop bot messages."
   source: "https://en.wikipedia.org/wiki/Forking_paths_problem"
   chapter: 1
@@ -1019,7 +1019,7 @@
 
 - term: "Quarto"
   definition: "an open-source publishing system that turns one file of text and code into a finished website, PDF, or paper."
-  example: "your White Paper is a single Quarto file."
+  example: "your White Paper is a set of Quarto files, one for each section, built into one document."
   source: "https://quarto.org/"
   chapter: 2
   courses: ["MC 451", "MC 501"]
@@ -1087,7 +1087,7 @@
 
 - term: "Regression"
   definition: "a model that estimates how an outcome variable changes with one or more other variables."
-  example: "predicting message length from the hour of the day."
+  example: "estimating how much message length changes with gaming status; gaming channels run about five characters shorter."
   source: "https://en.wikipedia.org/wiki/Regression_analysis"
   chapter: 13
   courses: ["MC 501"]
@@ -1158,7 +1158,7 @@
   decks: [s01-orientation, s03-open-workspace, w02-open-workspace]
 
 - term: "Research gap"
-  definition: "a question the published research has not yet answered, or has answered only in part, that a new study can take up."
+  definition: "a question the published research has not yet answered, has answered only in part, or has answered in conflicting ways, that a new study can take up."
   example: "if studies of Twitch chat cover gaming streams but rarely non-gaming ones, that imbalance is a gap."
   source: "https://socialsci.libretexts.org/Bookshelves/Social_Work_and_Human_Services/Social_Science_Research_-_Principles_Methods_and_Practices_(Bhattacherjee)/03%3A_The_Research_Process/3.02%3A_Overview_of_the_Research_Process"
   chapter: 4
@@ -1237,7 +1237,7 @@
 
 - term: "Sampling frame"
   definition: "the actual list of items you can draw your sample from."
-  example: "the 50-channel working corpus."
+  example: "the chat log the collector saved, which misses messages that moderators deleted first."
   source: "https://en.wikipedia.org/wiki/Sampling_frame"
   chapter: 10
   courses: ["MC 501"]
@@ -1382,7 +1382,7 @@
 
 - term: "Statistical significance"
   definition: "a result whose *p*-value falls below a cutoff set in advance, usually .05; it does not say the result is large or important."
-  example: "with thousands of messages, a gap of one character can pass the cutoff."
+  example: "the five-character gap between gaming and non-gaming messages passes the cutoff, and its effect size is negligible."
   chapter: 13
   courses: ["MC 451", "MC 501"]
   status: approved
