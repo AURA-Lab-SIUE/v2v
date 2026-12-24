@@ -139,6 +139,37 @@ format:
           });
         });
         </script>
+        <script>
+        /* A table wider than the page scrolls inside its own box, so the page itself does not
+           (WCAG 1.4.10). While a box scrolls it takes keyboard focus and has a name (2.1.1,
+           4.1.2). role="group", not "region", keeps tables out of the landmark list. */
+        document.addEventListener('DOMContentLoaded', function () {
+          function mark(box) {
+            if (box.scrollWidth > box.clientWidth + 1) {
+              box.setAttribute('tabindex', '0');
+              box.setAttribute('role', 'group');
+              box.setAttribute('aria-label', box.dataset.label);
+            } else {
+              ['tabindex', 'role', 'aria-label'].forEach(function (a) { box.removeAttribute(a); });
+            }
+          }
+          /* also fires when the graduate edition shows a hidden table */
+          var watch = window.ResizeObserver && new ResizeObserver(function (seen) {
+            seen.forEach(function (s) { mark(s.target); });
+          });
+          document.querySelectorAll('main table').forEach(function (t) {
+            var box = document.createElement('div');
+            var part = t.closest('section');
+            var name = t.caption || (part && part.querySelector('h1, h2, h3, h4, h5, h6'));
+            box.className = 'table-scroll';
+            box.dataset.label = 'Table, scrolls sideways' + (name ? ': ' + name.textContent.trim() : '');
+            t.parentNode.insertBefore(box, t);
+            box.appendChild(t);
+            mark(box);
+            if (watch) watch.observe(box);
+          });
+        });
+        </script>
   # Typst, NOT LaTeX. A LaTeX PDF is UNTAGGED - no /StructTreeRoot, no /Alt -
   # so every fig-alt in this book would be silently discarded in the PDF and
   # Ally would score it red no matter how clean the source is. Typst emits a
