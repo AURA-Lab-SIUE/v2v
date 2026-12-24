@@ -154,4 +154,4 @@ Two parts of the repository are not covered by that license. The chapter narrati
 
 ## Citation
 
-> Leith, A. P. (2026). *Vibes to Variables: A Methods Package for Students New to Research, Stats, and Code* (3rd ed.). SIUE AURA Lab. <https://aura-lab.siue.edu/v2v/>
+> Leith, A. P. (2026). *Vibes to Variables: A Methods Package for Students New to Research, Stats, and Code* (3rd ed.). SIUE AURA Lab. <https://doi.org/10.5281/zenodo.25584433>
