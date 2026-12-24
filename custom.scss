@@ -755,6 +755,13 @@ body.show-grad-ext .graduate-extension { display: block; }
   color: $red;
   margin-bottom: 0.45rem;
 }
+.chapter-audio .audio-note {
+  display: block;
+  font-family: $font-family-sans-serif;
+  font-size: 0.85rem;
+  color: $ink;
+  margin-bottom: 0.45rem;
+}
 .chapter-audio .v2v-audio {
   width: 100%;
   max-width: 540px;
