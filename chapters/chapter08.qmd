@@ -180,7 +180,7 @@ Chapter 9 is first contact with the data inside R. You have a research question,
 
 ## References
 
-Krippendorff, K. (2018). _Content analysis: An introduction to its methodology_ (4th ed.). SAGE Publications.
+Krippendorff, K. (2019). _Content analysis: An introduction to its methodology_ (4th ed.). SAGE Publications.
 
 Neuendorf, K. A. (2017). _The content analysis guidebook_ (2nd ed.). SAGE Publications.
 
