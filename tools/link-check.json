@@ -1,0 +1,6 @@
+{
+  "dir": "docs",
+  "site": "https://aura-lab.siue.edu/v2v/",
+  "also": ["https://aura-lab-siue.github.io/v2v/"],
+  "other": ["v2v-hub", "v2v-r"]
+}
