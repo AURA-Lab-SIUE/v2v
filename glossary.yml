@@ -471,6 +471,13 @@
   status: deck
   decks: [s10-research-questions, w01-orientation-storytelling, w05-variables-questions]
 
+- term: "Explorer"
+  definition: "the list of files and folders on the left side of VS Code. It shows what is in the folder you have open. File Explorer, the Windows program, is something else."
+  example: "clicking `README.md` in the Explorer opens that file."
+  source: "https://code.visualstudio.com/docs/editing/getting-started/userinterface"
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
 - term: "Fabrication"
   definition: "making up data or results and reporting them. **Falsification:** manipulating research materials or processes, or changing or leaving out data or results, so the research record is no longer accurate."
   example: "inventing coded messages, or quietly dropping the ones that weaken your result."
@@ -1042,6 +1049,13 @@
   status: deck
   decks: [s01-orientation, w01-orientation-storytelling, w02-open-workspace]
 
+- term: "R console"
+  definition: "the place where you type R code and R prints its answers. In VS Code it opens in the same panel as the Terminal. R is ready when the last line is only `>`."
+  example: "typing `2 + 2` and pressing Enter prints `[1] 4`."
+  source: "https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Using-R-interactively"
+  courses: ["MC 451", "MC 501"]
+  status: approved
+
 - term: "Raid"
   definition: "on Twitch, a streamer ending a stream by sending their viewers to another live channel."
   example: "a viewer count that jumps by hundreds in one minute."
@@ -1411,6 +1425,13 @@
   courses: ["MC 451", "MC 501"]
   status: deck
   decks: [s27-the-publisher, w15-publisher-studio]
+
+- term: "Terminal"
+  definition: "the panel at the bottom of VS Code where you type commands for your computer, such as `git pull`. It does not run R code unless R is open in it."
+  example: "typing `pwd` in the Terminal prints the folder you are in."
+  source: "https://code.visualstudio.com/docs/terminal/getting-started"
+  courses: ["MC 451", "MC 501"]
+  status: approved
 
 - term: "Theory"
   definition: "a set of connected ideas that explains and predicts why something happens, within stated limits."
