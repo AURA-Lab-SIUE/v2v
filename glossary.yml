@@ -62,7 +62,7 @@
 
 - term: "Beneficence"
   definition: "the duty to do no harm, and to make a study's possible benefits as large, and its possible harms as small, as you can."
-  example: "quoting chat messages without usernames, so no viewer is singled out."
+  example: "paraphrasing chat messages and leaving out usernames, so no viewer is singled out."
   source: "https://en.wikisource.org/wiki/Belmont_Report"
   chapter: 3
   courses: ["MC 451", "MC 501"]
@@ -1347,7 +1347,7 @@
 
 - term: "Stability"
   definition: "how closely your own codes match when you code the same items a second time, after a gap."
-  example: "re-coding 10 percent of the messages 48 hours later and comparing the two passes."
+  example: "re-coding your pilot messages 48 hours later and comparing the two passes."
   source: "https://en.wikipedia.org/wiki/Intra-rater_reliability"
   chapter: 8
   courses: ["MC 451", "MC 501"]
