@@ -62,7 +62,7 @@
 
 - term: "Beneficence"
   definition: "the duty to do no harm, and to make a study's possible benefits as large, and its possible harms as small, as you can."
-  example: "quoting chat messages without usernames, so no viewer is singled out."
+  example: "paraphrasing chat messages and leaving out usernames, so no viewer is singled out."
   source: "https://en.wikisource.org/wiki/Belmont_Report"
   chapter: 3
   courses: ["MC 451", "MC 501"]
@@ -470,6 +470,13 @@
   courses: ["MC 451", "MC 501"]
   status: deck
   decks: [s10-research-questions, w01-orientation-storytelling, w05-variables-questions]
+
+- term: "Explorer"
+  definition: "the list of files and folders on the left side of VS Code. It shows what is in the folder you have open. File Explorer, the Windows program, is something else."
+  example: "clicking `README.md` in the Explorer opens that file."
+  source: "https://code.visualstudio.com/docs/editing/getting-started/userinterface"
+  courses: ["MC 451", "MC 501"]
+  status: approved
 
 - term: "Fabrication"
   definition: "making up data or results and reporting them. **Falsification:** manipulating research materials or processes, or changing or leaving out data or results, so the research record is no longer accurate."
@@ -965,7 +972,7 @@
   decks: [w03-ethics-intelligence]
 
 - term: "Pre-registration"
-  definition: "writing down your research plan, including hypotheses, measures, and analysis, and filing it with a registry before you study the data."
+  definition: "writing down your research plan, including hypotheses, measures, and analysis, and saving a dated copy of it before you study the data."
   example: "a dated plan stating which test you will run on which variables."
   source: "https://www.cos.io/initiatives/prereg"
   chapter: 6
@@ -1041,6 +1048,13 @@
   courses: ["MC 451", "MC 501"]
   status: deck
   decks: [s01-orientation, w01-orientation-storytelling, w02-open-workspace]
+
+- term: "R console"
+  definition: "the place where you type R code and R prints its answers. In VS Code it opens in the same panel as the Terminal. R is ready when the last line is only `>`."
+  example: "typing `2 + 2` and pressing Enter prints `[1] 4`."
+  source: "https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Using-R-interactively"
+  courses: ["MC 451", "MC 501"]
+  status: approved
 
 - term: "Raid"
   definition: "on Twitch, a streamer ending a stream by sending their viewers to another live channel."
@@ -1333,7 +1347,7 @@
 
 - term: "Stability"
   definition: "how closely your own codes match when you code the same items a second time, after a gap."
-  example: "re-coding 10 percent of the messages 48 hours later and comparing the two passes."
+  example: "re-coding your pilot messages 48 hours later and comparing the two passes."
   source: "https://en.wikipedia.org/wiki/Intra-rater_reliability"
   chapter: 8
   courses: ["MC 451", "MC 501"]
@@ -1411,6 +1425,13 @@
   courses: ["MC 451", "MC 501"]
   status: deck
   decks: [s27-the-publisher, w15-publisher-studio]
+
+- term: "Terminal"
+  definition: "the panel at the bottom of VS Code where you type commands for your computer, such as `git pull`. It does not run R code unless R is open in it."
+  example: "typing `pwd` in the Terminal prints the folder you are in."
+  source: "https://code.visualstudio.com/docs/terminal/getting-started"
+  courses: ["MC 451", "MC 501"]
+  status: approved
 
 - term: "Theory"
   definition: "a set of connected ideas that explains and predicts why something happens, within stated limits."

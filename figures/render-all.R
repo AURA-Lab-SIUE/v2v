@@ -144,7 +144,7 @@ fig_ch12_1 <- function(d) {
     geom_line(linewidth = 0.9) +
     scale_colour_v2v() +
     labs(title = "Concurrent viewers by game category",
-         x = "Date (UTC, six-hour buckets)", y = "Total viewers in bucket",
+         x = "Date (UTC, six-hour buckets)", y = "Viewer counts summed over snapshots",
          colour = "Category", linetype = "Category") +
     theme_v2v()
   save_fig(p, "fig12-1-viewers-by-game.png")
