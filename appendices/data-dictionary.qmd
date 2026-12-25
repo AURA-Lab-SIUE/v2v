@@ -59,7 +59,7 @@ These channels appear in named-vignette worked examples throughout the textbook:
 | `loltyler1` | League of Legends | MOBA; peak audience in the focal set (78,340 concurrent viewers) |
 | `disguisedtoast` | Pokemon Let's Go | Pokemon Let's Go launched November 16, 2018, two days before the collection window opened |
 | `giantwaffle` | Rocket League | Esports-adjacent; more snapshots than any other anchor except `bobross` |
-| `bobross` | Art | Non-gaming contrast. The late painter's PBS series, on a continuous Twitch loop since November 2015 |
+| `bobross` | Art | Non-gaming contrast. The late painter's PBS series, on the collector's list in 91 percent of the minutes it recorded |
 
 ## The 42 stratified additions
 

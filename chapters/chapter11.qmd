@@ -143,7 +143,7 @@ chat_streams %>%
 2 TRUE           11
 ```
 
-Eleven messages arrived before their channel's first snapshot, so they carry `NA` for the stream columns. `left_join()` keeps every message, and `join_by(channel, closest(ts >= snapshot_ts))` is the key. It is a **rolling join**: snapshots come about once a minute and messages every second, so the key is not an exact match but "the nearest earlier snapshot on the same channel." Both tables needed the `ts` column for that, which is why the conversion above ran on `streams` as well as `chat`. The same two blocks join any pair of tables where one records moments and the other records states, with your own table and column names in place of these. The v2v package keeps `join_chat_streams()` as a deprecated shortcut for work already written with it.
+Eleven messages arrived before their channel's first snapshot, so they carry `NA` for the stream columns. `left_join()` keeps every message, and `join_by(channel, closest(ts >= snapshot_ts))` is the key. It is a **rolling join**: snapshots come about once a minute and a message can come at any second, so the key is not an exact match but "the nearest earlier snapshot on the same channel." Both tables needed the `ts` column for that, which is why the conversion above ran on `streams` as well as `chat`. The same two blocks join any pair of tables where one records moments and the other records states, with your own table and column names in place of these. The v2v package keeps `join_chat_streams()` as a deprecated shortcut for work already written with it.
 
 ## Labeling gaming and non-gaming
 
