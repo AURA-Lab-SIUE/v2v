@@ -125,10 +125,10 @@ It means this: if gaming and non-gaming chat truly had the same mean message len
 
 That convention deserves a note of its own. The .05 threshold is exactly that, a convention, with no deep justification; a p-value of .049 and one of .051 describe almost identical evidence, and treating one as a discovery and the other as a non-event is a habit the field is right to question (Wasserstein & Lazar, 2016).
 
-What matters more is being precise about what the p-value does not say. It is not the probability that the null hypothesis is true; the null is either true or false, and the p-value is a statement about data, not about hypotheses. It is not the probability that the result is a fluke. And, most important for what follows, it is not a measure of how large the difference is, or of how much the difference matters. A small p-value says the gap is probably not zero. It says nothing at all about whether the gap is big.
+What matters more is being precise about what the p-value does not say. It is not the probability that the null hypothesis is true; the null is either true or false, and the p-value is a statement about data, not about hypotheses. It is not the probability that the result is a fluke. And, most important for what follows, it is not a measure of how large the difference is, or of how much the difference matters. A small p-value says the data would be surprising if the gap were zero. It says nothing at all about whether the gap is big.
 
 ::: {.graduate-extension}
-**Justify your α.** The .05 threshold is a convention, not a law. Run ten tests on one dataset without correction and you expect at least one false positive by chance alone, so declaring the number of tests and any correction procedure in advance, as pre-registration requires, is what keeps that inflation in check. Report the α you chose, state why it fits your design, and apply it consistently. The American Statistical Association's guidance frames the deeper point, that a threshold is a convention rather than a verdict:
+**Justify your α.** The .05 threshold is a convention, not a law. Run ten independent tests where nothing is going on, without correction, and there is about a 40 percent chance of at least one false positive, so declaring the number of tests and any correction procedure in advance, as pre-registration requires, is what keeps that inflation in check. Report the α you chose, state why it fits your design, and apply it consistently. The American Statistical Association's guidance frames the deeper point, that a threshold is a convention rather than a verdict:
 
 > "Scientific conclusions and business or policy decisions should not be based only on whether a p-value passes a specific threshold."
 >
@@ -143,29 +143,29 @@ For that, the p-value has to hand the question to a different number: an **effec
 
 A p-value answers "is there a difference." An effect size answers "how much of one." The effect size for a gap between two means is **Cohen's d**, and it works by expressing the gap not in raw characters but in units of how much the data naturally vary. The output reports a Cohen's d of 0.13 (-0.13 with gaming listed first), with a 95% confidence interval from 0.09 to 0.16.
 
-To read that number, it needs a yardstick, and the standard one comes from Jacob Cohen (1988), who proposed rough benchmarks: a d around 0.2 is a small effect, around 0.5 a medium one, and around 0.8 a large one. A d of 0.13, smaller than even the "small" benchmark, falls into the range usually called negligible. The difference between gaming and non-gaming message length is real, in the sense that the test ruled out chance, and it is also trivially small.
+To read that number, it needs a yardstick, and the standard one comes from Jacob Cohen (1988), who proposed rough benchmarks: a d around 0.2 is a small effect, around 0.5 a medium one, and around 0.8 a large one. Those labels are a fallback for when there are no related findings to compare with (Lakens, 2013). Say what the difference is in the units of your material, too. A d of 0.13, smaller than even the "small" benchmark, falls into the range usually called negligible. The difference between gaming and non-gaming message length is statistically significant, in the sense that a gap this large would be rare if the true gap were zero, and it is also trivially small.
 
-This is worth dwelling on, because it sounds like a contradiction and is not. The raw gap is about five characters, roughly fifteen percent of the non-gaming average, and fifteen percent does not sound negligible. But Cohen's d measures the gap against the spread of the data, and message lengths vary enormously, with standard deviations of thirty-eight and sixty-one characters. A five-character difference set against that much variation is a ripple. The percentage sounds substantial; the effect size, which is the honest comparison, is not.
+This is worth dwelling on, because it sounds like a contradiction and is not. The raw gap is about five characters, roughly fifteen percent of the non-gaming average, and fifteen percent does not sound negligible. But Cohen's d measures the gap against the spread of the data, and message lengths vary enormously, with standard deviations of thirty-eight and sixty-one characters. A five-character difference set against that much variation is a ripple. The percentage sounds substantial; the effect size is not.
 
 ![](../images/fig13-1-overlap-effect-size.png){fig-alt="Two message-length density curves, one for gaming channels and one for non-gaming channels, drawn over an axis from zero to 150 characters. The curves rise to nearly the same peak below 20 characters and decay along nearly the same path; two vertical lines mark the group means at 28.5 and 33.7 characters, visibly close together. The five-character gap between the means, set against standard deviations of 38 and 61, is Cohen's d of 0.13: the distributions all but coincide."}
 
 That leaves one question: how did a negligible difference come back statistically significant at all? The answer is the sample size. The test ran on 34,762 messages, and with a sample that large, a hypothesis test can detect a difference far too small to care about. This is the rule to carry forward: a large enough sample will make almost any difference, however tiny, statistically significant. Significance and size are different questions, and big samples pull them apart.
 
 ::: {.graduate-extension}
-**Power and the strength of a claim.** Sample size cuts the other way too. A significant result from a well-powered study (at least 80%) is stronger evidence than the same result from an underpowered one: underpowered studies that reach significance do so partly through sampling variation, which inflates the effect-size estimate. The report carries two numbers beyond *p*. The first is the confidence interval on the effect: here the 95% interval on the difference in means runs from 3.14 to 7.28 characters, so the gap is pinned down tightly even though it is small. The second is a **sensitivity analysis**: the smallest effect this sample could have detected at 80% power. With 31,305 and 3,457 messages, that is about *d* = 0.05, computed from the two group sizes:
+**Power and the strength of a claim.** Sample size cuts the other way too. A significant result from a well-powered study (at least 80%) is stronger evidence than the same result from an underpowered one: underpowered studies that reach significance do so partly through sampling variation, which inflates the effect-size estimate. The report carries two numbers beyond *p*. The first is the confidence interval on the effect: here the 95% interval on the difference in means runs from 3.14 to 7.28 characters, so the interval is narrow. It treats every message as independent, though, and the assumptions below take that up. The second is a **sensitivity analysis**: the smallest effect this sample could have detected at 80% power. With 31,305 and 3,457 messages, that is about *d* = 0.05, computed from the two group sizes:
 
 ```r
 (qnorm(0.975) + qnorm(0.80)) * sqrt(1 / 31305 + 1 / 3457)
 ```
 
-Read it as a statement about what a null result would have meant: had the test come back non-significant, the sample was large enough that any true difference above about a twentieth of a standard deviation would probably have shown, so the null would have been informative. A study of 60 messages could say no such thing, and its null result would mean only that it could not tell. Report the detectable effect for your own design alongside the *p*-value, and say what it means for a null result; a generic "80 percent power" with no link to your sample sizes is not a power statement.
+Read it as a statement about what a null result would have meant: had the test come back non-significant, the sample was large enough that any true difference above about a twentieth of a standard deviation would probably have shown, so the null would have been informative. A study of 60 messages could say no such thing, and its null result would mean only that it could not tell. That figure, too, assumes that the messages are independent. Report the detectable effect for your own design alongside the *p*-value, and say what it means for a null result; a generic "80 percent power" with no link to your sample sizes is not a power statement.
 
-**The assumptions underneath the t-test.** The test assumes independent observations, similar spread in the two groups, and either roughly normal data within each group or a sample large enough that the mean's distribution is normal anyway. Check each with the diagnostic shown. Spread: the standard deviations of 60.7 and 38.5 from the summary above differ, so the Welch version is used, which drops that assumption. Normality: the histogram shows strong right skew in both groups, which the sample size absorbs for the mean, though not for any claim about individual messages. Independence is the one that fails here and cannot be fixed by a different test: messages from the same channel are not independent of each other, and the section at the end of this chapter is about what that costs. State what you did about each assumption that fails, not only that you checked it.
+**The assumptions underneath the t-test.** The test assumes independent observations, similar spread in the two groups, and either roughly normal data within each group or a sample large enough that the mean's distribution is normal anyway. Check each with the diagnostic shown. Spread: the standard deviations of 60.7 and 38.5 from the summary above differ, so the Welch version is used, which drops that assumption. Normality: the histogram shows strong right skew in both groups, which the sample size absorbs for the mean, though not for any claim about individual messages. Independence is the one that fails here: messages from the same channel are not independent of each other, and the section at the end of this chapter is about what that costs. Fixing it takes a test that allows for the channel, such as one that compares channel averages. State what you did about each assumption that fails, not only that you checked it.
 :::
 
 ## Seeing the difference
 
-The two facts, a real gap and a negligible one, are easier to hold together as a picture. Plotting each group's mean with its ninety-five percent confidence interval, a band that reflects how precisely the mean is estimated, puts both on the same axis:
+The two facts, a statistically significant gap and a negligible one, are easier to hold together as a picture. Plotting each group's mean with its ninety-five percent confidence interval, a band that reflects how precisely the mean is estimated, puts both on the same axis:
 
 ```r
 means_ci <- analysis %>%
@@ -194,13 +194,13 @@ ggplot(means_ci, aes(group, mean, color = group)) +
 
 ![Mean chat-message length for non-gaming and gaming channels, each with a ninety-five percent confidence interval, on an axis that starts at zero.](../images/ch13-means-ci.png){fig-alt="A dot-and-interval chart comparing two group means on a vertical axis of message length in characters that runs from zero to about thirty-six. Non-gaming channels average 33.7 characters and gaming channels 28.5, a gap of about five characters. Both confidence intervals are very short, and the two intervals do not overlap. But both means sit close together high on the axis, far above zero, showing how small the five-character gap is next to the message lengths themselves."}
 
-The intervals are so short they nearly vanish behind the points, a direct consequence of the large sample: with tens of thousands of messages, each group's mean is pinned down precisely. That the two intervals do not overlap is the visual signature of a statistically significant difference. And yet the two points sit close together near the top of the axis, both far above zero, so the eye reads them as almost the same height. That is the negligible effect size made visible. The gap is real enough that the intervals clear each other, and small enough that against the scale of the data it barely shows.
+The intervals are so short they nearly vanish behind the points, a direct consequence of the large sample: with tens of thousands of messages, each group's interval comes out narrow, because the calculation treats every message as independent, meaning unrelated to the others. That the two intervals do not overlap is the visual signature of a statistically significant difference. And yet the two points sit close together near the top of the axis, both far above zero, so the eye reads them as almost the same height. That is the negligible effect size made visible. The gap is large enough that these intervals clear each other, and small enough that against the scale of the data it barely shows.
 
 ## Statistical significance is not practical importance
 
 Putting the two numbers together is the call the chapter is named for, and it is a more careful call than "significant or not."
 
-The finding is this. Gaming and non-gaming channels do differ in their mean chat-message length; the difference is statistically significant, unlikely to be an accident of sampling. And the difference is negligible in size, about five characters, a word's worth, dwarfed by how much message lengths vary in the first place. Both halves are true, and a report that gave only the first half would mislead. A reader who heard "gaming and non-gaming chat differ significantly, p < .001" and nothing else would picture a real divide between two kinds of community. The effect size corrects the picture: there is a divide, and it is almost too small to see.
+The finding is this. Gaming and non-gaming channels do differ in their mean chat-message length; the difference is statistically significant, unlikely to be an accident of sampling if the messages were independent. And the difference is negligible in size, about five characters, a word's worth, dwarfed by how much message lengths vary in the first place. Both halves are true, and a report that gave only the first half would mislead. A reader who heard "gaming and non-gaming chat differ significantly, p < .001" and nothing else would picture a real divide between two kinds of community. The effect size corrects the picture: there is a divide, and it is almost too small to see.
 
 This is the difference between **statistical significance** and **practical significance**, and it is perhaps the single most important habit this book asks for. Statistical significance asks whether an effect is distinguishable from zero. Practical significance asks whether the effect is large enough to matter. They are not the same question, large samples make them diverge, and a finding is only honestly reported when both are on the page.
 
@@ -210,7 +210,7 @@ In practice that means a result is written up with the full set of numbers, in t
 
 Four numbers are always in that line: the test statistic, its degrees of freedom, the p-value, and the sample size for each group. The n is the one most often left out, and it is the one that tells a reader how much to trust the rest.
 
-And then, because a string of statistics is not an interpretation, it is written up a second time in a sentence a non-statistician can read: gaming and non-gaming channels do differ in how long their chat messages run, but the difference is so small that for most purposes the two are better thought of as alike than as different. That sentence is the call. It reports the real difference, refuses to inflate it, and tells the reader what the study actually found. One more sentence follows it, saying what the result does not let you claim: it holds for these fifty channels in one week of November 2018, not for Twitch in general, and it says nothing about why the two kinds of chat differ.
+And then, because a string of statistics is not an interpretation, it is written up a second time in a sentence a non-statistician can read: gaming and non-gaming channels do differ in how long their chat messages run, but the difference is so small that for most purposes the two are better thought of as alike than as different. That sentence is the call. It reports the difference, refuses to inflate it, and tells the reader what the study actually found. One more sentence follows it, saying what the result does not let you claim: it holds for these fifty channels in one week of November 2018, not for Twitch in general, and it says nothing about why the two kinds of chat differ.
 
 ::: {.callout-note}
 ## Write it up: a t-test
@@ -225,13 +225,13 @@ And then, because a string of statistics is not an interpretation, it is written
 | _p_ | _p_ < .001 (R printed a value smaller than .001) |
 | Effect size | Cohen's _d_ = -0.13 (keeps its zero, because _d_ can exceed 1) |
 
-**Plain sentence:** gaming and non-gaming channels differ in how long their messages run, but the difference is so small that the two are better thought of as alike.
+**Plain sentence:** gaming and non-gaming channels differ in how long their messages run, but the difference is so small that the two are better thought of as alike. This _p_ treats every message as independent, but messages from one channel are not. See "How much the finding depends on one decision," below.
 
 **Common mistake:** reporting _p_ alone, or leaving out the _n_ for each group.
 :::
 
 ::: {.graduate-extension}
-**The pre-registration disclosure.** A pre-registered study names it in the write-up: "This study's hypotheses, measures, and analysis plan were pre-registered in [file path] in the project repository, committed on [date] before data collection." Anything you ran beyond that plan is labeled exploratory and read with corresponding caution. For your own study, draft the disclosure you would put in the methods section, and list any deviations from the plan and how you would report them.
+**The pre-registration disclosure.** A pre-registered study names it in the write-up: "This study's hypotheses, measures, and analysis plan were pre-registered in [file path] in the project repository, committed on [date] before any data were coded or analyzed." Anything you ran beyond that plan is labeled exploratory and read with corresponding caution. For your own study, draft the disclosure you would put in the methods section, and list any deviations from the plan and how you would report them.
 :::
 
 ## Two categorical variables: chi-square
@@ -272,7 +272,7 @@ has_mention  FALSE    TRUE
       TRUE   328.9  2978.1
 ```
 
-R applies Yates' continuity correction to a two-by-two table on its own, a small adjustment that makes the test slightly more conservative. The pattern is the same one the t-test produced, and it is worth seeing twice. The p-value is tiny, so the three-point gap is not sampling noise: at-mentions really are a little more common on gaming channels in this sample. The effect size for a chi-square is **Cramer's V**, which runs from zero for no association to one for a perfect one, and 0.03 is as close to zero as a real association gets. Written up: whether a message carries an at-mention is associated with whether its channel is gaming, χ²(1, _N_ = 34,762) = 31.15, _p_ < .001, Cramer's _V_ = .03, and the association is negligible. In plain words, addressed chat is a small minority everywhere, and the kind of channel barely moves it. The smallest expected count, 328.9, is far above the usual floor of 5, so the chi-square's assumption about cell sizes holds here. The v2v package keeps `run_t_test()` and `run_chi_square()` as deprecated shortcuts for work already written with them; new work uses the calls above.
+R applies Yates' continuity correction to a two-by-two table on its own, a small adjustment that makes the test slightly more conservative. The pattern is the same one the t-test produced, and it is worth seeing twice. The p-value is tiny, so the three-point gap is larger than sampling noise alone would usually give: at-mentions are a little more common on gaming channels in this sample. The effect size for a chi-square is **Cramer's V**, which runs from zero for no association to one for a perfect one, and 0.03 is as close to zero as a real association gets. Written up: whether a message carries an at-mention is associated with whether its channel is gaming, χ²(1, _N_ = 34,762) = 31.15, _p_ < .001, Cramer's _V_ = .03, and the association is negligible. In plain words, addressed chat is a small minority everywhere, and the kind of channel barely moves it. The smallest expected count, 328.9, is far above the usual floor of 5, so the chi-square's assumption about cell sizes holds here. The v2v package keeps `run_t_test()` and `run_chi_square()` as deprecated shortcuts for work already written with them; new work uses the calls above.
 
 ::: {.callout-note}
 ## Write it up: a chi-square test
@@ -286,7 +286,7 @@ R applies Yates' continuity correction to a two-by-two table on its own, a small
 | _p_ | _p_ < .001 (R printed 2.383e-08) |
 | Effect size | Cramer's _V_ = .03 (no zero before the point, because _V_ cannot exceed 1) |
 
-**Plain sentence:** addressed chat is a small minority on every kind of channel, and the kind of channel barely moves it.
+**Plain sentence:** addressed chat is a small minority on every kind of channel, and the kind of channel barely moves it. This _p_ treats every message as independent, but messages from one channel are not. See "How much the finding depends on one decision," below.
 
 **Common mistake:** leaving _N_ out of the parentheses, or calling the association strong because _p_ is tiny.
 :::
@@ -371,7 +371,7 @@ The grouping column is `main_game`, the channel's usual category, not `game`, th
 
 The logic is the t-test's logic, widened. Where the t-test produced a `t`, ANOVA produces an **F**, and F compares two kinds of variation: the variation *between* the group means against the variation *within* the groups. If the four categories truly shared a mean, the spread between them would be no larger than the ordinary noise inside each, and F would sit near one. Here F is 92.26, far above one, and the p-value is minuscule: the categories do not all share a mean. League of Legends chat, at 22.63 characters, runs visibly shorter than Just Chatting at 39.03.
 
-And, exactly as with the t-test, significance is not size. The effect size for ANOVA is **eta-squared** (η²), the share of the total variation in message length that the game category accounts for. Here it is 0.02: category explains about two percent of the variation in how long messages run. The categories differ, the difference is real, and it is small, the same honest pair of facts the t-test forced.
+And, exactly as with the t-test, significance is not size. The effect size for ANOVA is **eta-squared** (η²), the share of the total variation in message length that the game category accounts for. Here it is 0.02: category explains about two percent of the variation in how long messages run. The difference is statistically significant, and it is small, the same honest pair of facts the t-test forced.
 
 ::: {.callout-note}
 ## Write it up: an ANOVA
@@ -386,9 +386,9 @@ And, exactly as with the t-test, significance is not size. The effect size for A
 | Effect size | η² = .02, about two percent of the variation |
 | The means | The lowest and highest group means |
 
-**Plain sentence:** the game being played makes a real but small difference to how long messages run.
+**Plain sentence:** message length differs a little between channels with different usual categories. This _p_ treats every message as independent, but messages from one channel are not. See "How much the finding depends on one decision," below.
 
-**Common mistake:** naming which pairs of games differ from _F_ alone; that takes a follow-up comparison such as Tukey's HSD.
+**Common mistake:** naming which pairs of games differ from _F_ alone; that takes a follow-up comparison such as Games-Howell, or Tukey's HSD when the groups have equal spreads.
 :::
 
 ## From difference to model: regression
@@ -426,13 +426,13 @@ That the regression reproduces the t-test is not a coincidence. A t-test is a re
 | _p_ | _p_ < .001 |
 | Variance explained | *R*² = .001 |
 
-**Plain sentence:** messages on gaming channels ran about five characters shorter, and gaming status accounts for almost none of the variation in message length.
+**Plain sentence:** messages on gaming channels ran about five characters shorter, and gaming status accounts for almost none of the variation in message length. This _p_ treats every message as independent, but messages from one channel are not. See "How much the finding depends on one decision," below.
 
 **Common mistake:** writing that gaming status causes shorter messages; a regression slope describes an association.
 :::
 
 ::: {.graduate-extension}
-**The assumptions underneath `aov()` and `lm()`.** Running the model and reading the output is the first step; the numbers earn trust only once their assumptions are checked. ANOVA and ordinary regression assume the groups share a common variance (homoscedasticity), and Chapter 12 showed the chat groups plainly do not, which is why the two-group test used Welch's correction, and why `oneway.test()` (Welch's ANOVA) is the safer choice over the pooled `aov()` above. A significant ANOVA says only that *some* pair of means differs, not which; naming the pairs takes post-hoc comparisons (Tukey's HSD, `TukeyHSD()`) that correct for the multiple looks. A regression's credibility rests on its residuals: `plot(fit)`, where `fit` is the regression model saved above (the R Companion's **Linear regression** block saves its model under the same name), draws the diagnostic quartet: residuals-versus-fitted for linearity and equal spread, a Q–Q plot for normal residuals, and leverage for influential points. And whether an added predictor earns its place is a question of model comparison, adjusted R² and AIC or a nested *F*-test, not raw R², which never falls when a predictor is added. For your own design, name the test it calls for, the assumption most at risk in your data, and the diagnostic or robust alternative you would use to handle it.
+**The assumptions underneath `aov()` and `lm()`.** Running the model and reading the output is the first step; the numbers earn trust only once their assumptions are checked. ANOVA and ordinary regression assume the groups share a common variance (homoscedasticity), and Chapter 12 showed the chat groups plainly do not, which is why the two-group test used Welch's correction, and why `oneway.test()` (Welch's ANOVA) is the safer choice over the pooled `aov()` above. A significant ANOVA says only that *some* pair of means differs, not which; naming the pairs takes post-hoc comparisons (Games-Howell, `games_howell_test()` in the rstatix package, which does not assume equal spreads) that correct for the multiple looks. A regression's credibility rests on its residuals: `plot(fit)`, where `fit` is the regression model saved above (the R Companion's **Linear regression** block saves its model under the same name), draws the diagnostic quartet: residuals-versus-fitted for linearity and equal spread, a Q–Q plot for normal residuals, and leverage for influential points. And whether an added predictor earns its place is a question of model comparison, adjusted R² and AIC or a nested *F*-test, not raw R², which never falls when a predictor is added. For your own design, name the test it calls for, the assumption most at risk in your data, and the diagnostic or robust alternative you would use to handle it.
 :::
 
 ## How much the finding depends on one decision
@@ -448,7 +448,7 @@ A test tells you whether a gap is larger than sampling noise. It cannot tell you
 
 Under the second definition the gap reverses direction, falls to about one character, and is no longer statistically significant: Welch's *t*(4993.6) = 1.34, *p* = .18.
 
-Neither calculation is wrong, and they are not in competition. They answer different questions, and the distance between them is concentrated in one fact worth seeing plainly: **the non-gaming group is five channels.** `bobross`, `hitch`, `xqcow`, `tjsmith` and `darksydephil`, three of them at the corpus's 1,000-message cap, 3,457 messages between them. `xqcow` alone is 29 percent of the group, and that channel is filed under Just Chatting for most of the week while spending a good deal of it playing games. Under the channel-level label every one of its messages is non-gaming. Under the message-level label most of them are not.
+Neither calculation is wrong, and they are not in competition. They answer different questions, and the distance between them is concentrated in one fact worth seeing plainly: **the non-gaming group is five channels.** `bobross`, `hitch`, `xqcow`, `tjsmith` and `darksydephil`, three of them at the corpus's 1,000-message cap, 3,457 messages between them. `xqcow` alone is 29 percent of the group, and that channel is filed under Just Chatting more often than under any other category, but in fewer than three of every ten snapshots. Under the channel-level label every one of its messages is non-gaming. Under the message-level label most of them are not.
 
 Two things follow, and both belong in the write-up.
 
@@ -466,10 +466,12 @@ The chat study now has all of its pieces. It has a question and a theory, a pros
 
 Cohen, J. (1988). _Statistical power analysis for the behavioral sciences_ (2nd ed.). Lawrence Erlbaum Associates.
 
+Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: A practical primer for *t*-tests and ANOVAs. *Frontiers in Psychology*, *4*, 863. https://doi.org/10.3389/fpsyg.2013.00863
+
 Wasserstein, R. L., & Lazar, N. A. (2016). The ASA's statement on p-values: Context, process, and purpose. _The American Statistician_, _70_(2), 129-133. https://doi.org/10.1080/00031305.2016.1154108
 
 ::: {.graduate-extension}
 ### Graduate readings
 
-Lakens, D., Adolfi, F. G., Albers, C. J., Anvari, F., Apps, M. A. J., Argamon, S. E., Baguley, T., Becker, R. B., Benning, S. D., Bradford, D. E., Buchanan, E. M., Caldwell, A. R., Van Calster, B., Carlsson, R., Chen, S.-C., Chung, B., Colling, L. J., Collins, G. S., Crook, Z., … Zwaan, R. A. (2018). Justify your alpha. *Nature Human Behaviour*, *2*, 168–171. https://doi.org/10.1038/s41562-018-0311-x
+Lakens, D., Adolfi, F. G., Albers, C. J., Anvari, F., Apps, M. A. J., Argamon, S. E., Baguley, T., Becker, R. B., Benning, S. D., Bradford, D. E., Buchanan, E. M., Caldwell, A. R., Van Calster, B., Carlsson, R., Chen, S.-C., Chung, B., Colling, L. J., Collins, G. S., Crook, Z., … Zwaan, R. A. (2018). Justify your alpha. *Nature Human Behaviour*, *2*(3), 168–171. https://doi.org/10.1038/s41562-018-0311-x
 :::
