@@ -103,13 +103,13 @@ The IRB makes the tier determination, not the researcher. Researchers submit; th
 
 ## Walking the Twitch dataset through the framework
 
-The Twitch corpus used in this book is a clean case for ethics review. The cleanness is itself instructive. It shows what a low-friction dataset looks like, and it sets up the contrast cases that show what makes other datasets high-friction.
+The Twitch corpus used in this book is a clean case on privacy and consent. The cleanness is itself instructive. It shows what a low-friction dataset looks like, and it sets up the contrast cases that show what makes other datasets high-friction.
 
 The Twitch chat log was collected from the public IRC interface that Twitch maintains for chat data. The stream log was collected from the public Twitch API. Both are open to the public: any internet user can read the chat on the site, and anyone can register for a key to read the same data through these interfaces. The dataset contains no IP addresses, no email addresses, no Twitch internal user IDs, no payment or subscription information, and no whisper (private message) content. Sender usernames are present, but they are **pseudonymous**: a Twitch username is a chosen handle, not a legal name, and many viewers use names that do not connect to their offline identity.
 
 Walking this through the Belmont principles:
 
-- **Respect for persons.** Participants were not enrolled in a study and did not give informed consent. They posted publicly to a platform whose privacy policy describes taking part in a chat room as a public action (Twitch, 2018a). The argument for ethical use rests on the public-broadcast nature of the data, not on consent. The Association of Internet Researchers (AoIR) has long argued that "public" does not automatically mean "fair game for research" (Markham & Buchanan, 2012), and the researcher's obligation is to handle the data in ways that respect the implicit expectations of a public chat. In practice, this means not aggregating data in ways that would re-identify individual users, not republishing entire chat logs verbatim, and not amplifying messages whose senders might have a stronger expectation of obscurity than of broadcast.
+- **Respect for persons.** Participants were not enrolled in a study and did not give informed consent. They posted publicly to a platform whose privacy policy describes taking part in a chat room as a public action (Twitch, 2018a). Twitch's terms of service, last changed five days before the collection began, also barred "any data mining, robots or similar data gathering or extraction methods" (Twitch, 2018b), so a study of this chat has a platform's rule to weigh as well as an ethical question. The argument for ethical use rests on the public-broadcast nature of the data, not on consent. The Association of Internet Researchers (AoIR) has long argued that "public" does not automatically mean "fair game for research" (Markham & Buchanan, 2012), and the researcher's obligation is to handle the data in ways that respect the implicit expectations of a public chat. In practice, this means not aggregating data in ways that would re-identify individual users, not republishing entire chat logs verbatim, and not amplifying messages whose senders might have a stronger expectation of obscurity than of broadcast.
 - **Beneficence.** The risk to senders is minimal because they are pseudonymous, the data are already public, and no analytical move in this book aggregates toward offline identity. The benefit, in the form of scholarship on platform behavior, is reasonable.
 - **Justice.** The dataset is not targeting a marginalized population. It samples broadly across Twitch channels, including non-gaming categories. No group is bearing disproportionate research burden.
 
@@ -123,7 +123,7 @@ The cleanness is the point. Now consider three contrast cases that change the de
 
 **Same research question, but on an internal moderation log that included platform-side flags on individual users.** Now the data includes platform-internal classifications about people. The risk of harm to identified individuals jumps significantly. Full board review is likely.
 
-The narrow slice of "publicly broadcast chat on a platform whose privacy policy describes it as public, with no platform-internal flags attached" is what makes the dataset for this course a clean case. Most data you encounter in your career will not be that narrow.
+The narrow slice of "publicly broadcast chat on a platform whose privacy policy describes it as public, with no platform-internal flags attached" is what makes the dataset for this course a clean case on privacy and consent. The platform's rule on automated collection is a separate question. Most data you encounter in your career will not be that narrow.
 
 ## Informed consent in practice
 
@@ -200,6 +200,8 @@ Milgram, S. (1963). Behavioral study of obedience. *Journal of Abnormal and Soci
 National Commission for the Protection of Human Subjects of Biomedical and Behavioral Research. (1979). *The Belmont Report: Ethical principles and guidelines for the protection of human subjects of research*. U.S. Department of Health, Education, and Welfare.
 
 Twitch. (2018a, August 10). *Privacy policy*. https://web.archive.org/web/20181120194256/https://www.twitch.tv/p/legal/privacy-policy
+
+Twitch. (2018b, November 13). *Terms of service*. https://web.archive.org/web/20181120194300/https://www.twitch.tv/p/legal/terms-of-service/
 
 ::: {.graduate-extension}
 ### Graduate readings
