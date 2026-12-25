@@ -105,13 +105,13 @@ A word about what happens when this does not work. Sooner or later a line of R y
 One short piece of writing belongs at first contact, whatever the data. Write down where the data came from: the source, the date range it covers, and anything that was left out and why. For the shipped corpus that is three sentences: the chat came from Twitch's public chat interface and the stream snapshots from Twitch's public API, both collected across six days in November 2018, and the working sample holds fifty channels drawn across the platform's volume distribution rather than all 1,690. For your own data it is the same three sentences about your own source. Your final report's methods section will need them, and they are far easier to write now than to reconstruct in December.
 
 ::: {.graduate-extension}
-**Data provenance as a methodological disclosure.** First contact is a moment of exploration (load, inspect, describe), but it rests on a prior step: documenting the *provenance* of the data before the first line of analysis code runs. When you publish a study, you are making a claim about specific data collected under specific conditions at a specific time. "I collected Twitch chat data" is not a methods section. "I collected 14 days of Twitch chat from the top 10 most-viewed streams in the *Just Chatting* category, using Twitch API v2, between 2024-01-15 and 2024-01-28, saving raw JSON responses to `data/raw/` before any processing" is. The difference matters because replication requires exact knowledge of what was done. Munafò and colleagues describe what goes missing when a study is discoverable but its methods are not legible:
+**Data provenance as a methodological disclosure.** First contact is a moment of exploration (load, inspect, describe), but it rests on a prior step: documenting the *provenance* of the data before the first line of analysis code runs. When you publish a study, you are making a claim about specific data collected under specific conditions at a specific time. "I collected Twitch chat data" is not a methods section. "I collected 14 days of Twitch chat from the top 10 most-viewed streams in the *Just Chatting* category, using Twitch's public chat interface (IRC), between 2024-01-15 and 2024-01-28, saving the raw messages to `data/raw/` before any processing" is. The difference matters because replication requires exact knowledge of what was done. Munafò and colleagues describe what goes missing when a study is discoverable but its methods are not legible:
 
 > "Poor usability reflects difficulty in evaluating what was done, in reusing the methodology to assess reproducibility, and in incorporating the evidence into systematic reviews and meta-analyses."
 >
 > Munafò et al. (2017, p. 4)
 
-For the v2v package dataset, write a four-sentence data provenance statement that would satisfy a journal methods section, and note what information you would need that the package documentation does not provide.
+For the v2v package dataset, write a data provenance statement that would satisfy a journal methods section, and note what information you would need that the package documentation does not provide.
 :::
 
 ## Looking at the data
@@ -127,12 +127,12 @@ Rows: 35,267
 Columns: 5
 $ id      <int> 89, 551, 1033, 2094, 2803, …
 $ channel <chr> "sodapoppin", "xqcow", "forsen", "sodapoppin", "xqcow", …
-$ sender  <chr> "madzee", "prometheanow", "spectre155", "itsjer", "laserfru…
+$ sender  <chr> "viewer_1", "viewer_2", "viewer_3", "viewer_4", "viewer_5", …
 $ message <chr> "???????????????????????", "TriEasy Clap TriEasy Clap TriE…
 $ date    <dbl> 1542578127023, 1542578135562, 1542578143610, 1542578157677…
 ```
 
-Five columns, 35,267 rows, and each row is one chat message. `id` is a number that uniquely labels the message. `channel` is the channel the message was sent in. `sender` is the account that sent it. `message` is the text itself. `date` is when it was sent.
+Five columns, 35,267 rows, and each row is one chat message. `id` is a number that uniquely labels the message. `channel` is the channel the message was sent in. `sender` is the account that sent it; the names are replaced here for print, and your screen shows the real ones. `message` is the text itself. `date` is when it was sent.
 
 Two things in that output reward a closer look. The first is `message`. The values are real, and they are not tidy. The first message is twenty-three question marks. The second is the word "TriEasy Clap" repeated over and over, a viewer pasting the same phrase many times. These are not errors in the data. They are what Twitch chat actually contains, and your codebook will have to meet them as they are. The second is `date`. It is a column of enormous numbers, marked `<dbl>`, R's label for a numeric value. Chapter 8 classified this column as interval-level and flagged the catch: the number is a count of milliseconds since 1970, not a date anyone can read. Converting it into a real timestamp is a headline lesson of Chapter 11. For now it is enough to notice that the column is there and that, as it stands, it is unreadable.
 
@@ -153,7 +153,7 @@ $ viewers <int> 27934, 19381, 15300, 4697, 28076, …
 $ date    <dbl> 1542578200214, 1542578200240, 1542578200273, 1542578200423…
 ```
 
-Six columns, 32,276 rows, and each row is one snapshot of one stream at one moment: its `title`, the `game` it was filed under, its `viewers` count, and the `date` of the snapshot. The first row should look familiar. It is Sodapoppin's channel, playing Marble It Up!, with 27,934 viewers, the exact row Chapter 2 used to open its discussion of reproducible data. The fifth row is the same channel a few minutes later at 28,076 viewers, the climb Chapter 2 asked you to interpret. You are now looking at the source of that example directly.
+Six columns, 32,276 rows, and each row is one snapshot of one stream at one moment: its `title`, the `game` it was filed under, its `viewers` count, and the `date` of the snapshot. The first row should look familiar. It is Sodapoppin's channel, playing Marble It Up!, with 27,934 viewers, the exact row Chapter 2 used to open its discussion of reproducible data. The fifth row is the same channel about a minute later at 28,076 viewers, the climb Chapter 2 asked you to interpret. You are now looking at the source of that example directly.
 
 The `title` column shows the same messiness as chat. The first title has a line break inside it and a long string of digits, which is not what a tidy title looks like but is what some streamers actually type. Real data is like this, and noticing it now, before any analysis, is the entire reason for first contact.
 
@@ -164,7 +164,7 @@ streams %>% count(game, sort = TRUE)
 ```
 
 ```
-# A tibble: 60 × 2
+# A tibble: 61 × 2
    game                                   n
    <chr>                              <int>
  1 Art                                 5298
@@ -177,10 +177,10 @@ streams %>% count(game, sort = TRUE)
  8 Counter-Strike: Global Offensive    1346
  9 Rocket League                       1321
 10 World of Warcraft                    920
-# ℹ 50 more rows
+# ℹ 51 more rows
 ```
 
-The `%>%` is the tidyverse **pipe**: it takes the thing on its left and feeds it to the function on its right, so the line reads as an instruction in order, take `streams`, then count its games. The result is itself a small table, sixty rows, one per game, sorted with the most frequent at the top. Sixty categories is more variety than a study can examine one by one, and the count makes the shape of that variety visible: a handful of games account for most of the snapshots, and a long tail of fifty more accounts for the rest. That shape will matter in Chapter 12, when you have to decide how to draw a chart that does not drown in sixty lines.
+The `%>%` is the tidyverse **pipe**: it takes the thing on its left and feeds it to the function on its right, so the line reads as an instruction in order, take `streams`, then count its games. The result is itself a small table, sixty-one rows, one per game plus one for snapshots with no category, sorted with the most frequent at the top. Sixty categories is more variety than a study can examine one by one, and the count makes the shape of that variety visible: a handful of games account for most of the snapshots, and a long tail of fifty more accounts for the rest. That shape will matter in Chapter 12, when you have to decide how to draw a chart that does not drown in sixty lines.
 
 `count()` is also a quick way to confirm the data is the corpus you expect. Chapter 1 described a working corpus of fifty channels. A related function, `n_distinct()`, counts how many different values a column holds, and asking it about `channel` checks that claim directly:
 
