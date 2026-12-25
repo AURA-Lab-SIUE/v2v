@@ -104,7 +104,7 @@ ggplot(viewers_over_time, aes(x = six_hour, y = total_viewers, color = category)
   labs(
     title = "Concurrent viewers by game category",
     x = "Date (UTC, six-hour buckets)",
-    y = "Total viewers in bucket",
+    y = "Viewer counts summed over snapshots",
     color = "Category"
   ) +
   v2v::scale_color_v2v() +
@@ -112,6 +112,8 @@ ggplot(viewers_over_time, aes(x = six_hour, y = total_viewers, color = category)
 ```
 
 The last line is worth a note. `v2v::theme_v2v()` applies a single consistent visual theme, the fonts, spacing, and gridlines of a publication-ready figure, in one call. Every figure in this chapter ends with it, so the three look like members of one set rather than three unrelated charts.
+
+Read the y-axis with care. The data hold one count per channel about once a minute, and the chart adds those counts up, so a viewer who stays for an hour is counted about sixty times. The heights compare categories. They do not say how many people watched.
 
 A figure that exists only on the screen is not yet part of the study. Save it to a file from the code that made it, so that the file is rebuilt whenever the figure changes and never falls out of date. The chart blocks of the R Companion (the **AURA Lab R Companion** icon on VS Code's left edge) do this for you: after you select **Run it** on the notice that appears, the saved chart opens in its own VS Code tab. By hand, it is two lines:
 
@@ -122,7 +124,7 @@ ggsave("figures/fig-viewers-by-game.png", width = 8, height = 5, dpi = 300)
 
 `ggsave()` writes the most recent plot to the path given, at the size and resolution stated. The `figures/` folder is where the portfolio scaffold put it. A figure saved by hand, through a menu or a screenshot, is a figure that will silently stay old the next time the data changes.
 
-![Total concurrent viewers across the focal fifty channels, summed within six-hour UTC buckets and split by game category, over the November 2018 collection week.](../images/fig12-1-viewers-by-game.png){fig-alt="A line chart with one line per game category across November 18 to 24, 2018. The Other category towers over the rest, spiking above 20 million viewers several times, while Art, Fortnite, Hearthstone, Just Chatting, and Pokemon stay low near the axis."}
+![Concurrent viewer counts for the focal fifty channels, summed over snapshots within six-hour UTC buckets and split by game category, over the November 2018 collection week.](../images/fig12-1-viewers-by-game.png){fig-alt="A line chart with one line per game category across November 18 to 24, 2018. The Other category towers over the rest, passing 20 million summed viewer counts twice, while Art, Fortnite, Hearthstone, Just Chatting, and Pokemon stay below 8 million."}
 
 The figure has an obvious headline. The line that dominates the plot is "Other," the catch-all holding every game outside the top five, and it spikes far above any named category. That fact can be read two ways, and a careful analyst holds both. One reading is substantive: the viewership in this corpus is genuinely spread across a long tail of games, with no single title commanding the audience the way a casual observer might expect. The other reading is a caution about the chart's own choices: lumping more than fifty categories into one bucket all but guarantees that bucket will be the largest, so part of what the figure shows is an artifact of where the line between "named" and "Other" was drawn. There is also a plain design cost. Because "Other" is so large, the five named lines are pressed into the bottom of the plot, and the comparison a reader might most want, how Fortnite moved against Just Chatting across the week, is hard to make. A dominant series can crowd out the rest, and noticing that is part of reading a figure honestly.
 
@@ -153,7 +155,7 @@ ggplot(chat_by_hour, aes(x = hour, y = messages)) +
 
 ![Total chat messages in the sample by hour of day in UTC, across the collection window.](../images/fig12-2-chat-by-hour.png){fig-alt="A bar chart of message counts for each of the 24 hours of the day in UTC. Bars are tallest around 13:00, 16:00, and 17:00, reaching roughly 2,200 messages, and shortest around 03:00, near 830 messages."}
 
-The figure shows a clear daily pulse. Chat is busiest through the UTC midday and afternoon, peaking at 13:00 with 2,201 messages, and quietest in the small hours, bottoming out at 03:00 with 833, a swing of well over two to one between the loudest hour and the quietest. The shape is not mysterious. Twitch's audience in 2018 was concentrated in the Americas and Europe, and the UTC midday and afternoon are the waking, screen-facing hours across that span, while 03:00 UTC is the middle of the night for most of it. One choice shapes this figure and is disclosed in its axis label: the hours are in UTC, not in any viewer's local time, so the peak at 13:00 is morning in Chicago and evening in Berlin. The point worth taking is less the particular peak than what the bar chart does: it takes twenty-four numbers and makes a rhythm visible in one glance, which is exactly the job a bar chart is for.
+The figure shows a clear daily pulse. Chat is busiest through the UTC midday and afternoon, peaking at 13:00 with 2,201 messages, and quietest in the small hours, bottoming out at 03:00 with 833, a swing of well over two to one between the loudest hour and the quietest. One choice shapes this figure and is disclosed in its axis label: the hours are in UTC, not in any viewer's local time, so the peak at 13:00 is morning in Chicago and early afternoon in Berlin. The point worth taking is less the particular peak than what the bar chart does: it takes twenty-four numbers and makes a rhythm visible in one glance, which is exactly the job a bar chart is for.
 
 ## A histogram for shape
 
@@ -239,7 +241,7 @@ This is what it means to treat descriptive statistics as a visual setup rather t
 >
 > Lakens (2013, p. 1)
 
-Lakens (2013) argues that routine effect size reporting would improve meta-analyses in communication research; for your own work, ask what practical barriers stand in the way of adopting the convention in a field where effect sizes are rarely reported in standard write-ups.
+Lakens (2013) argues that correctly reported effect sizes make later meta-analyses easier; for your own work, ask what practical barriers stand in the way of adopting the convention in a field where effect sizes are rarely reported in standard write-ups.
 :::
 
 ## A cross-tabulation
@@ -280,7 +282,7 @@ A figure that is honest about its choices, legible without color, and described 
 :::
 
 ::: {.graduate-extension}
-**Reporting conventions.** For every group comparison in a visualization, report the effect size in the figure caption or a companion table. For group means: Cohen's *d* with a 95% confidence interval. For cross-tabulations: Cramer's *V*. For correlations: *r* and its CI. `effectsize::cohens_d()`, `effectsize::cramers_v()`, and `cor.test()` compute these, and Chapter 13 shows each call. For two figures in your current analysis, report the effect size you would include in the caption; if one effect is small by Cohen's (1988) conventions, consider what that implies for the interpretive claim you planned to make.
+**Reporting conventions.** For every group comparison in a visualization, report the effect size in the figure caption or a companion table. For group means: Cohen's *d* with a 95% confidence interval. For cross-tabulations: Cramer's *V*. For correlations: *r* and its CI. `effectsize::cohens_d()`, `effectsize::cramers_v()`, and `cor.test()` compute these, and Chapter 13 shows each call. For two figures in your current analysis, report the effect size you would include in the caption; if one effect is small by Cohen's (1988) conventions, consider what that implies for the interpretive claim you planned to make. Lakens (2013) advises using those labels only when there are no related findings to compare with.
 :::
 
 ## Looking ahead
@@ -295,6 +297,8 @@ Wilkinson, L. (2005). _The grammar of graphics_ (2nd ed.). Springer. https://doi
 
 ::: {.graduate-extension}
 ### Graduate readings
+
+Cohen, J. (1988). _Statistical power analysis for the behavioral sciences_ (2nd ed.). Lawrence Erlbaum Associates.
 
 Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: A practical primer for *t*-tests and ANOVAs. *Frontiers in Psychology*, *4*, 863. https://doi.org/10.3389/fpsyg.2013.00863
 :::
