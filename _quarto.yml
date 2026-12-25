@@ -76,8 +76,24 @@ format:
       text: |
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    include-before-body:
+      text: |
+        <a class="v2v-skip" href="#quarto-document-content">Skip to main content</a>
     include-after-body:
       text: |
+        <script>
+        /* Quarto writes the skip link after the menus, so it is moved to the front (WCAG 2.4.1).
+           The players have no name of their own (WCAG 4.1.2). */
+        document.addEventListener('DOMContentLoaded', function () {
+          var skip = document.querySelector('.v2v-skip');
+          if (skip) document.body.prepend(skip);
+          var title = document.querySelector('h1.title, h1');
+          document.querySelectorAll('audio.v2v-audio').forEach(function (a) {
+            var grad = a.classList.contains('v2v-audio-grad') ? ' (graduate edition)' : '';
+            a.setAttribute('aria-label', 'Listen to ' + (title ? title.textContent.trim() : 'this chapter') + grad);
+          });
+        });
+        </script>
         <script>
         (function(){
           var KEY = 'v2v-show-grad-ext';
