@@ -163,7 +163,7 @@ Against content analysis, the difference is presence. An ethnographer's row is a
 
 ### Content analysis, and the two ways to do it
 
-Content analysis makes replicable and valid inferences from texts to the contexts of their use (Krippendorff, 2018). Its row is a piece of content, and its question is what is in the content, asked at a scale too large to eyeball. It is the only method here that needs no participants, which is why most content analysis of public material is exempt from review, as Chapter 3 explains, and why a whole study can be run on a corpus that already exists.
+Content analysis makes replicable and valid inferences from texts to the contexts of their use (Krippendorff, 2019). Its row is a piece of content, and its question is what is in the content, asked at a scale too large to eyeball. It is the only method here that needs no participants, which is why most content analysis of public material is exempt from review, as Chapter 3 explains, and why a whole study can be run on a corpus that already exists.
 
 It comes in two forms, and this course teaches both. **Quantitative content analysis** fixes the categories first, applies them the same way to every unit, and reports how often each occurs. Chapters 8 through 13 build it. **Qualitative content analysis** reads a body of material to say what it means in context, with the categories drawn from the material rather than fixed in advance. Chapter 7 teaches it, and Chapter 9 carries it into the qualitative memo you write beside your codebook. The two share the method's definition and divide its labor. Counting establishes what is in the material. Saying what it meant requires the context, which is not in the frequency table.
 
@@ -260,7 +260,7 @@ Katz, E., Blumler, J. G., & Gurevitch, M. (1973). Uses and gratifications resear
 
 Kozinets, R. V. (2010). *Netnography: Doing ethnographic research online*. SAGE Publications.
 
-Krippendorff, K. (2018). *Content analysis: An introduction to its methodology* (4th ed.). SAGE Publications.
+Krippendorff, K. (2019). *Content analysis: An introduction to its methodology* (4th ed.). SAGE Publications.
 
 LaPiere, R. T. (1934). Attitudes vs. actions. *Social Forces*, *13*(2), 230-237. https://doi.org/10.2307/2570339
 

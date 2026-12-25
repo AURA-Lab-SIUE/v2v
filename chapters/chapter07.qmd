@@ -75,7 +75,7 @@ Keep the notes in a single plain-text document in your course workspace, dated, 
 
 ## Manifest and latent content
 
-Structured listening trains a particular kind of judgment, and naming it now will make the next chapter easier. Content analysis distinguishes between two layers of meaning in any message, a distinction Krippendorff (2018) places at the center of codebook design.
+Structured listening trains a particular kind of judgment, and naming it now will make the next chapter easier. Content analysis distinguishes between two layers of meaning in any message, a distinction Krippendorff (2019) places at the center of codebook design.
 
 **Manifest content** is the surface: features that are explicitly present and that any trained coder can identify with high agreement. Does a chat message contain an `@` mention? Is it shorter than ten characters? Does it contain a known emote token? How many words is it? Manifest features are countable almost mechanically, and reliable coding of them is mostly a matter of a clear rule.
 
@@ -89,7 +89,7 @@ This is the precise reason structured listening comes before coding. You cannot 
 
 ## Qualitative content analysis, named
 
-The work this chapter describes has a name, and naming it now matters because you will be asked to do it on its own terms and not only as preparation for counting. **Qualitative content analysis** is the systematic reading of a body of material to say what it means in context, with the categories drawn from the material rather than fixed in advance. **Quantitative content analysis**, the method Chapters 8 through 13 build, fixes the categories first, applies them the same way to every unit, and reports how often each occurs. Both are content analysis. Krippendorff (2018) defines the method as making replicable and valid inferences from texts to the contexts of their use, and that last phrase is the hinge between the two. Counting establishes what is in the material. Saying what it meant requires the context, and the context is not in the frequency table.
+The work this chapter describes has a name, and naming it now matters because you will be asked to do it on its own terms and not only as preparation for counting. **Qualitative content analysis** is the systematic reading of a body of material to say what it means in context, with the categories drawn from the material rather than fixed in advance. **Quantitative content analysis**, the method Chapters 8 through 13 build, fixes the categories first, applies them the same way to every unit, and reports how often each occurs. Both are content analysis. Krippendorff (2019) defines the method as making replicable and valid inferences from texts to the contexts of their use, and that last phrase is the hinge between the two. Counting establishes what is in the material. Saying what it meant requires the context, and the context is not in the frequency table.
 
 Three things change when the work is qualitative, and they follow from each other. **Categories emerge.** The first pass through the material produces the categories, and they change as you go. Elo and Kyngäs (2008) describe the process as three phases, preparation, organizing, and reporting, with the organizing phase revisited repeatedly rather than finished once. **Latent content is the target.** The next chapter treats latent meaning as the hard case, the thing that threatens reliability and needs decision rules to pin down. Here it is the point. You are trying to say what something means to the people who made it, and the fact that a newcomer would not see it is the reason the reading is worth doing. **Warrant replaces reliability.** Two coders agreeing is not the standard, because the reading rests on interpretive judgment that a second reader is not expected to reproduce mechanically. What replaces it is evidence: enough of the material shown, in the write-up, that a reader can check your reading against it.
 
@@ -155,7 +155,7 @@ Hsieh, H.-F., & Shannon, S. E. (2005). Three approaches to qualitative content a
 
 Katz, E., Blumler, J. G., & Gurevitch, M. (1973). Uses and gratifications research. _Public Opinion Quarterly_, _37_(4), 509-523. https://doi.org/10.1086/268109
 
-Krippendorff, K. (2018). _Content analysis: An introduction to its methodology_ (4th ed.). SAGE Publications.
+Krippendorff, K. (2019). _Content analysis: An introduction to its methodology_ (4th ed.). SAGE Publications.
 
 ::: {.graduate-extension}
 ### Graduate readings
