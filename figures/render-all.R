@@ -182,8 +182,8 @@ fig_ch12_3 <- function(d) {
 fig_ch13_means <- function(d) {
   summ <- d$analysis %>% filter(!is.na(is_gaming)) %>%
     group_by(group = ifelse(is_gaming, "Gaming", "Non-gaming")) %>%
-    summarise(n = n(), mean = mean(message_length),
-              se = sd(message_length) / sqrt(n()), .groups = "drop") %>%
+    summarise(n = n(), mean = mean(message_length, na.rm = TRUE),
+              se = sd(message_length, na.rm = TRUE) / sqrt(n()), .groups = "drop") %>%
     mutate(ci_lo = mean - 1.96 * se, ci_hi = mean + 1.96 * se)
 
   p <- ggplot(summ, aes(group, mean, colour = group)) +
