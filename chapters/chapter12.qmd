@@ -96,18 +96,17 @@ viewers_over_time %>%
 
 The count shows the six categories a line will be drawn for: the five most common games and "Other."
 
-With the data in shape, the figure itself is short. The aesthetic mappings send the time bucket to the x-axis, the summed viewers to the y-axis, and the game category to color, so each category gets its own line:
+With the data in shape, the figure itself is short. The aesthetic mappings send the time bucket to the x-axis and the summed viewers to the y-axis. One more line, `facet_wrap(~ category, ncol = 2)`, splits the figure into **panels** in two columns: one small chart for each game category, with its name on top and the same axes as the rest:
 
 ```r
-ggplot(viewers_over_time, aes(x = six_hour, y = total_viewers, color = category)) +
-  geom_line(linewidth = 0.9) +
+ggplot(viewers_over_time, aes(x = six_hour, y = total_viewers)) +
+  geom_line(linewidth = 0.9, color = "#0072B2") +
+  facet_wrap(~ category, ncol = 2) +
   labs(
     title = "Concurrent viewers by game category",
     x = "Date (UTC, six-hour buckets)",
-    y = "Total viewers in bucket",
-    color = "Category"
+    y = "Total viewers in bucket"
   ) +
-  v2v::scale_color_v2v() +
   v2v::theme_v2v()
 ```
 
@@ -122,9 +121,9 @@ ggsave("figures/fig-viewers-by-game.png", width = 8, height = 5, dpi = 300)
 
 `ggsave()` writes the most recent plot to the path given, at the size and resolution stated. The `figures/` folder is where the portfolio scaffold put it. A figure saved by hand, through a menu or a screenshot, is a figure that will silently stay old the next time the data changes.
 
-![Total concurrent viewers across the focal fifty channels, summed within six-hour UTC buckets and split by game category, over the November 2018 collection week.](../images/fig12-1-viewers-by-game.png){fig-alt="A line chart with one line per game category across November 18 to 24, 2018. The Other category towers over the rest. It passes 20 million viewers twice and reaches about 16 million a third time. Fortnite peaks near 7.5 million on November 20 and above 6 million on November 23, with smaller rises to about 3.5 and 4.5 million between them. Just Chatting reaches about 6 million once, on November 21, with smaller rises on November 19 and 23. Pokemon peaks once, near 5.5 million, around November 20. Art stays under 2 million, and Hearthstone stays near the axis."}
+![Total concurrent viewers across the focal fifty channels, summed within six-hour UTC buckets and split by game category, over the November 2018 collection week.](../images/fig12-1-viewers-by-game.png){fig-alt="Six small line charts on one scale, a panel for each game category, across November 18 to 24, 2018. The Other category towers over the rest. It passes 20 million viewers twice and reaches about 16 million a third time. Fortnite peaks near 7.5 million on November 20 and above 6 million on November 23, with smaller rises to about 3.5 and 4.5 million between them. Just Chatting reaches about 6 million once, on November 21, with smaller rises on November 19 and 23. Pokemon peaks once, near 5.5 million, around November 20. Art stays under 2 million, and Hearthstone stays near the axis."}
 
-The figure has an obvious headline. The line that dominates the plot is "Other," the catch-all holding every game outside the top five, and it spikes far above any named category. That fact can be read two ways, and a careful analyst holds both. One reading is substantive: the viewership in this corpus is genuinely spread across a long tail of games, with no single title commanding the audience the way a casual observer might expect. The other reading is a caution about the chart's own choices: lumping more than fifty categories into one bucket all but guarantees that bucket will be the largest, so part of what the figure shows is an artifact of where the line between "named" and "Other" was drawn. There is also a plain design cost. Because "Other" is so large, the five named lines are pressed into the bottom of the plot, and the comparison a reader might most want, how Fortnite moved against Just Chatting across the week, is hard to make. A dominant series can crowd out the rest, and noticing that is part of reading a figure honestly.
+The figure has an obvious headline. The line that dominates is in the panel named "Other," the catch-all holding every game outside the top five, and it spikes far above any named category. That fact can be read two ways, and a careful analyst holds both. One reading is substantive: the viewership in this corpus is genuinely spread across a long tail of games, with no single title commanding the audience the way a casual observer might expect. The other reading is a caution about the chart's own choices: lumping more than fifty categories into one bucket all but guarantees that bucket will be the largest, so part of what the figure shows is an artifact of where the line between "named" and "Other" was drawn. There is also a plain design cost. All six panels share one scale, and because "Other" is so large, the five named lines lie low in their panels, and the comparison a reader might most want, how Fortnite moved against Just Chatting across the week, is hard to make. A dominant series can flatten the rest, and noticing that is part of reading a figure honestly.
 
 ## A bar for counts
 
@@ -161,29 +160,27 @@ The third question is the study's central one. The chat study set out to compare
 
 This question is not about a total or a trend. It is about a **distribution**, the shape of how a single variable's values spread out, where they cluster and where they thin. The geometry for a distribution is the **histogram**. A histogram slices the range of a numeric variable into equal intervals, called **bins**, and draws a bar for each showing how many values fall inside it. The result is a picture of the variable's shape.
 
-The figure overlays two histograms, one for gaming channels and one for non-gaming, so the shapes can be compared directly. Messages with no gaming label, the unmatched rows Chapter 11 set aside, are dropped first, and message lengths are capped at 120 characters for the view:
+The figure sets two histograms side by side on the same axes, one for non-gaming channels and one for gaming, so the shapes can be compared directly. Messages with no gaming label, the unmatched rows Chapter 11 set aside, are dropped first, and message lengths are capped at 120 characters for the view:
 
 ```r
 msglen <- analysis %>%
   filter(!is.na(is_gaming)) %>%
   mutate(length_shown = pmin(message_length, 120))
 
-ggplot(msglen, aes(x = length_shown, y = after_stat(density * width),
-                   fill = is_gaming)) +
-  geom_histogram(binwidth = 5, position = "identity", alpha = 0.55) +
+ggplot(msglen, aes(x = length_shown, y = after_stat(density * width))) +
+  geom_histogram(binwidth = 5, fill = "#0072B2") +
+  facet_wrap(~ is_gaming, labeller = label_both) +
   labs(
     title = "Message length, gaming versus non-gaming channels",
     x = "Message length (characters, capped at 120)",
-    y = "Share of the group's messages",
-    fill = "Gaming channel"
+    y = "Share of the group's messages"
   ) +
-  v2v::scale_fill_v2v() +
   v2v::theme_v2v()
 ```
 
-Three choices in that code shape the figure and all have to be disclosed. The `y = after_stat(density * width)` draws each bar as a share of its own group's messages rather than a count, so the bars of each group add up to 1. Gaming channels carry about nine messages in ten here, so by count the non-gaming shape would barely show. The `binwidth = 5` sets each bar to cover five characters; a wider bin smooths the shape and a narrower one roughens it, and the number is a judgment the analyst makes and reports. The `pmin(message_length, 120)` caps the displayed length at 120 characters, so every message longer than that lands in the final bar. Twitch's real message limit is far higher, 500 characters, so that last bar is a genuine pile-up of long messages compressed into one place. Capping keeps the bulk of the distribution legible instead of stretched thin by a few very long outliers, but a cap that is not announced is a quiet distortion. The axis label says "capped at 120" for exactly that reason.
+The `labeller = label_both` part puts the column's name in each panel's title, so a reader sees `is_gaming: TRUE` and not a bare `TRUE`. Three choices in the code shape the figure and all have to be disclosed. The `y = after_stat(density * width)` draws each bar as a share of its own group's messages rather than a count, so the bars of each group add up to 1. Gaming channels carry about nine messages in ten here, so by count the non-gaming shape would barely show. The `binwidth = 5` sets each bar to cover five characters; a wider bin smooths the shape and a narrower one roughens it, and the number is a judgment the analyst makes and reports. The `pmin(message_length, 120)` caps the displayed length at 120 characters, so every message longer than that lands in the final bar. Twitch's real message limit is far higher, 500 characters, so that last bar is a genuine pile-up of long messages compressed into one place. Capping keeps the bulk of the distribution legible instead of stretched thin by a few very long outliers, but a cap that is not announced is a quiet distortion. The axis label says "capped at 120" for exactly that reason.
 
-![Overlaid histograms of message length for gaming and non-gaming channels, bin width five characters, lengths capped at 120.](../images/fig12-3-msglen-by-context.png){fig-alt="Two overlaid histograms of message length. Both are heavily right-skewed, with most messages short, under 20 characters, and a long thin tail toward longer messages. Each group is drawn as shares of its own messages, so the two shapes sit at comparable heights: a little over half of each group's messages are under 20 characters. A pile-up bar appears at the 120-character cap, higher for non-gaming channels, about 5 percent of their messages against about 3 percent for gaming."}
+![Histograms of message length for non-gaming and gaming channels, side by side, bin width five characters, lengths capped at 120.](../images/fig12-3-msglen-by-context.png){fig-alt="Two histograms of message length side by side on one scale. The left panel is is_gaming: FALSE and the right panel is is_gaming: TRUE. Both are heavily right-skewed, with most messages short, under 20 characters, and a long thin tail toward longer messages. Each group is drawn as shares of its own messages, so the two shapes sit at comparable heights: a little over half of each group's messages are under 20 characters. A pile-up bar appears at the 120-character cap, higher for non-gaming channels, about 5 percent of their messages against about 3 percent for gaming."}
 
 The figure shows, first, a shape both groups share. Each distribution is heavily **right-skewed**: a tall stack of very short messages at the left, then a long thin tail trailing off to the right. Twitch chat is mostly brief, a word or an emote, with a minority of longer messages stretching the range. This is the most important thing the histogram reveals, and it is invisible in any single summary number.
 
@@ -269,9 +266,9 @@ What the table does not show is as important as what it does. It says nothing ab
 
 Three figures and two tables are built. Before they are finished, they have to be made readable, and not only by the analyst who made them. Every one of them also gets two or three sentences of plain interpretation in the write-up: what it shows, and what it cannot show. The second half is the one students skip. The histogram shows that the typical message is the same length in both kinds of channel; it cannot show whether the five-character gap in means would survive a different sample. Saying both is the habit.
 
-The first duty is **color**. The viewer-count figure tells its categories apart by color, and the histogram tells its two groups apart by color, and roughly one in twelve men has a form of **color-vision deficiency** that makes some color pairs, red against green most notoriously, hard or impossible to distinguish. A figure whose meaning rests on color alone is a figure that some readers cannot read. There are two defenses, and good practice uses both. Choose a colorblind-safe palette, a set of colors picked to stay distinct across the common kinds of color blindness. And do not let color carry the message by itself: separate the lines by more than hue, or split groups into their own panels, so the figure still works in grayscale.
+The first duty is **color**. Drawn as six colored lines in one chart, the viewer-count figure would tell its categories apart by color, and two overlaid histograms would do the same with their groups. Roughly one in twelve men has a form of **color-vision deficiency** that makes some color pairs, red against green most notoriously, hard or impossible to distinguish. A figure whose meaning rests on color alone is a figure that some readers cannot read. There are two defenses, and good practice uses both. Choose a colorblind-safe palette, a set of colors picked to stay distinct across the common kinds of color blindness. And do not let color carry the message by itself: split the groups into their own panels, as both figures here do with `facet_wrap()`, or print each group's name on the chart, so the figure still works in grayscale.
 
-The second duty is the **alt text**, a short written description of the figure attached to it in the document's source. A reader using a screen reader cannot see the figure at all; the alt text is what they get instead, and a figure with none is, to them, simply missing. Good alt text is not the caption repeated. It states what kind of chart the figure is, what is on each axis, and what the figure shows, the takeaway, in a sentence or two. Each figure in this chapter carries one. In a Quarto document the alt text is written into the figure's `fig-alt` attribute, and writing it is not an afterthought. Under **R3 Describe**, the R Companion's **Write R code** writes the line chart (**Line chart over time**) and the histogram (**Histogram comparing two groups**); its **Bar chart** draws the ten most-streamed games instead. Each chart block leaves an `alt =` line marked YOUR TURN inside `labs()` and, in a Quarto file, a `#| fig-alt:` line at the top of the chunk; the sentence in both is yours to write. Being forced to say in one sentence what a figure shows is a good test of whether the figure shows anything at all.
+The second duty is the **alt text**, a short written description of the figure attached to it in the document's source. A reader using a screen reader cannot see the figure at all; the alt text is what they get instead, and a figure with none is, to them, simply missing. Good alt text is not the caption repeated. It states what kind of chart the figure is, what is on each axis, and what the figure shows, the takeaway, in a sentence or two. Each figure in this chapter carries one. In a Quarto document the alt text is written into the figure's `fig-alt` attribute, and writing it is not an afterthought. Under **R3 Describe**, the R Companion's **Write R code** writes the line chart (**Line chart over time**) and the histogram (**Histogram comparing two groups**); its **Bar chart** draws the ten most-streamed games instead. The line chart and the histogram arrive with every group in one chart, so type this chapter's `facet_wrap()` line under the `geom_` line. Each chart block leaves an `alt =` line marked YOUR TURN inside `labs()` and, in a Quarto file, a `#| fig-alt:` line at the top of the chunk; the sentence in both is yours to write. Being forced to say in one sentence what a figure shows is a good test of whether the figure shows anything at all.
 
 A figure that is honest about its choices, legible without color, and described for readers who cannot see it is a figure that does its job for everyone. That is the standard a publication-quality figure is held to, and the three built here are meant to meet it.
 
