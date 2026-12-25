@@ -47,8 +47,9 @@ In the rendered report those backtick expressions become the actual counts. Noth
 #| echo: false
 #| fig-cap: "Message length by channel type."
 
-ggplot(msglen, aes(message_length, fill = is_gaming)) +
-  geom_histogram(binwidth = 5) +
+ggplot(msglen, aes(message_length)) +
+  geom_histogram(binwidth = 5, fill = "#0072B2") +
+  facet_wrap(~ is_gaming, labeller = label_both) +
   v2v::theme_v2v()
 ```
 ````

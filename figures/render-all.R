@@ -140,12 +140,11 @@ fig_ch12_1 <- function(d) {
     summarise(total_viewers = sum(viewers), .groups = "drop")
 
   p <- ggplot(viewers_over_time,
-              aes(six_hour, total_viewers, colour = category, linetype = category)) +
-    geom_line(linewidth = 0.9) +
-    scale_colour_v2v() +
+              aes(six_hour, total_viewers)) +
+    geom_line(linewidth = 0.9, colour = unname(v2v_colours["blue"])) +
+    facet_wrap(~ category, ncol = 2) +
     labs(title = "Concurrent viewers by game category",
-         x = "Date (UTC, six-hour buckets)", y = "Viewer counts summed over snapshots",
-         colour = "Category", linetype = "Category") +
+         x = "Date (UTC, six-hour buckets)", y = "Viewer counts summed over snapshots") +
     theme_v2v()
   save_fig(p, "fig12-1-viewers-by-game.png")
 }
@@ -167,14 +166,13 @@ fig_ch12_3 <- function(d) {
     mutate(length_shown = pmin(message_length, 120))
   # Shares, not counts: density * width makes each bar the share of its own group's
   # messages that fall in that bin, so the small non-gaming group shows.
-  p <- ggplot(msglen, aes(length_shown, y = after_stat(density * width), fill = is_gaming)) +
-    geom_histogram(binwidth = 5, position = "identity", alpha = 0.55,
+  p <- ggplot(msglen, aes(length_shown, y = after_stat(density * width))) +
+    geom_histogram(binwidth = 5, fill = unname(v2v_colours["blue"]),
                    colour = "grey20", linewidth = 0.15) +
-    scale_fill_v2v() +
+    facet_wrap(~ is_gaming, labeller = label_both) +
     labs(title = "Message length by channel context",
          x = "Message length (characters, capped at 120)",
-         y = "Share of the group's messages",
-         fill = "Gaming channel") +
+         y = "Share of the group's messages") +
     theme_v2v()
   save_fig(p, "fig12-3-msglen-by-context.png")
 }
