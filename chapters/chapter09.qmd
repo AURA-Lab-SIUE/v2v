@@ -105,11 +105,11 @@ A word about what happens when this does not work. Sooner or later a line of R y
 One short piece of writing belongs at first contact, whatever the data. Write down where the data came from: the source, the date range it covers, and anything that was left out and why. For the shipped corpus that is three sentences: the chat came from Twitch's public chat interface and the stream snapshots from Twitch's public API, both collected across six days in November 2018, and the working sample holds fifty channels drawn across the platform's volume distribution rather than all 1,690. For your own data it is the same three sentences about your own source. Your final report's methods section will need them, and they are far easier to write now than to reconstruct in December.
 
 ::: {.graduate-extension}
-**Data provenance as a methodological disclosure.** First contact is a moment of exploration (load, inspect, describe), but it rests on a prior step: documenting the *provenance* of the data before the first line of analysis code runs. When you publish a study, you are making a claim about specific data collected under specific conditions at a specific time. "I collected Twitch chat data" is not a methods section. "I collected 14 days of Twitch chat from the top 10 most-viewed streams in the *Just Chatting* category, using Twitch API v2, between 2024-01-15 and 2024-01-28, saving raw JSON responses to `data/raw/` before any processing" is. The difference matters because replication requires exact knowledge of what was done. Munafo and colleagues describe what goes missing when a study is discoverable but its methods are not legible:
+**Data provenance as a methodological disclosure.** First contact is a moment of exploration (load, inspect, describe), but it rests on a prior step: documenting the *provenance* of the data before the first line of analysis code runs. When you publish a study, you are making a claim about specific data collected under specific conditions at a specific time. "I collected Twitch chat data" is not a methods section. "I collected 14 days of Twitch chat from the top 10 most-viewed streams in the *Just Chatting* category, using Twitch API v2, between 2024-01-15 and 2024-01-28, saving raw JSON responses to `data/raw/` before any processing" is. The difference matters because replication requires exact knowledge of what was done. Munafò and colleagues describe what goes missing when a study is discoverable but its methods are not legible:
 
 > "Poor usability reflects difficulty in evaluating what was done, in reusing the methodology to assess reproducibility, and in incorporating the evidence into systematic reviews and meta-analyses."
 >
-> Munafo et al. (2017, p. 4)
+> Munafò et al. (2017, p. 4)
 
 For the v2v package dataset, write a four-sentence data provenance statement that would satisfy a journal methods section, and note what information you would need that the package documentation does not provide.
 :::
@@ -225,5 +225,5 @@ Wickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., G
 ::: {.graduate-extension}
 ### Graduate readings
 
-Munafo, M. R., Nosek, B. A., Bishop, D. V. M., Button, K. S., Chambers, C. D., Percie du Sert, N., Simonsohn, U., Wagenmakers, E.-J., Ware, J. J., & Ioannidis, J. P. A. (2017). A manifesto for reproducible science. *Nature Human Behaviour*, *1*, 0021. https://doi.org/10.1038/s41562-016-0021
+Munafò, M. R., Nosek, B. A., Bishop, D. V. M., Button, K. S., Chambers, C. D., Percie du Sert, N., Simonsohn, U., Wagenmakers, E.-J., Ware, J. J., & Ioannidis, J. P. A. (2017). A manifesto for reproducible science. *Nature Human Behaviour*, *1*, 0021. https://doi.org/10.1038/s41562-016-0021
 :::

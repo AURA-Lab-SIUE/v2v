@@ -180,7 +180,7 @@ Chapter 9 is first contact with the data inside R. You have a research question,
 
 ## References
 
-Krippendorff, K. (2018). _Content analysis: An introduction to its methodology_ (4th ed.). SAGE Publications.
+Krippendorff, K. (2019). _Content analysis: An introduction to its methodology_ (4th ed.). SAGE Publications.
 
 Neuendorf, K. A. (2017). _The content analysis guidebook_ (2nd ed.). SAGE Publications.
 
@@ -189,5 +189,5 @@ Neuendorf, K. A. (2017). _The content analysis guidebook_ (2nd ed.). SAGE Public
 
 Hayes, A. F., & Krippendorff, K. (2007). Answering the call for a standard reliability measure for coding data. *Communication Methods and Measures*, *1*(1), 77–89. https://doi.org/10.1080/19312450709336664
 
-Lombard, M., Snyder-Duch, J., & Campanella Bracken, C. (2002). Content analysis in mass communication: Assessment and reporting of intercoder reliability. *Human Communication Research*, *28*(4), 587–604. https://doi.org/10.1111/j.1468-2958.2002.tb00826.x
+Lombard, M., Snyder-Duch, J., & Bracken, C. C. (2002). Content analysis in mass communication: Assessment and reporting of intercoder reliability. *Human Communication Research*, *28*(4), 587–604. https://doi.org/10.1111/j.1468-2958.2002.tb00826.x
 :::
