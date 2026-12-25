@@ -111,7 +111,7 @@ Graduate work in V2V treats `git log` as a portion of the methods section. The f
 
 ## First contact with the data
 
-The Twitch dataset has been the recurring example since Chapter 1. This is the moment you actually look at some of it. The table below shows the first ten rows of `stream_log`, the table that tracks who was streaming what game to how many people at each snapshot moment during the collection window.
+The Twitch dataset has been the recurring example since Chapter 1. This is the moment you actually look at some of it. The table below shows the first ten rows the book's fifty channels have in `stream_log`, the table that tracks who was streaming what game to how many people at each snapshot moment during the collection window.
 
 | channel     | title                                                                  | game           | viewers | date           |
 |-------------|------------------------------------------------------------------------|----------------|--------:|---------------:|

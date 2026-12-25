@@ -98,11 +98,11 @@ The first line loads the tidyverse, the collection of R packages this book uses 
 
 Notice that the data arrives through a function call, not as a file you opened or a spreadsheet you imported. This is deliberate. A new R user's first encounter with data is often a pile of path errors, the file is somewhere the code cannot find, the format is not what was expected. `twitch_chat()` and `twitch_streams()` are written to remove that entire category of problem: they reach into the `v2v` package, find the data that ships inside it, and hand it back, with no path for you to get wrong. Called with no arguments, as above, each returns the full working sample. They also accept arguments for later, when you want only certain channels or games, but first contact is the no-argument version. Load everything, and look.
 
-It is worth being clear about what "everything" means here. This is not the entire 2018 collection. The full dump runs to tens of millions of rows and well over a gigabyte, too much to ship inside a package or to open comfortably on a laptop. What `v2v` ships, and what you just loaded, is a working sample drawn from the fifty-channel corpus Chapter 1 described: a subset large enough to be real and small enough to be fast. Every example in the chapters ahead runs against this sample.
+It is worth being clear about what "everything" means here. This is not the entire November 2018 collection. The full dump runs to tens of millions of rows and well over a gigabyte, too much to ship inside a package or to open comfortably on a laptop. What `v2v` ships, and what you just loaded, is a working sample drawn from the fifty-channel corpus Chapter 1 described: a subset large enough to be real and small enough to be fast. Every example in the chapters ahead runs against this sample.
 
 A word about what happens when this does not work. Sooner or later a line of R you type will return an error instead of a result: a misspelled function name, a package not loaded, a stray bracket. This is normal. It happens to everyone who writes code, and it is not a sign that you are unsuited to the work. The `v2v` package carries a common-errors help page for exactly these moments, `?v2v::common_errors`, listing the errors a new R user meets most often and what each one is telling you. From this chapter forward, when a line breaks, look there, or select the error in VS Code and run **Explain an R error** from the AURA Lab R Companion. An error is information, not a verdict.
 
-One short piece of writing belongs at first contact, whatever the data. Write down where the data came from: the source, the date range it covers, and anything that was left out and why. For the shipped corpus that is three sentences: the chat came from Twitch's public chat interface and the stream snapshots from Twitch's public API, both collected across six days in November 2018, and the working sample holds fifty channels drawn across the platform's volume distribution rather than all 1,690. For your own data it is the same three sentences about your own source. Your final report's methods section will need them, and they are far easier to write now than to reconstruct in December.
+One short piece of writing belongs at first contact, whatever the data. Write down where the data came from: the source, the date range it covers, and anything that was left out and why. For the shipped corpus that is three sentences: the chat came from Twitch's public chat interface and the stream snapshots from Twitch's public API, both collected across six days in November 2018, with no rows for about 43 of those 140 hours, and the working sample holds fifty channels drawn across the collection's volume distribution rather than all 1,690. For your own data it is the same three sentences about your own source. Your final report's methods section will need them, and they are far easier to write now than to reconstruct in December.
 
 ::: {.graduate-extension}
 **Data provenance as a methodological disclosure.** First contact is a moment of exploration (load, inspect, describe), but it rests on a prior step: documenting the *provenance* of the data before the first line of analysis code runs. When you publish a study, you are making a claim about specific data collected under specific conditions at a specific time. "I collected Twitch chat data" is not a methods section. "I collected 14 days of Twitch chat from the top 10 most-viewed streams in the *Just Chatting* category, using Twitch API v2, between 2024-01-15 and 2024-01-28, saving raw JSON responses to `data/raw/` before any processing" is. The difference matters because replication requires exact knowledge of what was done. Munafo and colleagues describe what goes missing when a study is discoverable but its methods are not legible:
@@ -153,7 +153,7 @@ $ viewers <int> 27934, 19381, 15300, 4697, 28076, …
 $ date    <dbl> 1542578200214, 1542578200240, 1542578200273, 1542578200423…
 ```
 
-Six columns, 32,276 rows, and each row is one snapshot of one stream at one moment: its `title`, the `game` it was filed under, its `viewers` count, and the `date` of the snapshot. The first row should look familiar. It is Sodapoppin's channel, playing Marble It Up!, with 27,934 viewers, the exact row Chapter 2 used to open its discussion of reproducible data. The fifth row is the same channel a few minutes later at 28,076 viewers, the climb Chapter 2 asked you to interpret. You are now looking at the source of that example directly.
+Six columns, 32,276 rows, and each row is one snapshot of one stream at one moment: its `title`, the `game` it was filed under, its `viewers` count, and the `date` of the snapshot. The first row should look familiar. It is Sodapoppin's channel, playing Marble It Up!, with 27,934 viewers, the exact row Chapter 2 used to open its discussion of reproducible data. The fifth row is the same channel about a minute later at 28,076 viewers, the climb Chapter 2 asked you to interpret. You are now looking at the source of that example directly.
 
 The `title` column shows the same messiness as chat. The first title has a line break inside it and a long string of digits, which is not what a tidy title looks like but is what some streamers actually type. Real data is like this, and noticing it now, before any analysis, is the entire reason for first contact.
 
@@ -164,7 +164,7 @@ streams %>% count(game, sort = TRUE)
 ```
 
 ```
-# A tibble: 60 × 2
+# A tibble: 61 × 2
    game                                   n
    <chr>                              <int>
  1 Art                                 5298
@@ -177,10 +177,10 @@ streams %>% count(game, sort = TRUE)
  8 Counter-Strike: Global Offensive    1346
  9 Rocket League                       1321
 10 World of Warcraft                    920
-# ℹ 50 more rows
+# ℹ 51 more rows
 ```
 
-The `%>%` is the tidyverse **pipe**: it takes the thing on its left and feeds it to the function on its right, so the line reads as an instruction in order, take `streams`, then count its games. The result is itself a small table, sixty rows, one per game, sorted with the most frequent at the top. Sixty categories is more variety than a study can examine one by one, and the count makes the shape of that variety visible: a handful of games account for most of the snapshots, and a long tail of fifty more accounts for the rest. That shape will matter in Chapter 12, when you have to decide how to draw a chart that does not drown in sixty lines.
+The `%>%` is the tidyverse **pipe**: it takes the thing on its left and feeds it to the function on its right, so the line reads as an instruction in order, take `streams`, then count its games. The result is itself a small table, sixty-one rows, one per game plus one for snapshots with no category, sorted with the most frequent at the top. Sixty categories is more variety than a study can examine one by one, and the count makes the shape of that variety visible: a handful of games account for most of the snapshots, and a long tail of fifty more accounts for the rest. That shape will matter in Chapter 12, when you have to decide how to draw a chart that does not drown in sixty lines.
 
 `count()` is also a quick way to confirm the data is the corpus you expect. Chapter 1 described a working corpus of fifty channels. A related function, `n_distinct()`, counts how many different values a column holds, and asking it about `channel` checks that claim directly:
 

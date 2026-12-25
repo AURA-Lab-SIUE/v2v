@@ -128,12 +128,12 @@ The PDF renders through Typst, which Quarto bundles, so no LaTeX distribution is
 
 ## The Dataset
 
-Throughout the book, examples use the **Twitch working corpus**: chat messages and stream metadata from a 2018 collection covering nearly 1,700 channels. The `v2v` R package ships row-sampled fixtures so students never touch the full dump:
+Throughout the book, examples use the **Twitch working corpus**: chat messages and stream metadata from a November 2018 collection, with 1,690 channels in both. The `v2v` R package ships fifty of those channels, so students never touch the full dump:
 
 ```r
 library(v2v)
-v2v::twitch_chat()    # sampled chat_log
-v2v::twitch_streams() # sampled stream_log
+v2v::twitch_chat()    # up to 1,000 a channel
+v2v::twitch_streams() # every snapshot
 ```
 
 The 2nd Edition's `unified_music` dataset (1,792 songs combining Billboard chart performance, Spotify audio features, and Genius metadata) is not in the `v2v` package; it remains available in the legacy [`coursepackR`](https://github.com/AURA-Lab-SIUE/coursepackR) package as a secondary teaching corpus.

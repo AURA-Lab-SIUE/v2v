@@ -111,12 +111,12 @@ A fourth edition is in progress for Spring 2027. It widens the book from one met
 
 ## The Dataset
 
-V2V 3rd Edition anchors all examples in the **Twitch working corpus**, a 1.6 GB PostgreSQL dump from a 2018 dissertation: two tables (`chat_log` for IRC messages, `stream_log` for Twitch API snapshots) covering nearly 1,700 channels across 5.85 days of public broadcasting. The `v2v` R package ships row-sampled fixtures so students never touch the full dump:
+V2V 3rd Edition anchors all examples in the **Twitch working corpus**. It comes from a 1.6 GB PostgreSQL dump of data collected in November 2018, during the author's dissertation research: two tables (`chat_log` for IRC messages, `stream_log` for Twitch API snapshots), with 1,690 channels in both and a window of 5.85 days. The `v2v` R package ships fifty of those channels, so students never touch the full dump:
 
 ```r
 library(v2v)
-v2v::twitch_chat()    # sampled chat_log
-v2v::twitch_streams() # sampled stream_log
+v2v::twitch_chat()    # up to 1,000 a channel
+v2v::twitch_streams() # every snapshot
 ```
 
 The 2nd Edition used a `unified_music` dataset (Billboard + Spotify + Genius for 1,792 songs); the 3rd Edition replaces it with the Twitch corpus.
