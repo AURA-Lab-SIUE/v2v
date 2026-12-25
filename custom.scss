@@ -575,6 +575,9 @@ table {
   }
 }
 
+// A wide table scrolls in its box, so code names in it stay whole.
+.table-scroll code { overflow-wrap: normal; }
+
 // The box a table scrolls in when it is wider than the page (script in _quarto.yml)
 .table-scroll {
   overflow-x: auto;

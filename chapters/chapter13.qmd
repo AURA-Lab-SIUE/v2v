@@ -454,7 +454,7 @@ Two things follow, and both belong in the write-up.
 
 The **unit of analysis** problem is doing real work here. The label varies across 48 channels, five of which are non-gaming, while the test is computed over 34,762 messages. The p-value answers "could 34,762 independent draws have produced this gap by chance". The question that matters is "could five channels", and the answer to that one is much less comfortable.
 
-And the **finding has to be stated at the level it was actually measured**. Not "gaming chat is shorter", but "chat on the five predominantly non-gaming channels in this sample is longer on average, by an amount too small to matter, and the difference does not survive relabeling messages by what was on screen at the time".
+And the **finding has to be stated at the level it was actually measured**. Not "gaming chat is shorter", but "chat on the five channels in this sample whose most common category is non-gaming is longer on average, by an amount too small to matter, and the difference does not survive relabeling messages by what was on screen at the time".
 
 That is a duller sentence, and it is the one the data supports.
 
