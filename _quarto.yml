@@ -27,7 +27,11 @@ book:
   site-url: https://aura-lab.siue.edu/v2v/
   repo-url: https://github.com/AURA-Lab-SIUE/v2v
   repo-actions: [issue]
-  search: true
+  # No single-letter keys: with the usual F, S, and /, a word spoken to voice control opened the search box (WCAG 2.1.4).
+  search:
+    location: sidebar
+    type: textbox
+    keyboard-shortcut: []
   # The site is the deliverable; the tagged PDF and the EPUB are downloadable
   # FROM it. Both are produced by the same `quarto render` that builds the site,
   # so a download can never be a stale copy of a newer web version.
