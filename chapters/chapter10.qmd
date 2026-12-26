@@ -69,7 +69,16 @@ Each method sets what the study can estimate. The random, stratified, and system
 
 ## Drawing the sample
 
-With the logic settled, the draw itself is a short dplyr pipeline. `group_by()` treats each channel as its own stratum, `slice_sample()` draws from each one, and `ungroup()` hands back one plain table.
+With the logic settled, the draw itself is a short dplyr pipeline. `group_by()` treats each channel as its own stratum, `slice_sample()` draws from each one, and `ungroup()` hands back one plain table. It starts from the `chat` table of Chapter 9. If you have closed R since then, run Chapter 9's three loading lines first, because a new session starts empty:
+
+```r
+library(tidyverse)
+
+chat <- v2v::twitch_chat()
+streams <- v2v::twitch_streams()
+```
+
+Then draw the sample:
 
 ```r
 set.seed(409)
@@ -157,7 +166,7 @@ To see what a failed check looks like, and why codebooks fail it, consider a del
 
 Imagine the codebook included a loosely worded variable. It asked coders to flag the pilot's "high-energy" messages, the pure expressive reactions, but it never pinned down what that meant in operational terms. Two conscientious coders, each trying to apply the instruction, each settle on a concrete rule of their own. Coder A decides a high-energy message is one carrying a Twitch emote, a token like LULW or OMEGALUL, and flags messages on that basis. Coder B decides a high-energy message is one that shouts, and flags every message containing a word in all capitals. Both rules are reasonable readings of "high-energy." Both coders believe they are coding the same variable.
 
-They code the first hundred messages of the sample independently, and their codes go into `v2v::reliability()`:
+They code the first hundred messages of the sample independently, and record their codes in a table named `pilot`, with one row per message and one column per coder. The two columns go into `v2v::reliability()`. The table belongs to this example and does not ship with the package, so the line runs once you have a `pilot` table of your own:
 
 ```r
 v2v::reliability(pilot$coder_a, pilot$coder_b, method = "kappa")

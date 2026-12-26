@@ -40,6 +40,7 @@ Running `new_portfolio()` creates a folder with this structure:
 ```
 twitch-portfolio/
 ├── twitch-portfolio.Rproj
+├── R/
 ├── _quarto.yml
 ├── index.qmd
 ├── 01-introduction.qmd
@@ -58,6 +59,8 @@ twitch-portfolio/
 ```
 
 The codebook lives in `codebook/`, the weekly journals in `journals/`, exported figures in `figures/`, and the report that Chapter 14 assembles is already laid out as the numbered files at the root, one per section, each holding a short note on what goes in it. The `data/` folder is split on purpose: `data/raw/` holds data exactly as it was collected and is ignored by Git, and `data/derived/` holds the tables your code builds from it. You did not have to decide where files go, what to name them, or how to wire them together. That is the point. Where to put things is a real source of friction for someone opening a data project for the first time, and an hour lost to it is an hour not spent on the study. The scaffold removes the decision.
+
+Now open that folder. In VS Code, choose **File**, then **Open Folder...**, and pick `twitch-portfolio`. R starts in the folder VS Code has open, and every file path in the chapters ahead, such as `data/twitch_analysis.RDS`, begins there. With another folder open, the same line stops with a message that the file or folder does not exist.
 
 One more call confirms the workspace is sound:
 
@@ -85,7 +88,7 @@ A memo written this way is short, specific, and traceable, and a reader can chec
 
 ## First contact with the data
 
-Now the data. Two lines bring it in.
+Now the data. Three lines bring it in.
 
 ```r
 library(tidyverse)
@@ -129,12 +132,12 @@ $ id      <int> 89, 551, 1033, 2094, 2803, …
 $ channel <chr> "sodapoppin", "xqcow", "forsen", "sodapoppin", "xqcow", …
 $ sender  <chr> "viewer_1", "viewer_2", "viewer_3", "viewer_4", "viewer_5", …
 $ message <chr> "???????????????????????", "TriEasy Clap TriEasy Clap TriE…
-$ date    <dbl> 1542578127023, 1542578135562, 1542578143610, 1542578157677…
+$ date    <dbl> 1.542578e+12, 1.542578e+12, 1.542578e+12, 1.542578e+12, …
 ```
 
 Five columns, 35,267 rows, and each row is one chat message. `id` is a number that uniquely labels the message. `channel` is the channel the message was sent in. `sender` is the account that sent it; the names are replaced here for print, and your screen shows the real ones. `message` is the text itself. `date` is when it was sent.
 
-Two things in that output reward a closer look. The first is `message`. The values are real, and they are not tidy. The first message is twenty-three question marks. The second is the word "TriEasy Clap" repeated over and over, a viewer pasting the same phrase many times. These are not errors in the data. They are what Twitch chat actually contains, and your codebook will have to meet them as they are. The second is `date`. It is a column of enormous numbers, marked `<dbl>`, R's label for a numeric value. Chapter 8 classified this column as interval-level and flagged the catch: the number is a count of milliseconds since 1970, not a date anyone can read. Converting it into a real timestamp is a headline lesson of Chapter 11. For now it is enough to notice that the column is there and that, as it stands, it is unreadable.
+Two things in that output reward a closer look. The first is `message`. The values are real, and they are not tidy. The first message is twenty-three question marks. The second is the word "TriEasy Clap" repeated over and over, a viewer pasting the same phrase many times. These are not errors in the data. They are what Twitch chat actually contains, and your codebook will have to meet them as they are. The second is `date`. It is a column of enormous numbers, marked `<dbl>`, R's label for a numeric value. `glimpse()` shortens each one to fit: `1.542578e+12` stands for 1.542578 times a trillion, and the first full value is 1542578127023. Chapter 8 classified this column as interval-level and flagged the catch: the number is a count of milliseconds since 1970, not a date anyone can read. Converting it into a real timestamp is a headline lesson of Chapter 11. For now it is enough to notice that the column is there and that, as it stands, it is unreadable.
 
 The stream table is the same kind of object with different columns.
 
@@ -147,10 +150,10 @@ Rows: 32,276
 Columns: 6
 $ id      <int> 4, 10, 18, 61, 105, …
 $ channel <chr> "sodapoppin", "xqcow", "forsen", "giantwaffle", "sodapoppin…
-$ title   <chr> "Hello truckers\n44835158804929_2115841973", "…", …
+$ title   <chr> "Hello truckers\n44835158804929_2115841973", "RANK 1 GAMER ~ N…
 $ game    <chr> "Marble It Up!", "Just Chatting", "Artifact", "Rocket Leag…
 $ viewers <int> 27934, 19381, 15300, 4697, 28076, …
-$ date    <dbl> 1542578200214, 1542578200240, 1542578200273, 1542578200423…
+$ date    <dbl> 1.542578e+12, 1.542578e+12, 1.542578e+12, 1.542578e+12, …
 ```
 
 Six columns, 32,276 rows, and each row is one snapshot of one stream at one moment: its `title`, the `game` it was filed under, its `viewers` count, and the `date` of the snapshot. The first row should look familiar. It is Sodapoppin's channel, playing Marble It Up!, with 27,934 viewers, the exact row Chapter 2 used to open its discussion of reproducible data. The fifth row is the same channel about a minute later at 28,076 viewers, the climb Chapter 2 asked you to interpret. You are now looking at the source of that example directly.
