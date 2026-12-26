@@ -895,6 +895,8 @@ code span.fu, pre code span.fu { color: #3B4A97 !important; }
 }
 .aa-Input:focus-visible,
 .aa-Form:focus-within { outline: 3px solid $maroon !important; outline-offset: 2px; }
+// The edge of the search box is how a reader finds it: at least 3:1 against the page (WCAG 1.4.11).
+.aa-Form, .aa-DetachedSearchButton { border: 1px solid #6b6f76 !important; }
 
 // ============================================================
 // Install and Cite box (index page, #v2vcite 2026-11-08)
