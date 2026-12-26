@@ -182,7 +182,7 @@ Statistical power is the probability that your study will detect an effect of a 
 
 > "the default recommendation to aim for 80% power lacks a solid justification."
 >
-> Lakens (2022, p. 6)
+> Lakens (2022, p. 5)
 
 Lakens accepts resource constraints as one of six justifications, as long as the researcher weighs what the data can still tell us. For your own study, ask whether it is ethically defensible to run a design you know is underpowered, and under what conditions.
 :::

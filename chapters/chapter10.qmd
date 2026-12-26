@@ -110,7 +110,7 @@ Fifty coded units is the floor. If your rate puts you under fifty, do not shrink
 
 > "Do not try to spin a story where it looks like a study was highly informative when it was not. Instead, transparently evaluate how informative the study was given effect sizes that were of interest, and make sure that the conclusions follow from the data."
 >
-> Lakens (2022, p. 11)
+> Lakens (2022, p. 9)
 :::
 
 ## The pilot test
@@ -129,7 +129,7 @@ The obvious way to turn the pilot into a number is to count how often the two co
 
 It is also misleading, and seeing why is the key idea of the chapter. Some agreement between two coders happens for no good reason at all. It happens by luck.
 
-Cohen's 1960 paper that introduced the standard fix made the point with a sharp example. Imagine two clinicians independently sorting patients into two categories, and suppose each one, rather than examining anyone, simply assigns the categories blindly at the rates the categories happen to occur. The two of them, coordinating on nothing, would still agree a large share of the time, purely because there are only so many categories to land on. Agreement produced that way is worth nothing. It reflects the number of categories and how often each is used, not the soundness of any judgment.
+Cohen, who introduced the standard fix in 1960, later made the point with a sharp example (Cohen, 1986). Imagine two clinicians independently sorting patients into two categories, and suppose each one, rather than examining anyone, simply assigns the categories blindly at the rates the categories happen to occur. The two of them, coordinating on nothing, would still agree a large share of the time, purely because there are only so many categories to land on. Agreement produced that way is worth nothing. It reflects the number of categories and how often each is used, not the soundness of any judgment.
 
 Raw agreement cannot tell that empty agreement apart from the real kind. It counts every match the same, the ones that reflect a clear shared rule and the ones that are coincidence. When the categories are few, or one category is far more common than the others, the coincidental matches pile up fast, and raw agreement drifts upward on their strength. A figure of 74 percent might reflect a genuinely clear codebook. It might also be mostly luck. The number alone does not say.
 
@@ -139,7 +139,7 @@ What you need is a measure that starts from the agreement actually observed, est
 
 Two such statistics cover most of content analysis, and the `v2v::reliability()` function computes either one, selected by its `method` argument.
 
-**Cohen's kappa** is the first, introduced in the 1960 paper just mentioned (Cohen, 1960). It is built for the common case: two coders, applying a nominal codebook. Its logic is exactly the correction described above. Conceptually, kappa is the observed agreement minus the agreement expected by chance, divided by the room for improvement that chance left on the table:
+**Cohen's kappa** is the first, introduced by Cohen (1960). It is built for the common case: two coders, applying a nominal codebook. Its logic is exactly the correction described above. Conceptually, kappa is the observed agreement minus the agreement expected by chance, divided by the room for improvement that chance left on the table:
 
 ```
 kappa = (observed agreement - expected agreement) / (1 - expected agreement)
@@ -218,6 +218,8 @@ You now have a sample drawn and, once it has cleared its pilot, a codebook trust
 ## References
 
 Cohen, J. (1960). A coefficient of agreement for nominal scales. _Educational and Psychological Measurement_, _20_(1), 37-46. https://doi.org/10.1177/001316446002000104
+
+Cohen, J. (1986). This week's citation classic: A coefficient of agreement for nominal scales. _Current Contents_, (3), 18. https://garfield.library.upenn.edu/classics1986/A1986AXF2600001.pdf
 
 Krippendorff, K. (2019). _Content analysis: An introduction to its methodology_ (4th ed.). SAGE Publications.
 
