@@ -309,9 +309,11 @@ cor.test(~ messages + mean_length, data = per_channel)
 ```
 
 ```
-Pearson's product-moment correlation
+	Pearson's product-moment correlation
 
+data:  messages and mean_length
 t = -0.9526, df = 48, p-value = 0.3456
+alternative hypothesis: true correlation is not equal to 0
 95 percent confidence interval:
  -0.3994182  0.1477346
 sample estimates:
@@ -365,13 +367,15 @@ summary(fit)
                Df   Sum Sq Mean Sq F value Pr(>F)
 main_game       3   547281  182427   92.26 <2e-16 ***
 Residuals   13429 26552407    1977
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 ```
 
 The grouping column is `main_game`, the channel's usual category, not `game`, the category at the moment each message was sent. Grouping by `game` runs without complaint and returns a different F, because it sorts the same messages into the categories by a different rule.
 
 The logic is the t-test's logic, widened. Where the t-test produced a `t`, ANOVA produces an **F**, and F compares two kinds of variation: the variation *between* the group means against the variation *within* the groups. If the four categories truly shared a mean, the spread between them would be no larger than the ordinary noise inside each, and F would sit near one. Here F is 92.26, far above one, and the p-value is minuscule: the categories do not all share a mean. League of Legends chat, at 22.63 characters, runs visibly shorter than Just Chatting at 39.03.
 
-And, exactly as with the t-test, significance is not size. The effect size for ANOVA is **eta-squared** (η²), the share of the total variation in message length that the game category accounts for. Here it is 0.02: category explains about two percent of the variation in how long messages run. The difference is statistically significant, and it is small, the same honest pair of facts the t-test forced.
+And, exactly as with the t-test, significance is not size. The effect size for ANOVA is **eta-squared** (η²), the share of the total variation in message length that the game category accounts for. The effectsize package computes it: `eta_squared(fit)`. Here it is 0.02: category explains about two percent of the variation in how long messages run. The difference is statistically significant, and it is small, the same honest pair of facts the t-test forced.
 
 ::: {.callout-note}
 ## Write it up: an ANOVA
@@ -403,12 +407,13 @@ summary(fit)
 ```
 
 ```
-              Estimate  Std. Error  t value  Pr(>|t|)
-(Intercept)     33.70       0.70      48.08   < .001
-is_gamingTRUE   -5.21       0.74      -7.06   < .001
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)
+(Intercept)    33.7023     0.7010  48.077  < 2e-16 ***
+is_gamingTRUE  -5.2122     0.7387  -7.056 1.75e-12 ***
 ```
 
-Read the two numbers. The intercept, 33.70, is the mean message length of the reference group, non-gaming channels. The coefficient on `is_gamingTRUE`, -5.21, is exactly the gap the t-test found: gaming channels average 5.21 characters fewer. The regression has re-derived the t-test's result and cast it in a new form, a baseline plus an adjustment. (Its `t` of -7.06 differs a little from the Welch test's -4.94 because a plain regression pools the two groups' spread rather than letting them differ; the coefficient, the difference itself, is identical.)
+The output is longer than this. The part to find is the block headed `Coefficients:`. Read the two numbers under `Estimate`. The intercept, 33.70, is the mean message length of the reference group, non-gaming channels. The coefficient on `is_gamingTRUE`, -5.21, is exactly the gap the t-test found: gaming channels average 5.21 characters fewer. The regression has re-derived the t-test's result and cast it in a new form, a baseline plus an adjustment. (Its `t` of -7.06 differs a little from the Welch test's -4.94 because a plain regression pools the two groups' spread rather than letting them differ; the coefficient, the difference itself, is identical.)
 
 That the regression reproduces the t-test is not a coincidence. A t-test is a regression with a single two-level explanatory variable; an ANOVA is a regression with a single many-level one. All three belong to one framework, the **general linear model**, and once a study is written as a regression it can grow in ways a t-test cannot: a second explanatory variable added, a continuous one rather than a categorical one, several associations weighed at once. This chapter's study needs only the two-group comparison, so the t-test is enough. But regression is where inference stops being a menu of separate tests and becomes one extensible way of modeling how one variable is associated with several others at once. The variables on the right of the formula are called predictors in most software and most textbooks; the word is a convention of the method, and it does not license a claim that one variable predicts or causes another in the world. Its effect size here tells the same story a third time: the model's R², the share of variance it explains, is about 0.001, so gaming status accounts for almost none of the variation in message length.
 

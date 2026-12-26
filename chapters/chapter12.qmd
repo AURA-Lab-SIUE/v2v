@@ -55,7 +55,7 @@ Step by step:
 
 Before any figure, the study says what is in the table in numbers, because a figure summarizes a distribution and a reader needs to know what was summarized. Two kinds of summary cover most variables, and which one applies is the level of measurement from Chapter 8.
 
-A categorical variable is summarized by a **frequency table**: each category and how many cases fall in it. Both chapters so far have used `count()` for this, and `pretty_table()`, from the course package, v2v, formats the result for a report. Every table carries a label that says which variable it shows, because a column of numbers under `n` tells a reader nothing on its own.
+A categorical variable is summarized by a **frequency table**: each category and how many cases fall in it. Both chapters so far have used `count()` for this, and `pretty_table()`, from the course package, v2v, formats the result for a report. It is made for a Quarto document: rendered, it gives a table like the one below, while typed at the console it prints the table's HTML code. Every table carries a label that says which variable it shows, because a column of numbers under `n` tells a reader nothing on its own.
 
 ```r
 library(tidyverse)
@@ -71,8 +71,8 @@ analysis %>%
 
 | is_gaming | messages |
 | --------- | -------- |
-| FALSE     | 3,457    |
-| TRUE      | 31,309   |
+| FALSE     | 3457     |
+| TRUE      | 31309    |
 | NA        | 501      |
 
 The table says three things at a glance: most of the sample is gaming chat, the non-gaming group is about a tenth of it, and 501 messages have no label at all, the two channels Chapter 11 could not classify. The imbalance matters for every comparison that follows.
@@ -203,8 +203,8 @@ msglen %>%
 
 | is_gaming | n      | mean  | median | sd    |
 | --------- | ------ | ----- | ------ | ----- |
-| FALSE     | 3,457  | 33.70 | 16     | 60.68 |
-| TRUE      | 31,305 | 28.49 | 17     | 38.47 |
+| FALSE     | 3457   | 33.70 | 16     | 60.68 |
+| TRUE      | 31305  | 28.49 | 17     | 38.47 |
 
 The gaming row counts 31,305 rather than the 31,309 messages that came from gaming channels, because four messages in the corpus have no text at all and therefore no length. Counting rows where the statistics skip four of them would make the `n` column describe a different set of messages from the columns beside it.
 
@@ -257,10 +257,10 @@ mentions %>%
 
 | is_gaming | has_mention | messages |
 | --------- | ----------- | -------- |
-| FALSE     | FALSE       | 3,220    |
+| FALSE     | FALSE       | 3220     |
 | FALSE     | TRUE        | 237      |
-| TRUE      | FALSE       | 28,235   |
-| TRUE      | TRUE        | 3,070    |
+| TRUE      | FALSE       | 28235    |
+| TRUE      | TRUE        | 3070     |
 
 Read within each group, because the groups are so different in size that raw counts mislead. On non-gaming channels, 237 of 3,457 messages carry an at-mention, about 7 percent. On gaming channels, 3,070 of 31,305 do, about 10 percent. Addressed messages are a small minority in both kinds of channel, and a little more common in gaming chat. The table is labeled so a reader can tell the rows from the columns, and it reads the same way every cross-tabulation does: the counts say what is there, the percentages within a group make the groups comparable, and whether a three-point gap is more than sampling noise is a question for Chapter 13, where this exact table meets the chi-square test.
 
