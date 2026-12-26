@@ -87,7 +87,7 @@ A viable research project requires alignment across three elements: the topic, t
 
 The topic is what you are studying, and it must be bounded by population, time, medium, or context. "Livestreaming" is not a topic. "Chat participation in the 50-channel Twitch working corpus" is. The theory is the explanatory framework that guides interpretation, and it must predict patterns you can actually observe in your data. The data source is the evidence you will analyze, and it must be accessible within your timeline, sufficient to detect the patterns you are looking for, and appropriate to the question.
 
-Misalignment is easiest to see in an example. Suppose the topic is parasocial relationships between viewers and streamers, the theory is the political economy of media, which explains structural forces like corporate consolidation and platform incentives, and the data is a content analysis of chat messages. The theory and the data are not in conversation. Political economy explains industry structure; chat messages are individual expression. The theory cannot explain the patterns the data would show. Now realign: keep the topic, but switch the theory to parasocial interaction (Horton & Wohl, 1956), which is about one-sided emotional bonds, and the pieces fit. The theory predicts that viewers expressing stronger bonds will behave differently in chat, the data captures that expression, and topic, theory, and data are finally talking to each other.
+Misalignment is easiest to see in an example. Suppose the topic is parasocial relationships between viewers and streamers, the theory is the political economy of media, which explains structural forces like corporate consolidation and platform incentives, and the data is a content analysis of chat messages. The theory and the data are not in conversation. Political economy explains industry structure; chat messages are individual expression. The theory cannot explain the patterns the data would show. Now realign: keep the topic, but switch the theory to parasocial interaction (Horton & Wohl, 1956), which is about the one-sided ties viewers feel with performers, and the pieces fit. The theory predicts that viewers expressing stronger bonds will behave differently in chat, the data captures that expression, and topic, theory, and data are finally talking to each other.
 
 ## Writing the prospectus
 
@@ -105,9 +105,9 @@ Assembled, a model prospectus for this course might read like this:
 >
 > **Method.** This study will draw a stratified sample of 1,500 chat messages from the 50-channel Twitch working corpus shipped with the course, balanced across gaming and non-gaming streams. Each message is the unit of analysis. Messages will be coded into three mutually exclusive categories: directed at the streamer, broadcast to the room, or unclassifiable. The codebook will be tested for intercoder reliability against a second coder on a 10 percent subsample, using Krippendorff's alpha as the reliability metric. The proportion of directed messages will then be compared between the two stream-type groups.
 >
-> **Expected contribution.** The study tests whether a finding established in survey research, that livestream viewing is more socially motivated than content motivated, leaves a visible trace in coded chat behavior, contributing to uses-and-gratifications scholarship on livestreaming.
+> **Expected contribution.** The study tests whether a finding established in survey research, that livestream viewing is socially motivated, leaves a visible trace in coded chat behavior, contributing to uses-and-gratifications scholarship on livestreaming.
 
-That is roughly two hundred and fifty words. It fits on one page, every sentence carries weight, and every component of the method (the sample, the unit of analysis, the coding scheme, the reliability check, the comparison) is named.
+That is roughly three hundred words. It fits on one page, every sentence carries weight, and every component of the method (the sample, the unit of analysis, the coding scheme, the reliability check, the comparison) is named.
 
 ::: {.graduate-extension}
 A graduate prospectus commits to a specific sample size backed by a quantitative justification, and that justification is the a priori power analysis. The number of cases named in the method section is not asserted but defended.
@@ -119,13 +119,13 @@ A different theory points the same student to a different prospectus. Here is th
 >
 > **Research question.** Do chat messages on streams with smaller audiences show a higher rate of parasocial language than chat messages on streams with larger audiences?
 >
-> **Theoretical framework.** Parasocial interaction theory (Horton & Wohl, 1956) proposes that audiences develop one-sided emotional bonds with media figures that feel intimate despite the absence of reciprocity. Hilvert-Bruce and colleagues (2018) found that viewers of smaller channels reported being more socially motivated than viewers of larger ones, which predicts that observable parasocial markers should appear more frequently in the chat of smaller streams.
+> **Theoretical framework.** Parasocial interaction theory (Horton & Wohl, 1956) proposes that a media figure can seem to be talking with each viewer, and that the feeling can grow into a one-sided bond that feels intimate despite the absence of reciprocity. Hilvert-Bruce and colleagues (2018) found that viewers of smaller channels reported being more socially motivated than viewers of larger ones, which predicts that observable parasocial markers should appear more frequently in the chat of smaller streams.
 >
-> **Gap in the literature.** Parasocial interaction has been studied primarily through self-report scales completed by audience members (Hilvert-Bruce et al., 2018). Whether parasocial markers are visible in the unprompted language audiences produce in real time, and whether they vary with stream audience size, has not been examined in a chat-log corpus.
+> **Gap in the literature.** Livestream motivation has been studied primarily through self-report surveys completed by audience members (e.g., Hilvert-Bruce et al., 2018). Whether parasocial markers are visible in the unprompted language audiences produce in real time, and whether they vary with stream audience size, has not been examined in a chat-log corpus.
 >
 > **Method.** This study will draw a stratified sample of 1,000 chat messages from the 50-channel working corpus, split between channels in the top quartile of average viewer count and channels in the bottom quartile. Each message is the unit of analysis. Three parasocial markers will be coded as present or absent in each message: direct second-person address to the streamer, expressions of familiarity (use of the streamer's first name or known nicknames), and emotional disclosure. Intercoder reliability will be tested on a 10 percent subsample using Krippendorff's alpha. The rate of each marker will be compared between the two audience-size groups.
 >
-> **Expected contribution.** The study extends parasocial-interaction research from self-report measures to behavioral trace data, testing whether Hilvert-Bruce and colleagues' (2018) finding about smaller-audience viewers leaves a measurable trace in coded chat behavior.
+> **Expected contribution.** The study extends livestream-motivation research from self-report measures to behavioral trace data, using parasocial markers to test whether Hilvert-Bruce and colleagues' (2018) finding about smaller-audience viewers leaves a measurable trace in coded chat behavior.
 
 Two prospectuses, same dataset, different theory, different unit-of-analysis choices in the codebook, different comparison structure. Neither is "more correct." Each is a defensible plan, and each demonstrates the same underlying discipline: a question, a lens, a gap, a method that can be executed in a semester, a contribution scoped to what the study can deliver.
 
@@ -171,18 +171,20 @@ Before finalizing, run the prospectus through a feasibility test. Can you access
 
 ## The prospectus as pre-registration
 
-The prospectus serves a function that extends well beyond this course. In professional research, a practice called **pre-registration** involves publicly committing to your hypotheses, methods, and analysis plan before collecting or analyzing data. Services like the Open Science Framework let researchers timestamp these commitments, which makes it possible to verify that a study was designed before its results were known.
+The prospectus serves a function that extends well beyond this course. In professional research, a practice called **pre-registration** involves publicly committing to your hypotheses, methods, and analysis plan before collecting or analyzing data. A dated file in a public project repository records these commitments, which helps show that a study was designed before its results were known. An independent registry is stronger proof.
 
 Why this matters connects directly to Chapter 2. Simmons, Nelson, and Simonsohn (2011) demonstrated that researchers who do not commit to an analysis plan in advance can, consciously or not, adjust their hypotheses, variables, and analytical decisions until a result reaches significance. Their paper is the source of the term Chapter 2 introduced: researcher degrees of freedom. Pre-registration closes those degrees of freedom by making the plan inspectable. If the final paper reports different hypotheses than the pre-registration, that discrepancy is visible, and it raises questions worth raising.
 
 Your prospectus functions as an informal pre-registration. It documents what you planned to study and how you planned to study it, before you began coding and analyzing. When you are later tempted to add variables, chase an unexpected finding, or quietly reframe the study after seeing the data, the prospectus is the record of what you originally set out to do.
 
 ::: {.graduate-extension}
-Statistical power is the probability that your study will detect an effect of a given size, assuming that effect is real. A study with 50% power has a coin-flip chance of detecting the effect even if it exists. The conventional minimum threshold is 80% power. Below that threshold, a significant result is less credible, because underpowered studies have inflated false-positive rates and overestimated effect sizes. That 80% figure is a convention rather than a derived optimum, and Lakens cautions against treating the number as settled:
+Statistical power is the probability that your study will detect an effect of a given size, assuming that effect is real. A study with 50% power has a coin-flip chance of detecting the effect even if it exists. The conventional minimum threshold is 80% power. Below that threshold, a significant result is less credible, because a larger share of the significant results from underpowered studies are false, and their effect sizes are overestimated. That 80% figure is a convention rather than a derived optimum, and Lakens cautions against treating the number as settled:
 
 > "the default recommendation to aim for 80% power lacks a solid justification."
 >
-> Lakens (2022, p. 6) Lakens (2022) treats justification by resource constraints as a last resort: for your own study, ask whether it is ethically defensible to run a design you know is underpowered, and under what conditions.
+> Lakens (2022, p. 6)
+
+Lakens accepts resource constraints as one of six justifications, as long as the researcher weighs what the data can still tell us. For your own study, ask whether it is ethically defensible to run a design you know is underpowered, and under what conditions.
 :::
 
 ::: {.graduate-extension}
@@ -190,11 +192,11 @@ Once you have an effect size estimate from the literature (Chapter 4) and a sign
 
 ```r
 library(pwr)
-# Two-group t-test, medium effect (d = 0.5), 80% power
+# Two-group t-test, 80% power. Replace d = 0.5 with the effect size you justified
 pwr.t.test(d = 0.5, sig.level = 0.05, power = 0.80, type = "two.sample")
 ```
 
-This output, *n* = 64 per group, becomes the sampling plan justification in your prospectus. The Test group of the R Companion's **Write R code** includes **Power analysis for your sample size** (MC 501), which writes this call for you. If you cannot feasibly collect that many observations, the research question must be revised, the design changed for greater power, or the limitation explicitly justified in writing. For your own prospectus, run this analysis with the effect size you extracted in Chapter 4 and report the required *n* at both 80% and 90% power, noting how the ten-point increase changes what you would need to collect.
+This output, *n* = 64 per group, is only an example. Do not use a label such as "medium" as the reason for your own number (Lakens, 2022). The Test group of the R Companion's **Write R code** includes **Power analysis for your sample size** (MC 501), which writes this call for you. If you cannot feasibly collect that many observations, the research question must be revised, the design changed for greater power, or the limitation explicitly justified in writing. For your own prospectus, run this analysis with the effect size you justified in Chapter 4 and report the required *n* at both 80% and 90% power, noting how the ten-point increase changes what you would need to collect.
 :::
 
 ## Looking ahead

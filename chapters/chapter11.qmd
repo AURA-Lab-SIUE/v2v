@@ -143,7 +143,7 @@ chat_streams %>%
 2 TRUE           11
 ```
 
-Eleven messages arrived before their channel's first snapshot, so they carry `NA` for the stream columns. `left_join()` keeps every message, and `join_by(channel, closest(ts >= snapshot_ts))` is the key. It is a **rolling join**: snapshots come every few minutes and messages every second, so the key is not an exact match but "the nearest earlier snapshot on the same channel." Both tables needed the `ts` column for that, which is why the conversion above ran on `streams` as well as `chat`. The same two blocks join any pair of tables where one records moments and the other records states, with your own table and column names in place of these. The v2v package keeps `join_chat_streams()` as a deprecated shortcut for work already written with it.
+Eleven messages arrived before their channel's first snapshot, so they carry `NA` for the stream columns. `left_join()` keeps every message, and `join_by(channel, closest(ts >= snapshot_ts))` is the key. It is a **rolling join**: snapshots come about once a minute and a message can come at any second, so the key is not an exact match but "the nearest earlier snapshot on the same channel." Both tables needed the `ts` column for that, which is why the conversion above ran on `streams` as well as `chat`. The same two blocks join any pair of tables where one records moments and the other records states, with your own table and column names in place of these. The v2v package keeps `join_chat_streams()` as a deprecated shortcut for work already written with it.
 
 ## Labeling gaming and non-gaming
 
@@ -270,7 +270,7 @@ Rows: 35,267
 Columns: 15
 $ id             <int> 89, 551, 1033, 2094, 2803, 10406, 16104, 22571, 31555, …
 $ channel        <chr> "sodapoppin", "xqcow", "forsen", "sodapoppin", "xqcow",…
-$ sender         <chr> "madzee", "prometheanow", "spectre155", "itsjer", "lase…
+$ sender         <chr> "viewer_1", "viewer_2", "viewer_3", "viewer_4", "viewer…
 $ message        <chr> "???????????????????????", "TriEasy Clap TriEasy Clap T…
 $ date           <dbl> 1.542578e+12, 1.542578e+12, 1.542578e+12, 1.542578e+12,…
 $ ts             <dttm> 2018-11-18 21:55:27, 2018-11-18 21:55:35, 2018-11-18 2…
@@ -285,14 +285,14 @@ $ median_viewers <dbl> 22944, 16176, 10163, 22944, 16176, 10163, 22944, 4867, �
 $ viewer_band    <fct> large, medium, medium, large, medium, medium, large, sm…
 ```
 
-The rows keep the order of the raw chat table, so the first rows shown are the first messages of the week, from `sodapoppin`, `xqcow`, and `forsen`. Their `snapshot_ts`, `game`, and `viewers` print `NA` because they arrived before their channel's first snapshot: they are among the eleven unmatched messages the count above reported, not a broken join. The last three columns came from `channels` and are the ones the course worksheet uses.
+The sender names are replaced here for print. The rows keep the order of the raw chat table, so the first rows shown are the first messages of the week, from `sodapoppin`, `xqcow`, and `forsen`. Their `snapshot_ts`, `game`, and `viewers` print `NA` because they arrived before their channel's first snapshot: they are among the eleven unmatched messages the count above reported, not a broken join. The last three columns came from `channels` and are the ones the course worksheet uses.
 
-This is what wrangling was for. The table is now **tidy**, in the precise sense the term carries in data science (Wickham, 2014): each row is one observation, a single chat message; each column is one variable; and everything the study needs sits in this one place. The unreadable integers have become timestamps. Message length and gaming status, named in the codebook and absent from the raw data, are now columns, and so is the hand-coded message target for the sampled messages. The chat and stream tables, once disconnected, are joined twice: once to the snapshot nearest each message, once to the channel's label.
+This is what wrangling was for. The table is now **tidy**, in the precise sense the term carries in data science (Wickham et al., 2023): each row is one observation, a single chat message; each column is one variable; and each cell holds one value. Facts about the channel and the stream are merged in, because the analysis needs them in one place. The unreadable integers have become timestamps. Message length and gaming status, named in the codebook and absent from the raw data, are now columns, and so is the hand-coded message target for the sampled messages. The chat and stream tables, once disconnected, are joined twice: once to the snapshot nearest each message, once to the channel's label.
 
 None of this was analysis. Not a single result has been computed. But every result that follows, every figure in Chapter 12 and every test in Chapter 13, will be computed from this table, which is why the care spent building it is not optional. A wrangling mistake does not announce itself. It travels quietly into every chart and every statistic downstream. The reward for getting this chapter right is that nothing later has to be unwound.
 
 ::: {.graduate-extension}
-**Tidy data as the target state.** Wickham's tidy data principles (one observation per row, one variable per column, one value per cell) are not just a preference. They are the structural assumption that every `tidyverse` function makes about its inputs and produces about its outputs. Wickham (2014) defines the target in one sentence:
+**Tidy data as the target state.** Wickham's tidy data principles (one observation per row, one variable per column, one value per cell; Wickham et al., 2023) are not just a preference. They describe the layout that most `tidyverse` functions are built to work with. Wickham (2014) defines the target in one sentence:
 
 > "Tidy data is a standard way of mapping the meaning of a dataset to its structure."
 >
@@ -312,3 +312,5 @@ The data is tidy and the variables exist. The next move is to look at them. Chap
 ## References
 
 Wickham, H. (2014). Tidy data. _Journal of Statistical Software_, _59_(10), 1-23. https://doi.org/10.18637/jss.v059.i10
+
+Wickham, H., Çetinkaya-Rundel, M., & Grolemund, G. (2023). _R for data science_ (2nd ed.). O'Reilly Media. https://r4ds.hadley.nz

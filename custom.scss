@@ -263,6 +263,7 @@ code {
   color: $ink;
   padding: 0.12em 0.35em;
   border-radius: 3px;
+  overflow-wrap: anywhere; // a long name must not push the page sideways on a phone
 }
 
 pre {
@@ -574,6 +575,9 @@ table {
   }
 }
 
+// A wide table scrolls in its box, so code names in it stay whole.
+.table-scroll code { overflow-wrap: normal; }
+
 // The box a table scrolls in when it is wider than the page (script in _quarto.yml)
 .table-scroll {
   overflow-x: auto;
@@ -677,6 +681,31 @@ aside {
   border-bottom: none !important;
 
   &:hover { color: $maroon !important; }
+}
+
+// Function and table names in headings may break across lines on a phone.
+#quarto-content :is(h1, h2, h3, h4) code { white-space: pre-wrap; }
+
+// The theme removes the outline from this button and puts nothing in its place.
+.code-tools-button:focus-visible {
+  outline: 3px solid $maroon !important;
+  outline-offset: 3px;
+}
+
+.v2v-skip {
+  position: absolute;
+  left: -9999px;
+
+  &:focus {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    z-index: 2000;
+    padding: 0.5rem 0.9rem;
+    background: #fff;
+    color: $ink;
+    outline: 3px solid $maroon;
+  }
 }
 
 // ============================================================

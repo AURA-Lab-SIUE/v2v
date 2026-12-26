@@ -17,9 +17,9 @@ title: "Chapter 5: Theory as a Lens"
 ::::
 
 
-Chapter 4 ended on a finding. Across a body of survey research, livestream viewing looks more socially motivated than content motivated. People watch, the studies suggest, for the chat as much as for the game. Take that finding as settled for a moment. It still does not explain itself. Why would the social experience matter more than the content on the screen? What is actually happening when a viewer chooses a stream and stays?
+Chapter 4 ended on a finding. Across a body of survey research, livestream viewing looks socially motivated as well as content motivated. People watch, the studies suggest, for the chat as well as the game. Take that finding as settled for a moment. It still does not explain itself. Why would the social experience matter so much? What is actually happening when a viewer chooses a stream and stays?
 
-Three researchers could look at the same finding and explain it three different ways. One, drawing on **uses and gratifications theory** (Katz, Blumler, & Gurevitch, 1973), might argue that viewers are active agents seeking to satisfy specific needs, and that a livestream happens to satisfy a social need that a finished, edited video cannot. A second, drawing on **parasocial interaction** (Horton & Wohl, 1956), might argue that viewers form one-sided emotional bonds with the streamer, and that the sense of social connection is the felt experience of that bond. A third, drawing on **social identity theory** (Tajfel & Turner, 1979), might argue that a stream community is a group, that viewers use it to construct part of their identity, and that the chat is a space of belonging.
+Three researchers could look at the same finding and explain it three different ways. One, drawing on **uses and gratifications theory** (Katz, Blumler, & Gurevitch, 1973), might argue that viewers are active agents seeking to satisfy specific needs, and that a livestream happens to satisfy a social need that a finished, edited video cannot. A second, drawing on **parasocial interaction** (Horton & Wohl, 1956), might argue that a streamer can seem to be talking with each viewer, and that the feeling grows into a one-sided bond. A third, drawing on **social identity theory** (Tajfel & Turner, 1979), might argue that a stream community is a group, that viewers use it to construct part of their identity, and that the chat is a space of belonging.
 
 Each explanation focuses attention on a different mechanism. Uses and gratifications emphasizes the individual's active choice. Parasocial interaction emphasizes the relationship with the streamer. Social identity emphasizes the group. The same empirical pattern generates three different research programs depending on which lens you choose.
 
@@ -60,7 +60,7 @@ The **critical and cultural paradigm** assumes that power structures shape what 
 >
 > Nosek et al. (2018, p. 2601)
 
-For your own study, draft the hypotheses section of an OSF pre-registration, and ask how precisely your theoretical framework allows you to state a directional prediction, and where it is too vague to pre-register.
+For your own study, draft the hypotheses section of your pre-registration file, and ask how precisely your theoretical framework allows you to state a directional prediction, and where it is too vague to pre-register.
 :::
 
 ## Grand theories and middle-range theories
@@ -69,19 +69,19 @@ Not all theories operate at the same level of abstraction.
 
 **Grand theories** explain fundamental aspects of human behavior across all contexts. Marxism holds that all social relations are shaped by economic structures and class conflict. Psychoanalysis holds that human behavior is driven by unconscious desires. Structuralism holds that meaning emerges from underlying universal structures. Grand theories are intellectually powerful, but they are difficult to test empirically. The scope is too broad and the predictions too general to design a study that could prove or disprove them.
 
-**Middle-range theories** occupy a more useful zone: specific enough to generate testable hypotheses, broad enough to generalize beyond a single case. The sociologist Robert Merton coined the term to describe frameworks that sit between grand theoretical systems and the narrow descriptions of individual studies. Most communication research uses middle-range theories, and every theory in the catalog below is one.
+**Middle-range theories** occupy a more useful zone: specific enough to generate testable hypotheses, broad enough to generalize beyond a single case. The sociologist Robert Merton (1968) coined the term to describe frameworks that sit between grand theoretical systems and the narrow descriptions of individual studies. Most communication research uses middle-range theories, and every theory in the catalog below is one.
 
 ## A catalog of middle-range theories
 
 The theories below are the workhorses of communication research. Each is presented with its foundational citation, its core idea, and an application to livestreaming, but each applies far beyond livestreaming, and the cross-domain examples make that point.
 
-**Parasocial interaction.** Horton and Wohl (1956) observed that audiences develop one-sided emotional relationships with media figures that feel intimate but lack reciprocity. The theory predicts that people who consume more content from a creator report stronger feelings of connection, that parasocial bonds influence real behavior such as purchasing, and that disruptions like scandals produce feelings of betrayal. In livestreaming, parasocial interaction is the natural lens for studying why viewers donate to streamers they have never met, or why a streamer's absence produces something like grief in a community. Beyond livestreaming, the theory is central to research on influencer marketing and political communication.
+**Parasocial interaction.** Horton and Wohl (1956) observed that a performer can seem to be talking with each person who watches. That feeling is a parasocial interaction. It can grow into a parasocial relationship, a one-sided bond that seems intimate but lacks reciprocity. The theory leads researchers to ask whether people who consume more content from a creator report stronger feelings of connection, whether the bond influences real behavior such as purchasing, and whether disruptions like scandals produce feelings of betrayal. In livestreaming, parasocial interaction is the natural lens for studying why viewers donate to streamers they have never met, or why a streamer's absence produces something like grief in a community. Beyond livestreaming, the theory is central to research on influencer marketing and political communication.
 
 **Social identity theory.** Tajfel and Turner (1979) proposed that group membership shapes self-concept and motivates in-group favoritism and out-group derogation. The theory predicts that people attend preferentially to information that reflects well on their in-group, that threats to group status increase defensive behavior, and that group boundaries are maintained through symbolic markers. In livestreaming, stream communities are rich sites for this lens: viewers do not just watch a streamer, they identify with a community, and that identification shows up in how they talk, what emotes they use, and how they treat outsiders. Beyond livestreaming, social identity theory is foundational in political communication, sports fandom, and brand community research.
 
-**Agenda setting.** McCombs and Shaw (1972) found that media do not tell people what to think, but they tell people what to think about. By emphasizing certain issues and ignoring others, media shape public priorities. The theory predicts that heavily covered topics are perceived as more important, that the effect is stronger for issues people have less direct experience with, and that elite media influence discourse more than tabloids. In livestreaming, the platform's own structures, the front page, the recommendation system, the category rankings, function as agenda setters, shaping which streamers and games are perceived as relevant. Beyond livestreaming, agenda setting originated in election research and has been applied to health and environmental communication.
+**Agenda setting.** McCombs and Shaw (1972), borrowing a line from Bernard Cohen, argued that media may not tell people what to think, but they tell people what to think about. By emphasizing certain issues and ignoring others, media shape public priorities. The theory predicts that heavily covered topics are perceived as more important, and later work added that the effect is stronger for issues people have less direct experience with (Zucker, 1978). In livestreaming, the platform's own structures, the front page, the recommendation system, the category rankings, function as agenda setters, shaping which streamers and games are perceived as relevant. Beyond livestreaming, agenda setting originated in election research and has been applied to health and environmental communication.
 
-**Framing theory.** Goffman (1974) and later Entman (1993) established that how information is presented, the frame, influences how it is interpreted. The same facts, given different emphasis, produce different conclusions. The theory predicts that episodic framing leads audiences to attribute problems to personal responsibility, that thematic framing leads them to attribute problems to structural causes, and that frames aligning with existing beliefs are more persuasive. In livestreaming, framing is visible in how streamers title and categorize their own broadcasts, and in how media coverage frames streaming itself, as a career, as a waste of time, as a new form of celebrity. Beyond livestreaming, framing theory is central to political, health, and organizational communication.
+**Framing theory.** Goffman (1974) and later Entman (1993) established that how information is presented, the frame, influences how it is interpreted. The same facts, given different emphasis, produce different conclusions. The theory predicts that episodic framing leads audiences to attribute problems to personal responsibility, that thematic framing leads them to attribute problems to structural causes (Iyengar, 1991), and that frames aligning with existing beliefs are more persuasive. In livestreaming, framing is visible in how streamers title and categorize their own broadcasts, and in how media coverage frames streaming itself, as a career, as a waste of time, as a new form of celebrity. Beyond livestreaming, framing theory is central to political, health, and organizational communication.
 
 **Uses and gratifications.** Katz, Blumler, and Gurevitch (1973) argued that audiences are active, not passive: people choose media to satisfy specific needs, including information, entertainment, social connection, and identity construction. The theory predicts that people select media that fulfill current needs, that different media satisfy different gratifications, and that media use changes when needs change. In livestreaming, uses and gratifications is the lens behind much of the viewer-motivation research from Chapter 4. Sjöblom and Hamari (2017) explicitly used it to study why people watch others play video games. Beyond livestreaming, the theory has been applied to every medium from radio to TikTok.
 
@@ -130,11 +130,11 @@ First, identify your research question, and be specific. "Livestreaming and comm
 >
 > Nosek et al. (2018, p. 2600)
 
-Pre-registration is the structural solution: you submit your theory-derived hypotheses, variables, and analysis plan to a public registry (OSF) before data collection begins. The registry entry is time-stamped and permanent. For your own study, consider how Nosek et al. distinguish pre-registration from Registered Reports: what additional protection does a Registered Report provide, and which communication journals currently offer that format?
+Pre-registration is the structural solution: you commit a dated file with your theory-derived hypotheses, variables, and analysis plan to your project repository before you code or analyze any data. The commit has a date, and once it is pushed to a public GitHub repository, other people can see it. An independent registry is stronger proof of the date. For your own study, consider how Nosek et al. distinguish pre-registration from Registered Reports: what additional protection does a Registered Report provide, and which communication journals currently offer that format?
 :::
 
 ::: {.graduate-extension}
-**What a V2V pre-registration includes.** (1) Research question and directional hypotheses; (2) unit of analysis, platform, and data collection window; (3) the codebook or extracted variables; (4) planned statistical tests and inferential criteria; (5) sample size justification (from Chapter 6). OSF's standard template walks through each section.
+**What a V2V pre-registration includes.** (1) Research question and directional hypotheses; (2) unit of analysis, platform, and data collection window; (3) the codebook or extracted variables; (4) planned statistical tests and inferential criteria; (5) sample size justification (from Chapter 6).
 :::
 
 ## Different theories call for different methods
@@ -169,13 +169,19 @@ Goffman, E. (1974). *Frame analysis: An essay on the organization of experience*
 
 Horton, D., & Wohl, R. R. (1956). Mass communication and para-social interaction: Observations on intimacy at a distance. *Psychiatry*, *19*(3), 215-229. https://doi.org/10.1080/00332747.1956.11023049
 
+Iyengar, S. (1991). *Is anyone responsible? How television frames political issues*. University of Chicago Press.
+
 Katz, E., Blumler, J. G., & Gurevitch, M. (1973). Uses and gratifications research. *Public Opinion Quarterly*, *37*(4), 509-523. https://doi.org/10.1086/268109
 
 McCombs, M. E., & Shaw, D. L. (1972). The agenda-setting function of mass media. *Public Opinion Quarterly*, *36*(2), 176-187. https://doi.org/10.1086/267990
 
+Merton, R. K. (1968). *Social theory and social structure* (Enlarged ed.). Free Press.
+
 Sjöblom, M., & Hamari, J. (2017). Why do people watch others play video games? An empirical study on the motivations of Twitch users. *Computers in Human Behavior*, *75*, 985-996. https://doi.org/10.1016/j.chb.2016.10.019
 
 Tajfel, H., & Turner, J. C. (1979). An integrative theory of intergroup conflict. In W. G. Austin & S. Worchel (Eds.), *The social psychology of intergroup relations* (pp. 33-47). Brooks/Cole.
+
+Zucker, H. G. (1978). The variable nature of news media influence. *Communication Yearbook*, *2*(1), 225-240. https://doi.org/10.1080/23808985.1978.11923728
 
 ::: {.graduate-extension}
 ### Graduate readings

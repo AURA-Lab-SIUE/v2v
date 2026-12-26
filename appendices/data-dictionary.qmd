@@ -6,7 +6,11 @@ title: "Data Dictionary"
 
 Every example, exercise, and walkthrough in *Vibes to Variables* derives from a single dataset: a 2018-11-18 to 2018-11-24 snapshot of public Twitch IRC chat and concurrent stream metadata. One corpus, six days, two tables. Students learn one community deeply rather than four shallowly.
 
-The full dump contains 21,964,296 chat messages and 590,876 stream snapshots across 1,695 channels and 457 games. For the book, that has been distilled to a 50-channel working corpus shipped with the `v2v` R package. Eight of those channels are **anchor channels**, referenced repeatedly in the textbook's worked examples. The other 42 are a stratified random sample by chat-volume decile from the broader population of 1,690 joinable channels, drawn so that Chapter 10's stratified-sampling lesson works against a real sample frame rather than a curated friends list.
+The full dump contains 21,964,296 chat messages from 1,695 channels and 590,876 stream snapshots from 2,076 channels, under 456 category names. Of those names, 25 repeat another one with different capital letters. For the book, that has been distilled to a 50-channel working corpus shipped with the `v2v` R package. Eight of those channels are **anchor channels**, referenced repeatedly in the textbook's worked examples. The other 42 are a stratified random sample by chat-volume decile from the broader population of 1,690 joinable channels, drawn so that Chapter 10's stratified-sampling lesson works against a real sample frame rather than a curated friends list.
+
+About once a minute, the collector listed the streams with the most viewers, usually 100 of them. It saved a snapshot of each one and the chat from those channels.
+
+The collection window runs from November 18, 2018, at 21:55 UTC to November 24 at 18:21 UTC, which is 5.85 days. The record inside it is not continuous. For about 43 of those 140 hours, neither table has a single row. The longest gap is 20 hours, from November 23 at 18:37 to November 24 at 14:48 UTC. So a channel can be missing at a given hour for three reasons: it was offline, it was not on the list, or nothing was being recorded.
 
 ## Loading the data
 
@@ -49,13 +53,13 @@ These channels appear in named-vignette worked examples throughout the textbook:
 | Channel | Top game in the window | Why this channel earns named-anchor status |
 |---|---|---|
 | `xqcow` | Just Chatting | Top chat volume in the entire corpus; variety streamer (Just Chatting is a non-game category) |
-| `forsen` | The Elder Scrolls V: Skyrim | RPG; concentrated repeat-audience (the lowest sender-to-message ratio in the anchor set) |
+| `forsen` | The Elder Scrolls V: Skyrim | RPG; concentrated repeat-audience (the lowest sender-to-message ratio among the anchors in the shipped sample) |
 | `sodapoppin` | Hand Simulator | Variety streamer with a long-tail game; 22,919 average viewers despite the obscure category |
 | `asmongold` | World of Warcraft | MMO; broad-audience streamer |
 | `loltyler1` | League of Legends | MOBA; peak audience in the focal set (78,340 concurrent viewers) |
 | `disguisedtoast` | Pokemon Let's Go | Pokemon Let's Go launched November 16, 2018, two days before the collection window opened |
-| `giantwaffle` | Rocket League | Esports-adjacent; highest snapshot density among the top-chat streamers |
-| `bobross` | Art | Non-gaming contrast. The late painter's PBS series, on a continuous Twitch loop since November 2015 |
+| `giantwaffle` | Rocket League | Esports-adjacent; more snapshots than any other anchor except `bobross` |
+| `bobross` | Art | Non-gaming contrast. The late painter's PBS series, on the collector's list in 91 percent of the minutes it recorded |
 
 ## The 42 stratified additions
 
@@ -63,10 +67,10 @@ The remaining 42 channels are drawn by stratified random sample: the 1,682 non-a
 
 The resulting 42 channels span:
 
-- The full chat-volume distribution, from channels with over 100,000 messages in the window down to channels with single-digit message counts.
+- The full chat-volume distribution, from one channel with over 100,000 messages in the window down to channels with single-digit message counts.
 - Three more non-gaming channels beyond Bob Ross: `darksydephil` (Talk Shows & Podcasts), and `hitch` and `tjsmith` (Just Chatting).
 - Mid-tier gaming streamers across MOBA, FPS, RPG, sports, and party-game categories.
-- Smaller communities and niche channels that round out what the long tail of Twitch actually looked like in late 2018.
+- Smaller communities and niche channels that round out what the long tail of this collection looked like.
 
 A full per-channel breakdown lives in the V2V data report.
 
@@ -146,4 +150,4 @@ Twitch IRC chat is public by default and visible to every concurrent viewer in r
 
 ## Full data report and provenance
 
-The detailed data report (maintained in the AURA Lab research archive; ask the instructor for the current copy) documents the full extraction pipeline, top-line statistics on the full 22-million-row corpus, the 50-channel sampling design with seed and per-channel breakdown, chapter-keyed analytical results that match every number quoted in chapter prose, and the population vs. sample distinctions students should learn to track. Students who want to know "where did this number come from" should be pointed to that report.
+The detailed data report (maintained in the AURA Lab research archive; ask the instructor for the current copy) documents the full extraction pipeline, top-line statistics on the full 22-million-row corpus, the 50-channel sampling design with seed and per-channel breakdown, worked results for several chapters, and the population vs. sample distinctions students should learn to track. Some of its worked results use the full log, so they differ from the results in the chapters, which come from the shipped sample unless the chapter says otherwise. Students who want to know "where did this number come from" should be pointed to that report.
