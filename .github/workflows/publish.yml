@@ -34,7 +34,11 @@ jobs:
             any::rcompanion
             github::AURA-Lab-SIUE/v2v-r@v1.0.0
 
+      # The same version the course site uses and contributors render with. A new Quarto release changes the pages,
+      # so change this only after the accessibility check passes on the new version.
       - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.9.38
 
       # Single site (2026-07-24): one build. The graduate extensions ship in
       # every page as .graduate-extension blocks, hidden by CSS and revealed by
