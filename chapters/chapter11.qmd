@@ -25,6 +25,21 @@ This is the ordinary situation at this stage of a study, and closing the gap is 
 
 The tidyverse handles wrangling through a small set of functions, each of which does one clear thing to a **data frame**, R's name for a table of rows and columns. They are usually called the **dplyr** verbs, after the package they live in, and five of them carry most of the work.
 
+The examples use the two tables from Chapter 9 and the sample from Chapter 10. A new R session starts empty, so begin this chapter's script by making all three. The seed draws the same sample as before:
+
+```r
+library(tidyverse)
+
+chat <- v2v::twitch_chat()
+streams <- v2v::twitch_streams()
+
+set.seed(409)
+coding_sample <- chat %>%
+  group_by(channel) %>%
+  slice_sample(n = 30) %>%
+  ungroup()
+```
+
 **`filter()`** keeps rows that meet a condition and drops the rest. To look at only Bob Ross's messages:
 
 ```r
@@ -109,11 +124,11 @@ chat %>%
 
 ```
 # A tibble: 3 × 2
-  message                                 message_length
-  <chr>                                             <int>
-1 "???????????????????????"                           23
-2 "TriEasy Clap TriEasy Clap TriEasy Cla…"            441
-3 "cmonBruh"                                            8
+  message                                                         message_length
+  <chr>                                                                    <int>
+1 ???????????????????????                                                     23
+2 TriEasy Clap TriEasy Clap TriEasy Clap TriEasy Clap TriEasy Cl…            441
+3 cmonBruh                                                                     8
 ```
 
 `message_length` is a ratio variable, in the Chapter 8 sense: a true zero, equal intervals, a count you can average and compare. The three values above also preview something. A single-word message of eight characters, a row of punctuation at twenty-three, and a block of copy-pasted text at 441 are all real Twitch chat, and the distance between them is large. That spread is the raw material of the study, and Chapter 12 will look hard at its shape.
@@ -162,14 +177,19 @@ channels %>%
 
 ```
 # A tibble: 50 × 3
-  channel         main_game         is_gaming
-  <chr>           <chr>             <lgl>
-1 704cb1fgnty     <NA>              NA
-2 animeilluminati Tekken 7          TRUE
-3 asmongold       World of Warcraft TRUE
-4 avew1004        Hearthstone       TRUE
-5 bobross         Art               FALSE
-# ℹ 45 more rows
+   channel         main_game                          is_gaming
+   <chr>           <chr>                              <lgl>
+ 1 704cb1fgnty     <NA>                               NA
+ 2 animeilluminati Tekken 7                           TRUE
+ 3 asmongold       World of Warcraft                  TRUE
+ 4 avew1004        Hearthstone                        TRUE
+ 5 bobross         Art                                FALSE
+ 6 bustaj          Hearthstone                        TRUE
+ 7 chapo           Smite                              TRUE
+ 8 chemicaldragoon Fortnite                           TRUE
+ 9 clintstevens    Pokemon: Let's Go, Pikachu!/Eevee! TRUE
+10 crayator        Fortnite                           TRUE
+# ℹ 40 more rows
 ```
 
 The first row already shows a channel with no category at all; the end of this section returns to it.
@@ -256,6 +276,8 @@ analysis <- chat %>%
 
 write_rds(analysis, "data/twitch_analysis.RDS")
 ```
+
+If your codes are not finished, skip the block that reads them. In this block, leave out the `codes` line and the pipe (`%>%`) on the line above it. Everything in Chapters 12 and 13 runs without `message_target`, and you can add the line and run the block again when the coding is done.
 
 The table now has a name, `analysis`, and the last line saves it. `write_rds()` writes an R object to disk exactly as it is, column types included, so the date-time column is still a date-time when the file is read back. A CSV would lose that, and the next chapter would have to redo the conversion. Chapters 12 and 13 begin by reading this one file with `read_rds()`, which is why the name matters: `twitch_analysis.RDS` is the single handoff from wrangling to analysis, and it is the file the Data Wrangling assignment asks for.
 
