@@ -89,21 +89,21 @@ The theories below are the workhorses of communication research. Each is present
 
 ## Trying two lenses on the same data
 
-The fastest way to feel what a lens does is to apply two of them to the same fragment of data. Consider one short stretch of chat from a Twitch broadcast:
+The fastest way to feel what a lens does is to apply two of them to the same fragment of data. Consider four short messages in the style of a Twitch chat, with labels in place of account names:
 
-> **DragoBoi89:** xQc actually playing well today wtf
+> **viewer_1:** xQc actually playing well today wtf
 >
-> **emotelord:** PogU PogU
+> **viewer_2:** PogU PogU
 >
-> **realnamedfan:** @xqcow do u remember when u said hi to me last week
+> **viewer_3:** @xqcow do u remember when u said hi to me last week
 >
-> **streamfan22:** chat is this real
+> **viewer_4:** chat is this real
 
-Through the **uses and gratifications** lens, you ask what needs these viewers are meeting in the moment. DragoBoi89 is satisfying a need for evaluative commentary on performance. emotelord is satisfying a need for collective emotional expression. realnamedfan is satisfying a need for direct social acknowledgement from the streamer. streamfan22 is satisfying a need for collective sense-making with other viewers. The lens directs your attention to motivations and to the variety of needs a single chat satisfies. All four viewers are roughly equally interesting because each represents a different gratification.
+Through the **uses and gratifications** lens, you ask what needs these viewers are meeting in the moment. viewer_1 is satisfying a need for evaluative commentary on performance. viewer_2 is satisfying a need for collective emotional expression. viewer_3 is satisfying a need for direct social acknowledgement from the streamer. viewer_4 is satisfying a need for collective sense-making with other viewers. The lens directs your attention to motivations and to the variety of needs a single chat satisfies. All four viewers are roughly equally interesting because each represents a different gratification.
 
-Through the **parasocial interaction** lens, you ask what the messages reveal about the viewer-streamer bond. DragoBoi89's comment treats xQc as a familiar figure whose performance can be assessed in casual register. realnamedfan's @-direct address paired with a memory claim about a prior acknowledgement is a textbook parasocial move: the viewer is treating a one-sided interaction as a continuing relationship. emotelord and streamfan22 are not addressing the streamer at all, so the lens does not foreground them.
+Through the **parasocial interaction** lens, you ask what the messages reveal about the viewer-streamer bond. viewer_1's comment treats xQc as a familiar figure whose performance can be assessed in casual register. viewer_3's @-direct address paired with a memory claim about a prior acknowledgement is a textbook parasocial move: the viewer is treating a one-sided interaction as a continuing relationship. viewer_2 and viewer_4 are not addressing the streamer at all, so the lens does not foreground them.
 
-Same four messages, two different stories. The uses-and-gratifications lens treats all four viewers as equally interesting. The parasocial lens makes realnamedfan the central case and pushes emotelord and streamfan22 to the periphery. Neither reading is wrong. They are answering different questions, and the prospectus you write in Chapter 6 will commit to one of them.
+Same four messages, two different stories. The uses-and-gratifications lens treats all four viewers as equally interesting. The parasocial lens makes viewer_3 the central case and pushes viewer_2 and viewer_4 to the periphery. Neither reading is wrong. They are answering different questions, and the prospectus you write in Chapter 6 will commit to one of them.
 
 ## Variables: the building blocks of hypotheses
 
