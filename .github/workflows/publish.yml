@@ -53,6 +53,15 @@ jobs:
       - name: Check the links
         run: quarto run tools/link-check.js
 
+      # WCAG 2.1 A and AA on every page, in the runner's own Chrome. A failure stops the publish.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check accessibility
+        run: |
+          npm ci --prefix tools/a11y
+          node tools/a11y/a11y-check.js
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

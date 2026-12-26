@@ -27,7 +27,11 @@ book:
   site-url: https://aura-lab.siue.edu/v2v/
   repo-url: https://github.com/AURA-Lab-SIUE/v2v
   repo-actions: [issue]
-  search: true
+  # No single-letter keys: with the usual F, S, and /, a word spoken to voice control opened the search box (WCAG 2.1.4).
+  search:
+    location: sidebar
+    type: textbox
+    keyboard-shortcut: []
   # The site is the deliverable; the tagged PDF and the EPUB are downloadable
   # FROM it. Both are produced by the same `quarto render` that builds the site,
   # so a download can never be a stale copy of a newer web version.
@@ -92,6 +96,20 @@ format:
             var grad = a.classList.contains('v2v-audio-grad') ? ' (graduate edition)' : '';
             a.setAttribute('aria-label', 'Listen to ' + (title ? title.textContent.trim() : 'this chapter') + grad);
           });
+          /* The shade behind the open phone menu only takes taps; a menu state on it means nothing (WCAG 4.1.2). */
+          var shade = document.getElementById('quarto-sidebar-glass');
+          if (shade) shade.setAttribute('aria-hidden', 'true');
+          /* On a phone the search opens over the page. When it closes, focus goes back to the button that
+             opened it, not to the top of the page (WCAG 2.4.3). */
+          var opener = null, wasOpen = false;
+          document.addEventListener('focusin', function (e) {
+            if (!e.target.closest('.aa-DetachedOverlay')) opener = e.target;
+          });
+          new MutationObserver(function () {
+            var open = !!document.querySelector('.aa-DetachedOverlay');
+            if (wasOpen && !open && document.activeElement === document.body && opener) opener.focus();
+            wasOpen = open;
+          }).observe(document.body, { childList: true });
         });
         </script>
         <script>
@@ -233,4 +251,6 @@ format:
     # fixture, which is the histogram a reader meets in Chapter 12. Regenerate
     # it rather than editing the PNG by hand.
     epub-cover-image: images/cover.png
+    # Pandoc's own page template, with one change: the cover picture has a name for a screen reader.
+    template: tools/epub/page.template
     section-numbering: none

@@ -34,7 +34,7 @@ Begin with the report, and with the ordinary way of writing one. Run the analysi
 The alternative is to stop copying and put the analysis inside the document. A **Quarto document**, saved with a `.qmd` extension, is a plain-text file that interleaves ordinary prose with **code chunks**, blocks of live R code. When the document is rendered, Quarto runs every chunk, captures what it produces, the tables, the figures, the test statistics, and places that output into the finished document where the chunk sat. Numbers can also be computed inline, mid-sentence:
 
 ```{verbatim lang="markdown"}
-The analysis dataset held `r nrow(analysis)` coded messages, of which
+The analysis dataset held `r nrow(analysis)` messages, of which
 `r analysis %>% filter(!is.na(is_gaming)) %>% nrow()` carried a gaming-status label.
 ```
 
@@ -51,6 +51,25 @@ ggplot(msglen, aes(message_length)) +
   geom_histogram(binwidth = 5, fill = "#0072B2") +
   facet_wrap(~ is_gaming, labeller = label_both) +
   v2v::theme_v2v()
+```
+````
+`````
+
+A rendered file starts with nothing loaded. So the lines above need one more chunk, near the top of the same file, that loads the tidyverse, reads the table Chapter 11 saved, and makes `msglen` as Chapter 12 did:
+
+`````{verbatim lang="markdown"}
+````markdown
+```{r}
+#| label: load-data
+#| include: false
+
+library(tidyverse)
+
+analysis <- read_rds("data/twitch_analysis.RDS")
+
+msglen <- analysis %>%
+  filter(!is.na(is_gaming)) %>%
+  mutate(length_shown = pmin(message_length, 120))
 ```
 ````
 `````
@@ -130,7 +149,8 @@ The one argument is the project folder, `twitch-portfolio` here. The function ch
 ── Pre-flight checks ──
 ℹ No renv.lock found - skipping renv check
 ✔ no uncommitted changes
-✔ _quarto.yml valid
+✔ _quarto.yml found in 'C:\Users\you\twitch-portfolio'
+✔ quarto R package installed
 ──────────────────────
 ✔ Rendering 9 pages
 Publish to GitHub Pages? [y/N] y
@@ -141,7 +161,7 @@ Publish to GitHub Pages? [y/N] y
 
 The site's address is the one GitHub assigns to the repository, `https://username.github.io/twitch-portfolio/` for a repository named `twitch-portfolio`; open it in a private browser window to confirm it loads for someone who is not you.
 
-Before it publishes anything, the function runs three **pre-flight checks**. It confirms that renv, a tool that records the project's exact package versions, is in sync, so the published site was built with the versions the source declares; a project that does not use renv skips this check with a note. It confirms there are no uncommitted Git changes, so the site that goes live matches the source that is actually saved. And it confirms that `_quarto.yml` is present, so the render will not fail at the start. Only when all three pass does it render the project, ask you once whether to publish, and run the publish step itself.
+Before it publishes anything, the function runs four **pre-flight checks**. It confirms that renv, a tool that records the project's exact package versions, is in sync, so the published site was built with the versions the source declares; a project that does not use renv skips this check with a note. It confirms there are no uncommitted Git changes, so the site that goes live matches the source that is actually saved. It confirms that `_quarto.yml` is present, so the render will not fail at the start. And it confirms that the quarto R package, which does the rendering, is installed. Only when all four pass does it render the project, ask you once whether to publish, and run the publish step itself.
 
 The checks are not red tape. Each one heads off a specific and demoralizing failure: a site that renders on its author's machine and nowhere else, a published page that does not match the work that was actually done, a deployment that collapses at eleven at night the evening a portfolio is due. The function exists so that the last step of a long study is the calm one. What it produces is a URL. The chat study is now a public, reproducible website, one that anyone can read and anyone can rebuild from its source.
 
