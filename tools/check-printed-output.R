@@ -28,17 +28,19 @@ blocks_of <- function(file) {
   }
   for (k in seq_along(out)) {   # what the book prints right after a block: a plain block, or a typed table
     out[[k]]$printed <- character()
-    if (!out[[k]]$tag %in% c("r", "{{r}}")) next
+    if (!is_r(out[[k]]$tag)) next
     rest <- x[-seq_len(out[[k]]$end)]; first <- which(nzchar(trimws(rest)))[1]
     if (is.na(first)) next
     if (k < length(out) && out[[k + 1]]$line == out[[k]]$end + first && out[[k + 1]]$tag == "") out[[k]]$printed <- out[[k + 1]]$text
     if (startsWith(rest[first], "|")) {
-      rows <- rest[first:length(rest)]; rows <- rows[seq_len(which(!startsWith(rows, "|"))[1] - 1)]
+      rows <- rest[first:length(rest)]; rows <- rows[cumsum(!startsWith(rows, "|")) == 0]
       out[[k]]$printed <- rows[!grepl("^\\|[ :|-]+$", rows)]; out[[k]]$table <- TRUE
     }
   }
   out
 }
+
+is_r <- function(tag) grepl("^(r|\\{+\\s*r([ ,}].*)?)$", tag)   # r, {r}, {r label}, and {{r}}
 
 squash <- function(s) trimws(gsub("\\s+", " ", s))
 # One printed line agrees with one line from R. A line cut with an ellipsis has to agree up to its last whole value.
@@ -52,12 +54,16 @@ agrees <- function(book, r) {
 }
 
 compare <- function(printed, actual) {
-  printed <- printed[nzchar(trimws(printed))]; at <- 1; bad <- character()
-  for (p in printed) {
-    hit <- which(vapply(actual[at:max(at, length(actual))], function(a) agrees(p, a), logical(1)))[1]
-    if (is.na(hit)) bad <- c(bad, p) else at <- at + hit
-    if (at > length(actual)) at <- length(actual)
+  actual <- actual[nzchar(trimws(actual))]; bad <- character(); at <- 0; whole <- FALSE
+  for (p in printed[nzchar(trimws(printed))]) {   # each line is looked for below the one before it
+    hit <- which(vapply(actual, function(a) agrees(p, a), logical(1))); hit <- hit[hit > at][1]
+    if (is.na(hit)) { bad <- c(bad, paste("R does not print:", p)); next }
+    if (at > 0 && hit > at + 1) bad <- c(bad, paste("the book leaves out:", actual[(at + 1):(hit - 1)]))
+    if (hit == 1) whole <- TRUE
+    at <- hit
   }
+  # A block that starts at R's first line has to go on to R's last. One that starts lower is an excerpt.
+  if (whole && at < length(actual)) bad <- c(bad, paste("the book leaves out:", actual[(at + 1):length(actual)]))
   bad
 }
 
@@ -75,12 +81,12 @@ run_chapter <- function(ch, book) {
   bad <- 0; ran <- 0; compared <- 0
   say <- function(b, ...) { cat(sprintf("%s:%d ", source_of(ch), b$line), ..., "\n", sep = ""); bad <<- bad + 1 }
   for (b in blocks_of(file.path(book, source_of(ch)))) {
-    if (!b$tag %in% c("r", "{{r}}")) {
+    if (!is_r(b$tag)) {
       # the one printed block with no code above it: Chapter 11's final look at the table, before the codes are joined
       if (b$tag == "" && any(grepl("^\\$ viewer_band", b$text))) {
         real <- capture.output(dplyr::glimpse(dplyr::select(get("analysis", globalenv()), -message_target)))
         real <- sub("^\\$ id( +)<dbl>", "$ id\\1<int>", real)
-        for (m in compare(b$text, real)) say(b, "R does not print: ", m)
+        for (m in compare(b$text, real)) say(b, m)
         compared <- compared + 1
       }
       next
@@ -102,8 +108,9 @@ run_chapter <- function(ch, book) {
     compared <- compared + 1
     if (isTRUE(b$table)) {
       cells <- function(s) squash(gsub("\\s*\\|\\s*", "|", gsub("^\\||\\|$", "", trimws(s))))
-      for (m in setdiff(cells(b$printed), cells(actual))) say(b, "R does not print the row: ", m)
-    } else for (m in compare(b$printed, actual)) say(b, "R does not print: ", m)
+      real <- cells(actual); real <- real[grepl("|", real, fixed = TRUE)]
+      for (m in compare(cells(b$printed), real)) say(b, m)
+    } else for (m in compare(b$printed, actual)) say(b, m)
   }
   cat(sprintf("%s: %d blocks ran, %d printed results compared, %d problems\n", source_of(ch), ran, compared, bad))
   quit(status = min(bad, 1))
@@ -113,6 +120,10 @@ if (length(args) == 3 && args[1] == "--chapter") {
   setwd(Sys.getenv("CHECK_PROJECT")); run_chapter(args[2], args[3])
 } else {
   book <- normalizePath(".", "/"); me <- file.path(book, "tools/check-printed-output.R")
+  # Chapter 14's blocks sit inside a sample report, which the chapter shows and does not run.
+  has_r <- sub("^chapter(..)\\.qmd$", "\\1", Filter(function(f) any(is_r(sub("^`{3,}", "", grep("^`{3,}", readLines(file.path("chapters", f), encoding = "UTF-8", warn = FALSE), value = TRUE)))), list.files("chapters", "^chapter..\\.qmd$")))
+  left_out <- setdiff(has_r, c(chapters, "14"))
+  if (length(left_out)) { cat("FAIL: add to `chapters` at the top of this script:", left_out, "\n"); quit(status = 1) }
   work <- tempfile("printed-output-"); dir.create(work)
   project <- file.path(work, "twitch-portfolio")
   suppressMessages(v2v::new_portfolio(project))
