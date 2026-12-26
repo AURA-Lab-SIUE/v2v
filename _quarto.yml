@@ -96,6 +96,17 @@ format:
             var grad = a.classList.contains('v2v-audio-grad') ? ' (graduate edition)' : '';
             a.setAttribute('aria-label', 'Listen to ' + (title ? title.textContent.trim() : 'this chapter') + grad);
           });
+          /* On a phone the search opens over the page. When it closes, focus goes back to the button that
+             opened it, not to the top of the page (WCAG 2.4.3). */
+          var opener = null, wasOpen = false;
+          document.addEventListener('focusin', function (e) {
+            if (!e.target.closest('.aa-DetachedOverlay')) opener = e.target;
+          });
+          new MutationObserver(function () {
+            var open = !!document.querySelector('.aa-DetachedOverlay');
+            if (wasOpen && !open && document.activeElement === document.body && opener) opener.focus();
+            wasOpen = open;
+          }).observe(document.body, { childList: true });
         });
         </script>
         <script>
