@@ -1,0 +1,56 @@
+{
+  "dir": "docs",
+  "states": [
+    {
+      "name": "search open",
+      "page": "chapters/chapter05.html",
+      "steps": [
+        {
+          "click": ".aa-Input"
+        },
+        {
+          "type": "codebook"
+        }
+      ]
+    },
+    {
+      "name": "search open on a phone",
+      "page": "chapters/chapter05.html",
+      "width": 390,
+      "steps": [
+        {
+          "click": ".quarto-search-button"
+        },
+        {
+          "type": "codebook"
+        }
+      ]
+    },
+    {
+      "name": "menu open on a phone",
+      "page": "chapters/chapter05.html",
+      "width": 390,
+      "steps": [
+        {
+          "click": ".quarto-btn-toggle"
+        }
+      ]
+    },
+    {
+      "name": "graduate edition on",
+      "page": "chapters/chapter05.html",
+      "steps": [
+        {
+          "click": "#v2v-edition-toggle"
+        }
+      ]
+    }
+  ],
+  "allow": [
+    {
+      "check": "axe",
+      "match": "nested-interactive: #autocomplete",
+      "reason": "Quarto puts each search result's link inside a list choice; Enter, Tab, and a click all open it, so no one is stopped"
+    }
+  ]
+}

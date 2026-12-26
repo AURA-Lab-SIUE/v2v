@@ -122,6 +122,8 @@ Output goes to `docs/`. Open `docs/index.html` in your browser.
 quarto render --to typst
 ```
 
+After a render, `npm ci --prefix tools/a11y && node tools/a11y/a11y-check.js` checks every page for WCAG 2.1 A and AA in Chrome (Node.js 20 or later). The publish workflow runs the same check, and a failure stops the publish.
+
 The PDF renders through Typst, which Quarto bundles, so no LaTeX distribution is required. A PDF and an EPUB are also offered as downloads from the published book.
 
 ---
