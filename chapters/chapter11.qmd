@@ -239,6 +239,8 @@ coding_sample %>%
 
 The coder adds the code column by hand, in a spreadsheet or in the R Companion's data viewer, and never changes the three columns that came from R. Code the messages, save the sheet as a CSV in `data/derived/` with two columns, `id` and `message_target`, and read it in, as below. The course worksheet runs this same route under its own names: its coding sheet is `data/coding-form.csv`, and its hand-coded variable is `reaction_only`. If you code in the data viewer of the R Companion (the **AURA Lab R Companion** icon on VS Code's left edge; the command is **AURA: Open the data viewer**) instead, it saves your codes in `data/derived/` and never changes the original, and its **Insert rebuild code** button writes the lines that bring them back as `coded_data`.
 
+The next two blocks need that file. If your codes are not finished, read them now and run them later:
+
 ```r
 codes <- read_csv("data/derived/message_target_codes.csv")
 
@@ -277,7 +279,7 @@ analysis <- chat %>%
 write_rds(analysis, "data/twitch_analysis.RDS")
 ```
 
-If your codes are not finished, skip the block that reads them. In this block, leave out the `codes` line and the pipe (`%>%`) on the line above it. Everything in Chapters 12 and 13 runs without `message_target`, and you can add the line and run the block again when the coding is done.
+If your codes are not finished, leave out the `codes` line and the pipe (`%>%`) on the line above it. Everything in Chapters 12 and 13 runs without `message_target`, and you can add the line and run the block again when the coding is done.
 
 The table now has a name, `analysis`, and the last line saves it. `write_rds()` writes an R object to disk exactly as it is, column types included, so the date-time column is still a date-time when the file is read back. A CSV would lose that, and the next chapter would have to redo the conversion. Chapters 12 and 13 begin by reading this one file with `read_rds()`, which is why the name matters: `twitch_analysis.RDS` is the single handoff from wrangling to analysis, and it is the file the Data Wrangling assignment asks for.
 
