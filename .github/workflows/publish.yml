@@ -1,18 +1,23 @@
+# A pull request into main gets a trial run: the whole build job, with every check, and no deploy.
+# A push to main, or a manual run on main, builds and deploys.
 on:
   push:
-    branches: [main, master]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 name: Build and deploy book
 
+# Only the deploy job may write to the site.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# Publishes take turns, and one that has started is never canceled. A trial run has a group of its own, so it can
+# neither cancel a publish nor hold one up. A newer trial of the same pull request replaces the older one.
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: ${{ github.ref == 'refs/heads/main' && 'pages' || format('trial-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
@@ -26,6 +31,8 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
+          # Left alone, this step installs the newest Quarto, and the pinned version below cannot replace a newer one.
+          install-quarto: 'false'
           packages: |
             any::knitr
             any::rmarkdown
@@ -73,7 +80,12 @@ jobs:
 
   deploy:
     needs: build
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
