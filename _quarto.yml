@@ -99,6 +99,9 @@ format:
           /* The shade behind the open phone menu only takes taps; a menu state on it means nothing (WCAG 4.1.2). */
           var shade = document.getElementById('quarto-sidebar-glass');
           if (shade) shade.setAttribute('aria-hidden', 'true');
+          /* So does the empty link that fills the rest of the phone bar. The menu button beside it has the name and the state. */
+          var filler = document.querySelector('.quarto-secondary-nav a.flex-grow-1');
+          if (filler) filler.setAttribute('aria-hidden', 'true');
           /* On a phone the search opens over the page. When it closes, focus goes back to the button that
              opened it, not to the top of the page (WCAG 2.4.3). */
           var opener = null, wasOpen = false;

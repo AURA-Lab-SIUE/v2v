@@ -310,6 +310,10 @@ div.sourceCode {
   pre {
     margin: 0;
   }
+
+  // A code block that scrolls takes keyboard focus. The box around it cuts off anything drawn outside it, and
+  // Quarto 1.11 draws its focus ring there, so the ring goes inside the edge (WCAG 2.4.7).
+  > pre:focus-visible { outline: 3px solid $maroon; outline-offset: -3px; box-shadow: none; }
 }
 
 // ============================================================
