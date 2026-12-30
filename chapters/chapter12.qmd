@@ -17,7 +17,7 @@ title: "Chapter 12: Visualizing the narrative"
 ::::
 
 
-Chapter 11 ended with a single tidy table, `analysis`, a little over thirty-five thousand rows wide. That table is a complete and faithful record of the chat study's data, and it is almost impossible to read. Nobody can scroll thirty-five thousand rows and come away knowing whether gaming chat runs longer than non-gaming chat, or when in the day the channels are busiest. The numbers are all present. The pattern is not visible.
+Chapter 11 ended with a single tidy table, `analysis`, a little over thirty-five thousand rows wide. That table is a complete and faithful record of the chat study's data, and it is almost impossible to read. Nobody can scroll thirty-five thousand rows and come away knowing whether gaming chat runs longer than non-gaming chat, or which hours of the day hold the most messages. The numbers are all present. The pattern is not visible.
 
 A figure is the instrument that makes the pattern visible. It takes a column of numbers too long to hold in the mind and turns it into a shape the eye can read at a glance: a line that rises, a bar that towers over its neighbors, a distribution that leans hard to one side. This chapter builds three such figures from the analysis table. Each one answers a question the study has been carrying since its prospectus, and each one is a different kind of chart, chosen to fit a different kind of question.
 
@@ -129,7 +129,7 @@ The figure has an obvious headline. The line that dominates is in the panel name
 
 ## A bar for counts
 
-The second question is about timing. The chat data spans a little under six days; across the hours of the day, when are the channels busiest?
+The second question is about timing. The chat data spans a little under six days; in which hours of the day does the sample hold the most messages?
 
 Hour of day is not a continuous sweep the way a date is. It is a set of twenty-four discrete categories, and the thing being measured for each is a simple count of messages. For counts across discrete categories, the natural geometry is the **bar chart**: one bar per category, its height the count, the bars sitting side by side so the eye can compare them.
 
@@ -152,9 +152,15 @@ ggplot(chat_by_hour, aes(x = hour, y = messages)) +
 
 `geom_col()` is the geometry that draws a bar whose height is a value already computed, which is what `count()` produced.
 
-![Total chat messages in the sample by hour of day in UTC, across the collection window.](../images/fig12-2-chat-by-hour.png){fig-alt="A bar chart of message counts for each of the 24 hours of the day in UTC. Bars are tallest around 13:00, 16:00, and 17:00, reaching roughly 2,200 messages, and shortest around 03:00, near 830 messages."}
+![Chat messages in the sample by hour of day in UTC, across the collection window. The sample holds at most 1,000 messages from each channel.](../images/fig12-2-chat-by-hour.png){fig-alt="A bar chart of message counts for each of the 24 hours of the day in UTC. Bars are tallest around 13:00, 16:00, and 17:00, reaching roughly 2,200 messages, and shortest around 03:00, near 830 messages."}
 
-The figure shows a clear daily pulse. Chat is busiest through the UTC midday and afternoon, peaking at 13:00 with 2,201 messages, and quietest in the small hours, bottoming out at 03:00 with 833, a swing of well over two to one between the loudest hour and the quietest. The shape is not mysterious. Twitch's audience in 2018 was concentrated in the Americas and Europe, and the UTC midday and afternoon are the waking, screen-facing hours across that span, while 03:00 UTC is the middle of the night for most of it. One choice shapes this figure and is disclosed in its axis label: the hours are in UTC, not in any viewer's local time, so the peak at 13:00 is morning in Chicago and evening in Berlin. The point worth taking is less the particular peak than what the bar chart does: it takes twenty-four numbers and makes a rhythm visible in one glance, which is exactly the job a bar chart is for.
+The bars are uneven. The tallest is 13:00, with 2,201 messages, and the shortest is 03:00, with 833, a swing of well over two to one. The hours are in UTC, as the axis label says, so 13:00 is early morning in Chicago and early afternoon in Berlin.
+
+It is tempting to explain that shape by when viewers are awake. But look first at how the sample was drawn. It holds at most 1,000 messages from each channel, so a channel that sent a thousand messages counts as much as one that sent a million. The full log for the same fifty channels has no such limit. Added up across the days, its busiest hour is 22:00, with 318,094 messages, and its quietest is 09:00, with 52,431. Apply the 1,000-message limit to that log, and the peak moves back to 13:00. The limit made the pattern.
+
+The full log does not show a true daily pattern either. It covers less than six days, and it has gaps with no messages that add up to about 43 of its 140 hours. So this figure describes the sample, and it cannot tell you when Twitch chat is busiest.
+
+The bar chart has still done its job: it turns twenty-four numbers into one shape you can read at a glance. Before you explain a shape like this one, check whether the sampling rule could have made it.
 
 ## A histogram for shape
 
